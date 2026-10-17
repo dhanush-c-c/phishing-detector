@@ -1,0 +1,202 @@
+{
+  "threshold": 0.7143,
+  "sets": {
+    "hard_legit": {
+      "n_scored": 110,
+      "n_errors": 0,
+      "false_positive_rate": {
+        "k": 7,
+        "n": 110,
+        "rate": 0.06363636363636363,
+        "ci95": [
+          0.03116412133993078,
+          0.12555890433785305
+        ]
+      },
+      "by_category": {
+        "bank-login": {
+          "k": 2,
+          "n": 24,
+          "rate": 0.08333333333333333,
+          "ci95": [
+            0.023158327842973503,
+            0.258492152014506
+          ]
+        },
+        "brand-owned": {
+          "k": 0,
+          "n": 11,
+          "rate": 0.0,
+          "ci95": [
+            2.7755575615628914e-17,
+            0.2588400172488141
+          ]
+        },
+        "country-domain": {
+          "k": 1,
+          "n": 5,
+          "rate": 0.2,
+          "ci95": [
+            0.03622316096978745,
+            0.6244717358814613
+          ]
+        },
+        "ecommerce-account": {
+          "k": 2,
+          "n": 8,
+          "rate": 0.25,
+          "ci95": [
+            0.07147768885802763,
+            0.5907301208974108
+          ]
+        },
+        "ecommerce-checkout": {
+          "k": 1,
+          "n": 3,
+          "rate": 0.3333333333333333,
+          "ci95": [
+            0.0614903152761605,
+            0.7923450448735121
+          ]
+        },
+        "government": {
+          "k": 0,
+          "n": 13,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.22810184305529166
+          ]
+        },
+        "login-portal": {
+          "k": 1,
+          "n": 22,
+          "rate": 0.045454545454545456,
+          "ci95": [
+            0.008069219301147859,
+            0.21798489499518053
+          ]
+        },
+        "payment": {
+          "k": 0,
+          "n": 11,
+          "rate": 0.0,
+          "ci95": [
+            2.7755575615628914e-17,
+            0.2588400172488141
+          ]
+        },
+        "shortener": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.3903430336530645
+          ]
+        },
+        "tracking-heavy": {
+          "k": 0,
+          "n": 7,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.35433884297520657
+          ]
+        }
+      }
+    },
+    "phishtank": {
+      "n_scored": 1000,
+      "n_errors": 0,
+      "recall": {
+        "k": 695,
+        "n": 1000,
+        "rate": 0.695,
+        "ci95": [
+          0.6657622874602453,
+          0.7227452220910624
+        ]
+      }
+    },
+    "tranco": {
+      "n_scored": 1000,
+      "n_errors": 0,
+      "false_positive_rate": {
+        "k": 33,
+        "n": 1000,
+        "rate": 0.033,
+        "ci95": [
+          0.023592783250793958,
+          0.045981540028894805
+        ]
+      }
+    }
+  },
+  "combined_phish_vs_tranco": {
+    "confusion": {
+      "TP": 695,
+      "FP": 33,
+      "TN": 967,
+      "FN": 305
+    },
+    "accuracy": 0.831,
+    "precision": 0.9546703296703297,
+    "recall": 0.695,
+    "f1": 0.8043981481481481,
+    "n_phish": 1000,
+    "n_legit": 1000,
+    "note": "Precision depends on the phish:legit ratio of the samples.",
+    "roc_auc": 0.8632355
+  },
+  "url_layer_latency_seconds": {
+    "p50": 0.059036300001025666,
+    "p95": 0.0802946849975342,
+    "note": "Meaningful only with --workers 1."
+  },
+  "run": {
+    "utc": "2026-10-17T11:43:49.413565+00:00",
+    "args": {
+      "phishtank": "data/eval/verified_online.csv",
+      "tranco": "data/eval/top-1m.csv",
+      "hard_legit": "data/eval/hard_legit.csv",
+      "train_csv": "data/processed/features.csv",
+      "scorer": "ml.calibrated_scorer:score",
+      "threshold": 0.7143,
+      "n_phish": 1000,
+      "n_legit": 1000,
+      "min_rank": 1000,
+      "max_rank": 100000,
+      "since": "2026-10-01",
+      "dedupe_domain": false,
+      "seed": 42,
+      "workers": 1,
+      "out_dir": "data/eval"
+    },
+    "inputs": {
+      "phishtank": {
+        "file": "data\\eval\\verified_online.csv",
+        "file_mtime_utc": "2026-10-17T05:54:57.649845+00:00",
+        "rows_in_file": 62091,
+        "rows_after_since_filter": 1581,
+        "removed_train_overlap": 409,
+        "available": 1172,
+        "sampled": 1000
+      },
+      "tranco": {
+        "file": "data/eval/top-1m.csv",
+        "rows_in_file": 1000000,
+        "removed_train_overlap": 2820,
+        "available": 96181,
+        "sampled": 1000,
+        "note": "Bare-homepage URLs: easier than real-world legitimate URLs, so this FPR is optimistic. See the hard-legit set."
+      },
+      "hard_legit": {
+        "file": "data/eval/hard_legit.csv",
+        "rows_in_file": 113,
+        "removed_train_overlap": 3,
+        "sampled": 110
+      }
+    }
+  }
+}

@@ -255,8 +255,8 @@ production deployment needs the other layers, allow-lists, or a human-review ste
   Accuracy >= 95%                NOT MET (URL layer alone: external 83.1%,
                                  in-distribution 90.89%; fused untested)
   False-positive rate < 3%       NOT MET on Tranco (external 3.3%, CI 2.36-4.60;
-                                 in-distribution 3.48%); NOT DEMONSTRATED on
-                                 hard-legit (n=38)
+                                 in-distribution 3.48%); NOT MET on hard-legit
+                                 either (6.36%, CI 3.12-12.56, n=110; section 14)
   F1 >= 0.94                     NOT MET (external 0.8044; in-distribution ~0.912
                                  - both URL layer alone)
   Analysis latency < 5 s (P95)   URL layer 0.044 s; full pipeline UNTESTED
@@ -294,8 +294,9 @@ production deployment needs the other layers, allow-lists, or a human-review ste
     performance.
   - TLD shortcut learning: legitimate training data is concentrated in a few TLDs.
   - Training-data overlap with PhishTank at the source level.
-  - Hard-legit set is small (37-38, target 100+); the 3% FPR claim needs about 100
-    sites with zero false positives.
+  - Hard-legit set expanded to 110 verified sites (2026-10-17, section 14). Still
+    not a zero-FP result (7 false positives at the calibrated point), so the <3% FPR
+    claim remains unmet.
   - Tranco sample is bare homepages (optimistic FPR).
   - Behavior and visual layers: no large-scale live evaluation; no ablation
     (URL-only vs URL+behavior vs all three) yet.
@@ -366,3 +367,65 @@ recall is consistent with section 7's 69.5% but too small to be a distinct final
 number. The result neither contradicts nor strengthens section 7; a submission-grade
 replication needs a feed pulled on a later day (new submissions), threshold fixed.
 Artifacts: data/eval/fresh/url_eval_rows_20261017_065709.csv and summary JSON.
+
+
+14. HARD-LEGIT SET, EXPANDED AND VERIFIED (ADDED 2026-10-17)
+-----------------------------------------------------------
+Context: section 11 listed the hard-legit set as too small (37-38) to support any
+FPR claim. On 2026-10-17 the set was grown from 41 seed rows, then scored with the
+SAME calibrated scorer and threshold (0.7143) as section 7 - no re-tuning.
+
+How the new rows were chosen: 87 well-known legitimate URLs were drafted across the
+existing categories (login-portal, bank-login, government, ecommerce-account,
+ecommerce-checkout, payment, shortener, country-domain, tracking-heavy, brand-owned).
+Selection did NOT inspect any per-URL model score (there was no scoring feedback
+loop). It was NOT a random sample of legitimate sites: the category emphasis - bank
+logins, country domains, shorteners, query-string URLs - follows the categories that
+sections 5 and 7 had already flagged as false-positive sources, so the set is
+deliberately adversarial (and therefore less representative of everyday legitimate
+traffic) by construction.
+
+Verification: each new row was checked to (a) load, (b) end on its expected
+registered domain, (c) keep a meaningful path (no redirect to a generic homepage),
+(d) match its category, and (e) not appear in the training data. The check used an
+HTTP GET plus a headless-Chrome load on 2026-10-17. 15 of the 87 failed and were
+dropped: 10 ended on a DIFFERENT registered domain (office.com->cloud.microsoft,
+deutschebank.de->deutsche-bank.de, epfindia.gov.in->epfo.gov.in,
+service-public.fr->service-public.gouv.fr, americanexpress.com->bank.in,
+visa.com->visa.co.in, rebrand.ly->rebrandly.com, and google.co.uk/de/co.jp->
+google.com), 1 lost its path (shopify.com/login->homepage), 3 were already in the
+training data (github.com, google.com), and nike.com redirected to nike.in. Four
+marketplace homepages were relabelled from ecommerce-checkout to brand-owned because
+they are homepages, not checkout pages. data/eval/hard_legit.csv records verified
+yes/no plus the 2026-10-17 date for the 72 kept batch-2 rows; the original 41 seed
+rows are left blank (they were not part of this verification pass). No reviewer name
+is recorded - the check was automated, not a human sign-off.
+
+Result at threshold 0.7143 (fixed in advance), scorer ml.calibrated_scorer:score:
+                          sites   false positives   FPR       95% CI
+  original (development)    38          5          13.16%   [5.75%, 27.33%]
+  new (verified)            72          2           2.78%   [0.77%,  9.57%]
+  combined                 110          7           6.36%   [3.12%, 12.56%]
+
+The combined set is 110, not the 122 first estimated: 15 of the 87 new rows failed
+verification and 3 original rows overlapped training. Section 7's original-38 figure
+(13.16%) reproduces exactly.
+
+The two new false positives are both Amazon UK (https://www.amazon.co.uk/ and
+https://www.amazon.co.uk/gp/css/order-history); the original five are section 7's
+(services.sbi.bank.in, sbigeneral.in, login.microsoftonline.com, and two amazon.in
+paths). Adding the new sites LOWERED the pooled FPR (13.16% -> 6.36%) because the new
+batch is not flagged at this threshold; that is an observation about this set, not
+evidence of an improvement.
+
+By category (combined set; counts are small, so listed, not interpreted):
+  government 0/13, payment 0/11, brand-owned 0/11, tracking-heavy 0/7,
+  shortener 0/6, login-portal 1/22, country-domain 1/5, ecommerce-checkout 1/3,
+  ecommerce-account 2/8, bank-login 2/24.
+
+Reading: at the calibrated operating point the URL layer flags 7 of 110 verified,
+hard-looking legitimate sites (6.4%, CI 3.1-12.6%). The PRD <3% FPR target is still
+NOT met on this set. The set now exceeds the 100-site size section 11 asked for, but
+it is a stress set and its FPR should not be read as a population estimate.
+Artifacts: data/eval/url_eval_summary_20261017_114349.json (its per-URL rows CSV is
+not committed).
