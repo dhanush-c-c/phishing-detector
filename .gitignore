@@ -21,10 +21,10 @@ data/raw/*
 data/processed/*.csv
 
 # ---- Evaluation data: large and/or contains live phishing URLs ----
-# Raw feeds
-data/eval/verified_online*.csv
-data/eval/top-1m.csv
-data/eval/union_train_domains.csv
+# Raw feeds (any subdirectory, incl. data/eval/final/)
+data/eval/**/verified_online*.csv
+data/eval/**/top-1m*.csv
+data/eval/**/union_train_domains.csv
 # Per-URL scoring rows and per-URL error dumps (live phishing URLs)
 data/eval/**/url_eval_rows_*.csv
 data/eval/error_analysis/
