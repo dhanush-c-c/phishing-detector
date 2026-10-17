@@ -25,9 +25,12 @@ direction only; the sample is small and not representative.
 1. SCOPE
 --------
 Evaluated: the URL layer (Random Forest on URL features), the fusion logic, the
-SSRF protection, and the behavior-engine signals via local test pages.
-Not evaluated at scale: the behavior layer and the visual layer on live pages, and
-the fused three-layer system. All accuracy figures below are URL layer only.
+SSRF protection, and the behavior-engine signals via local test pages. A small live
+ablation (240 URLs, Appendix A) covers the behavior, visual and fused three-layer
+configuration.
+Not evaluated at scale: the behavior layer, the visual layer and the fused three-layer
+system on live pages. The headline accuracy figures in sections 4-14 are URL layer
+only; the layer ablation is confined to Appendix A.
 
 
 2. DATA AND SPLIT INTEGRITY
@@ -168,8 +171,10 @@ googlefiber.net (0.90).
 
 False negatives look clean: digit_letter_ratio d=-0.84, num_digits d=-0.75,
 shorter hostnames d=-0.83. Examples: oiggo.cn/login (0.075),
-cuenta-streams.com/index.php (0.072). Hypothesis (untested until the ablation):
-these are the cases the behavior and visual layers should catch.
+cuenta-streams.com/index.php (0.072). Hypothesis: these are the cases the behavior
+and visual layers should catch. The layer ablation (Appendix A) is the closest test so
+far and does not confirm it for the behavior layer: the three-layer configuration
+ranked highest (direction only), while URL+behavior was no better than URL-only.
 
 has_brand_kw: legitimate FPR 35.3% when 1 versus 11.6% when 0, but n=34 rows, so
 the size of the effect is uncertain.
