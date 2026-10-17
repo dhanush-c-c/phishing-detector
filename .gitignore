@@ -28,8 +28,12 @@ data/eval/**/union_train_domains.csv
 # Per-URL scoring rows and per-URL error dumps (live phishing URLs)
 data/eval/**/url_eval_rows_*.csv
 data/eval/error_analysis/
+# Ablation working data (live URLs, screenshots, rendered HTML)
+data/eval/ablation/
 # Working scratch
 data/eval/md_vs_txt.diff
+# Generated Word rendering of the report (draft; regenerate after the holdout run)
+docs/EVALUATION.docx
 # Fitted model binaries
 ml/models_calibrated/*.pkl
 

@@ -1,0 +1,75 @@
+{
+  "configs": [
+    "url_only",
+    "url+behavior",
+    "url+behavior+visual"
+  ],
+  "n": 240,
+  "n_phish": 120,
+  "n_legit": 120,
+  "n_with_browser_signals": 239,
+  "n_with_visual": 215,
+  "weights": {
+    "url": 0.4,
+    "behavior": 0.4,
+    "visual": 0.2
+  },
+  "url_threshold": 0.7143,
+  "roc_auc": {
+    "url_only": 0.7756,
+    "url+behavior": 0.7533,
+    "url+behavior+visual": 0.8216
+  },
+  "roc_auc_ci95": {
+    "url_only": [
+      0.7078,
+      0.8399
+    ],
+    "url+behavior": [
+      0.6831,
+      0.821
+    ],
+    "url+behavior+visual": [
+      0.7638,
+      0.8767
+    ]
+  },
+  "paired_diff_vs_url_only": {
+    "url+behavior": {
+      "mean": -0.0221,
+      "ci95": [
+        -0.0367,
+        -0.0095
+      ],
+      "p_gt_0": 0.0003
+    },
+    "url+behavior+visual": {
+      "mean": 0.0459,
+      "ci95": [
+        0.0202,
+        0.0742
+      ],
+      "p_gt_0": 0.9999
+    }
+  },
+  "descriptive_at_threshold": {
+    "url_only": {
+      "threshold": 0.7143,
+      "recall": 0.6167,
+      "fpr": 0.0167
+    },
+    "url+behavior": {
+      "threshold": 0.3,
+      "recall": 0.6833,
+      "fpr": 0.1333
+    },
+    "url+behavior+visual": {
+      "threshold": 0.3,
+      "recall": 0.6917,
+      "fpr": 0.1583
+    },
+    "note": "0.7143 is the calibrated URL-layer operating point (URL-only score only). Fused B/C scores are a different scale, so they use the fusion alert boundary (VERDICT_BANDS first edge)."
+  },
+  "seed": 5,
+  "bootstrap_iters": 10000
+}

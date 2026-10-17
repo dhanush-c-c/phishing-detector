@@ -1,0 +1,15 @@
+{
+  "n": 50,
+  "n_phish": 25,
+  "n_legit": 25,
+  "page_load_timeout_s": 8,
+  "latency_ms": {
+    "p50": 7250.74,
+    "p95": 16714.71,
+    "mean": 9658.2,
+    "min": 3716.11,
+    "max": 74778.77
+  },
+  "n_partial_analysis": 7,
+  "note": "Full URL+behavior+visual pipeline, single shared browser session, per-analysis wall clock. Per-URL rows kept locally (live URLs)."
+}
