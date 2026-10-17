@@ -1,0 +1,47 @@
+THREE-LAYER ABLATION - PRE-REGISTERED PLAN
+==========================================
+Committed BEFORE any URL is collected. No tuning after the data is in.
+
+PURPOSE
+  Measure how much the behavior and visual layers add to the URL-only model, using
+  ROC-AUC on one labelled sample. Three configurations:
+    A. URL only                                p_url
+    B. URL + behavior                          frozen weights 0.40 / 0.40
+    C. URL + behavior + visual (full fusion)   frozen weights 0.40 / 0.40 / 0.20
+
+FROZEN INPUTS (this work does not modify them)
+  - Fusion weights: backend config WEIGHTS url=0.40, behavior=0.40, visual=0.20.
+  - URL scorer: ml.calibrated_scorer:score. Threshold 0.7143 is used only for the
+    descriptive recall/FPR row, never for AUC (AUC is threshold-free).
+  - Model files: ml/models_calibrated/ (hashes recorded in docs/final_holdout_plan.txt).
+  - Visual-layer reference brand screenshots: unchanged.
+
+ISOLATION
+  Collection runs in WSL2 Ubuntu as a dedicated restricted user (a12) in a dedicated
+  directory, with WSL automount and interop DISABLED for the duration, so rendered
+  pages cannot reach the Windows filesystem or launch Windows programs. The WSL config
+  is restored afterwards. No VM was available on this machine.
+
+DATA (nothing submitted after 2026-10-17)
+  - Phishing: data/eval/verified_online.csv rows with submission_time <= 2026-10-17,
+    excluding the training domains (same exclusion as section 7).
+  - Legitimate: data/eval/top-1m.csv ranks 1000-100000 (snapshot <= 2026-10-17),
+    excluding the training domains.
+  - Sample: 120 phishing + 120 legitimate, seed 5, min_rank 1000, max_rank 100000.
+    The pool is checked for the required size before any capture; if short, the plan
+    is to report the shortfall rather than change the sampling rule.
+
+CAPTURE-THEN-REPLAY
+  For each URL, one headless-Chrome session captures and writes to disk: the rendered
+  DOM HTML, a full-page screenshot, the behavior signals, and the raw visual match.
+  Behavior and visual scores are then DERIVED OFFLINE from the stored artifacts. The
+  numeric result therefore does not depend on the network at scoring time, and pages
+  are captured once (no re-fetch during scoring).
+
+METRICS
+  ROC-AUC for A, B, C with 95% bootstrap CIs (10,000 resamples, seed 5), plus paired
+  bootstrap differences (C-A, B-A). No tuning of weights or thresholds.
+
+CAVEATS
+  Legitimate URLs are bare homepages (easier than real-world legit URLs); one brand
+  reference set only; behavior signals are heuristic; the sample size limits resolution.
