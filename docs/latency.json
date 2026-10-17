@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-09-11T20:02:23",
+  "page_load_timeout_s": 8,
+  "rows": [
+    {
+      "url": "https://github.com/login",
+      "mode": "legacy",
+      "total_ms": 15799.09,
+      "behavior_ms": 14246.91,
+      "visual_ms": 518.51,
+      "url_ms": 4680.28,
+      "behavior_score": 0.09,
+      "visual_score": 0.9774
+    },
+    {
+      "url": "https://github.com/login",
+      "mode": "shared",
+      "total_ms": 12366.96,
+      "session_ms": 10290.62,
+      "session_phases": {
+        "start_ms": 6964.55,
+        "load_ms": 1010.38,
+        "settle_ms": 2000.17,
+        "signals_ms": 170.95,
+        "screenshot_ms": 129.19,
+        "total_ms": 10290.62
+      },
+      "derive_ms": 1974.29,
+      "url_ms": 119.12,
+      "behavior_score": 0.09,
+      "visual_score": 0.9774,
+      "visual_status": "ok",
+      "screenshot": true,
+      "errors": []
+    },
+    {
+      "url": "https://www.paypal.com/signin",
+      "mode": "legacy",
+      "total_ms": 12400.93,
+      "behavior_ms": 11243.38,
+      "visual_ms": 357.95,
+      "url_ms": 96.0,
+      "behavior_score": 0.06,
+      "visual_score": 1.0
+    },
+    {
+      "url": "https://www.paypal.com/signin",
+      "mode": "shared",
+      "total_ms": 9835.2,
+      "session_ms": 8107.74,
+      "session_phases": {
+        "start_ms": 5428.8,
+        "load_ms": 531.9,
+        "settle_ms": 2000.53,
+        "signals_ms": 89.21,
+        "screenshot_ms": 35.45,
+        "total_ms": 8107.74
+      },
+      "derive_ms": 1668.52,
+      "url_ms": 115.24,
+      "behavior_score": 0.06,
+      "visual_score": 0.9999,
+      "visual_status": "ok",
+      "screenshot": true,
+      "errors": []
+    },
+    {
+      "url": "https://example.com",
+      "mode": "legacy",
+      "total_ms": 11073.7,
+      "behavior_ms": 10987.66,
+      "visual_ms": 355.91,
+      "url_ms": 149.85,
+      "behavior_score": 0.06,
+      "visual_score": 0.4987
+    },
+    {
+      "url": "https://example.com",
+      "mode": "shared",
+      "total_ms": 10986.67,
+      "session_ms": 8341.13,
+      "session_phases": {
+        "start_ms": 5643.56,
+        "load_ms": 223.46,
+        "settle_ms": 2000.28,
+        "signals_ms": 141.91,
+        "screenshot_ms": 309.15,
+        "total_ms": 8341.13
+      },
+      "derive_ms": 2600.36,
+      "url_ms": 125.89,
+      "behavior_score": 0.06,
+      "visual_score": 0.4987,
+      "visual_status": "ok",
+      "screenshot": true,
+      "errors": []
+    }
+  ]
+}

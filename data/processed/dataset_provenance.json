@@ -1,0 +1,102 @@
+{
+  "mode": "real",
+  "samples_per_class_requested": 25000,
+  "rows": 50000,
+  "features": 48,
+  "seed": 42,
+  "legitimate": {
+    "source_file": "top-1m.csv",
+    "domains_in_file": 1000000,
+    "sampled": 25000,
+    "sampling": "stride across full ranking",
+    "https_share": 0.85,
+    "path_shapes": "sampled from the real phishing feed's path/query shape distribution (neutral vocabulary) so path structure is not a discriminator",
+    "path_shapes_matched": true,
+    "subdomain_depth_weights": {
+      "0": 0.42,
+      "1": 0.4,
+      "2": 0.12,
+      "3": 0.04,
+      "4": 0.02
+    }
+  },
+  "phishing": {
+    "sources": [
+      {
+        "name": "Phishing.Database",
+        "file": "phishing-links.txt",
+        "urls_in_file": 789052,
+        "new_after_dedup": 732009
+      },
+      {
+        "name": "URLhaus",
+        "file": "urlhaus.txt",
+        "urls_in_file": 13981,
+        "new_after_dedup": 13980
+      },
+      {
+        "name": "OpenPhish",
+        "file": "openphish.txt",
+        "urls_in_file": 300,
+        "new_after_dedup": 300
+      }
+    ],
+    "unique_urls": 746289,
+    "sampled": 25000,
+    "dedup": "case-insensitive"
+  },
+  "shortcut_check": {
+    "threshold": 0.75,
+    "high_separation_features": [],
+    "artifact_suspects": [],
+    "coverage_gaps": [
+      {
+        "feature": "num_at",
+        "value": 1.0,
+        "missing_from": "legitimate",
+        "share_in_present_class": 0.018
+      },
+      {
+        "feature": "num_question",
+        "value": 2.0,
+        "missing_from": "legitimate",
+        "share_in_present_class": 0.0084
+      },
+      {
+        "feature": "is_ip",
+        "value": 1.0,
+        "missing_from": "legitimate",
+        "share_in_present_class": 0.0182
+      },
+      {
+        "feature": "tld_length",
+        "value": 0.0,
+        "missing_from": "legitimate",
+        "share_in_present_class": 0.0182
+      },
+      {
+        "feature": "port_present",
+        "value": 1.0,
+        "missing_from": "legitimate",
+        "share_in_present_class": 0.006
+      },
+      {
+        "feature": "has_hex_encoding",
+        "value": 1.0,
+        "missing_from": "legitimate",
+        "share_in_present_class": 0.0212
+      }
+    ],
+    "unexpected_coverage_gaps": [],
+    "expected_coverage_gaps": [
+      "has_hex_encoding missing from legitimate",
+      "is_ip missing from legitimate",
+      "num_at missing from legitimate",
+      "num_question missing from legitimate",
+      "port_present missing from legitimate",
+      "tld_length missing from legitimate"
+    ],
+    "clean": true
+  },
+  "built_at": "2026-10-17T05:12:57+00:00"
+}

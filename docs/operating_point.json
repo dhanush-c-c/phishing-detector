@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-09-13T06:01:43+00:00",
+  "test_rows": 10000,
+  "test_phishing": 5000,
+  "test_legitimate": 5000,
+  "band_distribution": [
+    {
+      "band": "legitimate",
+      "range": "0.00-0.30",
+      "phishing": 298,
+      "phishing_pct": 5.96,
+      "legitimate": 4182,
+      "legitimate_pct": 83.64
+    },
+    {
+      "band": "suspicious",
+      "range": "0.30-0.55",
+      "phishing": 311,
+      "phishing_pct": 6.22,
+      "legitimate": 644,
+      "legitimate_pct": 12.88
+    },
+    {
+      "band": "likely_phishing",
+      "range": "0.55-0.75",
+      "phishing": 409,
+      "phishing_pct": 8.18,
+      "legitimate": 138,
+      "legitimate_pct": 2.76
+    },
+    {
+      "band": "phishing",
+      "range": "0.75-1.00",
+      "phishing": 3982,
+      "phishing_pct": 79.64,
+      "legitimate": 36,
+      "legitimate_pct": 0.72
+    }
+  ],
+  "operational_cut": {
+    "threshold": 0.3,
+    "detection_rate": 0.9404,
+    "false_alarm_rate": 0.1636,
+    "note": "URL layer alone; behavioral and visual layers can only raise a score, never lower it below this band."
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "detection_rate": 0.9404,
+      "false_alarm_rate": 0.1636,
+      "missed_phishing": 0.0596,
+      "precision": 0.8518
+    },
+    {
+      "threshold": 0.4,
+      "detection_rate": 0.9162,
+      "false_alarm_rate": 0.0958,
+      "missed_phishing": 0.0838,
+      "precision": 0.9053
+    },
+    {
+      "threshold": 0.5,
+      "detection_rate": 0.8904,
+      "false_alarm_rate": 0.048,
+      "missed_phishing": 0.1096,
+      "precision": 0.9488
+    },
+    {
+      "threshold": 0.6,
+      "detection_rate": 0.86,
+      "false_alarm_rate": 0.0226,
+      "missed_phishing": 0.14,
+      "precision": 0.9744
+    },
+    {
+      "threshold": 0.7,
+      "detection_rate": 0.8198,
+      "false_alarm_rate": 0.0108,
+      "missed_phishing": 0.1802,
+      "precision": 0.987
+    }
+  ]
+}

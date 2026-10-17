@@ -1,0 +1,12 @@
+# Test / development dependencies.
+# Install with:  pip install -r requirements-dev.txt
+
+-r requirements.txt
+
+pytest>=8.0
+pytest-timeout>=2.3
+
+# Starlette's TestClient needs httpx. This environment ships the httpx2
+# distribution, which provides the same import surface.
+httpx2>=2.0 ; platform_system == "Windows"
+httpx>=0.27 ; platform_system != "Windows"

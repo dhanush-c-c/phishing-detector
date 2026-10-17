@@ -1,0 +1,38 @@
+# docker compose up --build
+# open http://127.0.0.1:8000
+
+services:
+  detector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: phishing-detector:1.0.0
+    container_name: phishing-detector
+    ports:
+      - "8000:8000"
+
+    environment:
+      # --- Layer 1 ---
+      PD_WHOIS: "0"              # WHOIS adds 1-2s per lookup
+      # --- Layers 2 + 3 ---
+      PD_HEADLESS: "1"
+      PD_PAGE_TIMEOUT: "8"       # PRD FR-03
+      PD_SETTLE: "2"             # JS render wait before DOM + screenshot
+      PD_SKIP_BROWSER: "0"       # set to 1 for ML-only / offline mode
+      PD_FUSION_TIMEOUT: "45"    # must exceed the session's own budget
+      # --- API ---
+      PD_MAX_BATCH: "10"
+      PD_STRICT_DNS: "0"         # 1 => PRD 422 UNRESOLVABLE_DOMAIN
+
+    # Chrome needs more than the default 64 MB of /dev/shm, otherwise it
+    # crashes under load. The engine also passes --disable-dev-shm-usage,
+    # but this is the more reliable fix.
+    shm_size: "1gb"
+
+    # A headless Chrome plus scikit-learn wants some headroom.
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+
+    restart: unless-stopped

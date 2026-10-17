@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-09-13T06:53:17+00:00",
+  "evaluated": 160,
+  "flagged": 33,
+  "clean": 127,
+  "feed_provenance": {
+    "sources": [
+      {
+        "name": "Phishing.Database",
+        "urls": 789052,
+        "new_domains": 220042
+      },
+      {
+        "name": "URLhaus",
+        "urls": 13981,
+        "new_domains": 1768
+      },
+      {
+        "name": "OpenPhish",
+        "urls": 300,
+        "new_domains": 110
+      }
+    ],
+    "unique_domains": 221920
+  },
+  "flagged_in_feed": [],
+  "clean_in_feed": [],
+  "observed_false_alarm_rate": 0.2062,
+  "unresolved_false_alarm_rate": 0.2062,
+  "note": "Domains present in a phishing feed are mislabelled negatives, not false positives. The unresolved rate is an upper bound on the model's true false-alarm rate, since feeds are incomplete."
+}

@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-09-13T05:45:10+00:00",
+  "note": "Layers 2 and 3 need a renderable page. A bot_challenge result means the site served an interstitial, not that it is malicious.",
+  "results": [
+    {
+      "url": "https://chat.openai.com",
+      "status": "bot_challenge",
+      "reason": "redirected to a challenge URL (__cf_chl_rt_tk)",
+      "final_url": "https://chatgpt.com/?__cf_chl_rt_tk=oio82n7vwOb9ND2_LCwOK_I3soriiW9pCiBxArwVGAk-1789278304-1.0.1.1-ncxJ2XUQwUYMqpRzv0H0GLO.BNge950AkXySDwXe5Q4",
+      "title": "",
+      "text_len": 0,
+      "text_sample": ""
+    },
+    {
+      "url": "https://claude.ai/",
+      "status": "bot_challenge",
+      "reason": "Cloudflare bot challenge (title: 'Just a moment...')",
+      "final_url": "https://claude.ai/?__cf_chl_rt_tk=9xr8mQimBce3HfM84a3OuzmKwSQixNSfkHTs09DwRp0-1789278308-1.0.1.1-wzMvaz_qa9gVHewIgO6N0tSkV.f7p28Th3.v0_WUppA",
+      "title": "Just a moment...",
+      "text_len": 0,
+      "text_sample": ""
+    },
+    {
+      "url": "https://example.com",
+      "status": "ok",
+      "reason": "127 chars of visible text",
+      "final_url": "https://example.com/",
+      "title": "Example Domain",
+      "text_len": 127,
+      "text_sample": "Example Domain\nThis domain is for use in documentation examples without needing permission. Avoid use in operations.\nLearn more"
+    }
+  ]
+}

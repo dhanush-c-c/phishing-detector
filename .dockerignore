@@ -1,0 +1,42 @@
+# Keep the build context small and the image reproducible.
+
+# --- virtualenvs / caches ---
+venv/
+env/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# --- VCS / editors / OS ---
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# --- local config (secrets must not be baked into an image) ---
+.env
+.env.local
+
+# --- regenerate inside the image / not needed at runtime ---
+data/raw/
+data/processed/*.csv
+screenshots/cache/
+docs/
+
+# --- tests are not part of the runtime image ---
+tests/
+pytest.ini
+requirements-dev.txt
+
+# --- frontend: sources are needed by the build stage, only the
+#     regenerated artefacts are excluded ---
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*

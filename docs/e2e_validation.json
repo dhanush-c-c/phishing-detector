@@ -1,0 +1,3437 @@
+{
+  "generated_at": "2026-09-13T06:31:17+00:00",
+  "method": "full three-layer pipeline over genuinely held-out legitimate domains; no live phishing URLs are fetched",
+  "sample_provenance": {
+    "source_file": "top-1m.csv",
+    "domains_in_file": 1000000,
+    "training_stride": 40,
+    "training_indices": "multiples of 40 (0, 40, ...)",
+    "excluded": "every domain used to train the model",
+    "sampled": 160,
+    "seed": 20260911
+  },
+  "summary": {
+    "attempted": 160,
+    "analysed": 160,
+    "request_failures": 0,
+    "band_distribution": {
+      "legitimate": 127,
+      "suspicious": 31,
+      "likely_phishing": 2
+    },
+    "flagged": 33,
+    "false_alarm_rate": 0.2062,
+    "false_alarm_rate_upper95": 0.2659,
+    "fully_instrumented": 130,
+    "fully_instrumented_rate": 0.8125,
+    "wall_ms_p50": 8687.2,
+    "wall_ms_p90": 16833.4,
+    "wall_ms_max": 81574.2,
+    "safe_threshold": 0.3,
+    "by_pattern": {
+      "DOMAIN": {
+        "total": 9,
+        "flagged": 2,
+        "false_alarm_rate": 0.2222
+      },
+      "DOMAIN/blog": {
+        "total": 10,
+        "flagged": 2,
+        "false_alarm_rate": 0.2
+      },
+      "DOMAIN/contact": {
+        "total": 9,
+        "flagged": 0,
+        "false_alarm_rate": 0.0
+      },
+      "www.DOMAIN/": {
+        "total": 15,
+        "flagged": 3,
+        "false_alarm_rate": 0.2
+      },
+      "DOMAIN/": {
+        "total": 20,
+        "flagged": 2,
+        "false_alarm_rate": 0.1
+      },
+      "DOMAIN/en/": {
+        "total": 14,
+        "flagged": 10,
+        "false_alarm_rate": 0.7143
+      },
+      "DOMAIN/products/list": {
+        "total": 11,
+        "flagged": 2,
+        "false_alarm_rate": 0.1818
+      },
+      "DOMAIN/?page=2": {
+        "total": 7,
+        "flagged": 1,
+        "false_alarm_rate": 0.1429
+      },
+      "DOMAIN/docs": {
+        "total": 14,
+        "flagged": 0,
+        "false_alarm_rate": 0.0
+      },
+      "DOMAIN/index.html": {
+        "total": 9,
+        "flagged": 0,
+        "false_alarm_rate": 0.0
+      },
+      "DOMAIN/about": {
+        "total": 11,
+        "flagged": 4,
+        "false_alarm_rate": 0.3636
+      },
+      "DOMAIN/search?q=test": {
+        "total": 12,
+        "flagged": 3,
+        "false_alarm_rate": 0.25
+      },
+      "www.DOMAIN": {
+        "total": 14,
+        "flagged": 0,
+        "false_alarm_rate": 0.0
+      },
+      "DOMAIN/login": {
+        "total": 5,
+        "flagged": 4,
+        "false_alarm_rate": 0.8
+      }
+    },
+    "flagged_urls": [
+      {
+        "url": "https://eatapp.co/en/",
+        "verdict": "suspicious",
+        "confidence": 0.3395,
+        "url_score": 0.4272
+      },
+      {
+        "url": "https://plazakamera.com/en/",
+        "verdict": "suspicious",
+        "confidence": 0.3069,
+        "url_score": 0.5272
+      },
+      {
+        "url": "https://zyx8zttx.top/?page=2",
+        "verdict": "suspicious",
+        "confidence": 0.4512,
+        "url_score": 0.4512
+      },
+      {
+        "url": "https://kareraking.com/",
+        "verdict": "suspicious",
+        "confidence": 0.3615,
+        "url_score": 0.3615
+      },
+      {
+        "url": "https://valleyrosestudio.com/en/",
+        "verdict": "suspicious",
+        "confidence": 0.38,
+        "url_score": 0.6141
+      },
+      {
+        "url": "https://toto80drone.com/en/",
+        "verdict": "suspicious",
+        "confidence": 0.303,
+        "url_score": 0.4236
+      },
+      {
+        "url": "https://leveragepulse.net/about",
+        "verdict": "suspicious",
+        "confidence": 0.3713,
+        "url_score": 0.595
+      },
+      {
+        "url": "https://website61challenges.shop/",
+        "verdict": "likely_phishing",
+        "confidence": 0.6952,
+        "url_score": 0.6952
+      },
+      {
+        "url": "https://pizzamarketplace.com/about",
+        "verdict": "suspicious",
+        "confidence": 0.3788,
+        "url_score": 0.5749
+      },
+      {
+        "url": "https://coloradomtn.edu/login",
+        "verdict": "suspicious",
+        "confidence": 0.3313,
+        "url_score": 0.6157
+      },
+      {
+        "url": "https://hepsivaar.com",
+        "verdict": "suspicious",
+        "confidence": 0.3107,
+        "url_score": 0.4205
+      },
+      {
+        "url": "https://uni-augsburg.de/products/list",
+        "verdict": "suspicious",
+        "confidence": 0.3556,
+        "url_score": 0.3556
+      },
+      {
+        "url": "https://www.safedomain.net/",
+        "verdict": "suspicious",
+        "confidence": 0.3424,
+        "url_score": 0.3827
+      },
+      {
+        "url": "https://betondingen.nl/search?q=test",
+        "verdict": "suspicious",
+        "confidence": 0.3263,
+        "url_score": 0.3406
+      },
+      {
+        "url": "https://galeriemagazine.com/en/",
+        "verdict": "suspicious",
+        "confidence": 0.4797,
+        "url_score": 0.5178
+      },
+      {
+        "url": "https://www.odilejacob.fr/",
+        "verdict": "suspicious",
+        "confidence": 0.3082,
+        "url_score": 0.4104
+      },
+      {
+        "url": "https://www.privateregistrationxlcatlinquickquoteprofessional.com/",
+        "verdict": "suspicious",
+        "confidence": 0.4288,
+        "url_score": 0.7977
+      },
+      {
+        "url": "https://absorbai.com",
+        "verdict": "suspicious",
+        "confidence": 0.3109,
+        "url_score": 0.5037
+      },
+      {
+        "url": "https://lacuevadeadulam.org/products/list",
+        "verdict": "suspicious",
+        "confidence": 0.315,
+        "url_score": 0.4146
+      },
+      {
+        "url": "https://nicepricenow.com/search?q=test",
+        "verdict": "suspicious",
+        "confidence": 0.3229,
+        "url_score": 0.3229
+      },
+      {
+        "url": "https://springloans.co.za/search?q=test",
+        "verdict": "suspicious",
+        "confidence": 0.3532,
+        "url_score": 0.3305
+      },
+      {
+        "url": "https://primestream.us/en/",
+        "verdict": "suspicious",
+        "confidence": 0.3132,
+        "url_score": 0.4306
+      },
+      {
+        "url": "https://tibbionkoloji2025.org/en/",
+        "verdict": "suspicious",
+        "confidence": 0.3878,
+        "url_score": 0.4945
+      },
+      {
+        "url": "https://coinflation.com/login",
+        "verdict": "suspicious",
+        "confidence": 0.3058,
+        "url_score": 0.3911
+      },
+      {
+        "url": "https://nameserverinside.com/about",
+        "verdict": "likely_phishing",
+        "confidence": 0.6389,
+        "url_score": 0.6389
+      },
+      {
+        "url": "https://electromenager-compare.com/about",
+        "verdict": "suspicious",
+        "confidence": 0.3943,
+        "url_score": 0.8295
+      },
+      {
+        "url": "https://sparkasse-magdeburg.de/blog",
+        "verdict": "suspicious",
+        "confidence": 0.3962,
+        "url_score": 0.3962
+      },
+      {
+        "url": "https://hothindisexstories.com/login",
+        "verdict": "suspicious",
+        "confidence": 0.3377,
+        "url_score": 0.549
+      },
+      {
+        "url": "https://dio.es.gov.br/en/",
+        "verdict": "suspicious",
+        "confidence": 0.3486,
+        "url_score": 0.3436
+      },
+      {
+        "url": "https://lidl.cz/en/",
+        "verdict": "suspicious",
+        "confidence": 0.3747,
+        "url_score": 0.6122
+      },
+      {
+        "url": "https://701bet10.com/en/",
+        "verdict": "suspicious",
+        "confidence": 0.3695,
+        "url_score": 0.4167
+      },
+      {
+        "url": "https://med-stop.com/login",
+        "verdict": "suspicious",
+        "confidence": 0.3408,
+        "url_score": 0.4586
+      },
+      {
+        "url": "https://pion.ru/blog",
+        "verdict": "suspicious",
+        "confidence": 0.3421,
+        "url_score": 0.3879
+      }
+    ]
+  },
+  "records": [
+    {
+      "url": "https://waqastore.com",
+      "ok": true,
+      "wall_ms": 11841.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1611,
+      "url_score": 0.1606,
+      "behavior_score": 0.15,
+      "visual_score": 0.1844,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 11768.19,
+      "pattern": "DOMAIN"
+    },
+    {
+      "url": "https://icaserver.net/blog",
+      "ok": true,
+      "wall_ms": 7506.8,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2692,
+      "url_score": 0.3422,
+      "behavior_score": 0.06,
+      "visual_score": 0.5417,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7445.48,
+      "pattern": "DOMAIN/blog"
+    },
+    {
+      "url": "https://desa.com.tr/contact",
+      "ok": true,
+      "wall_ms": 9374.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2159,
+      "url_score": 0.0914,
+      "behavior_score": 0.06,
+      "visual_score": 0.7769,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8460.56,
+      "pattern": "DOMAIN/contact"
+    },
+    {
+      "url": "https://www.opensecrets.org/",
+      "ok": true,
+      "wall_ms": 5340.1,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2231,
+      "url_score": 0.3592,
+      "behavior_score": 0.0,
+      "visual_score": 0.3972,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 5257.35,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://ebravo.jp/",
+      "ok": true,
+      "wall_ms": 13686.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1329,
+      "url_score": 0.2247,
+      "behavior_score": 0.06,
+      "visual_score": 0.095,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 13610.62,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://cahayabig.com",
+      "ok": true,
+      "wall_ms": 10516.1,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1661,
+      "url_score": 0.0162,
+      "behavior_score": 0.37,
+      "visual_score": 0.0581,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10449.23,
+      "pattern": "DOMAIN"
+    },
+    {
+      "url": "https://bitetoothpastebits.com/en/",
+      "ok": true,
+      "wall_ms": 8890.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2566,
+      "url_score": 0.5223,
+      "behavior_score": 0.1,
+      "visual_score": 0.0384,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8870.1,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://panoramaresort.com/products/list",
+      "ok": true,
+      "wall_ms": 14717.8,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2674,
+      "url_score": 0.4776,
+      "behavior_score": 0.16,
+      "visual_score": 0.062,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 14661.3,
+      "pattern": "DOMAIN/products/list"
+    },
+    {
+      "url": "https://eatapp.co/en/",
+      "ok": true,
+      "wall_ms": 8450.7,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3395,
+      "url_score": 0.4272,
+      "behavior_score": 0.25,
+      "visual_score": 0.3433,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8357.52,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://eleconomista.net/blog",
+      "ok": true,
+      "wall_ms": 8192.8,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1833,
+      "url_score": 0.1212,
+      "behavior_score": 0.06,
+      "visual_score": 0.5543,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8155.98,
+      "pattern": "DOMAIN/blog"
+    },
+    {
+      "url": "https://plazakamera.com/en/",
+      "ok": true,
+      "wall_ms": 7688.4,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3069,
+      "url_score": 0.5272,
+      "behavior_score": 0.1,
+      "visual_score": 0.2801,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7643.26,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://zyx8zttx.top/?page=2",
+      "ok": true,
+      "wall_ms": 193.8,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.4512,
+      "url_score": 0.4512,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 93.93,
+      "pattern": "DOMAIN/?page=2"
+    },
+    {
+      "url": "https://songbirdnest.com/docs",
+      "ok": true,
+      "wall_ms": 8193.4,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2084,
+      "url_score": 0.354,
+      "behavior_score": 0.06,
+      "visual_score": 0.2138,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8125.98,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://extrahosting.cz/",
+      "ok": true,
+      "wall_ms": 5670.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2567,
+      "url_score": 0.3751,
+      "behavior_score": 0.06,
+      "visual_score": 0.4135,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 5570.04,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://www.ls.io/",
+      "ok": true,
+      "wall_ms": 21501.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2316,
+      "url_score": 0.3665,
+      "behavior_score": 0.06,
+      "visual_score": 0.3049,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 21397.85,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://summerplus.cn/products/list",
+      "ok": true,
+      "wall_ms": 9277.1,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2455,
+      "url_score": 0.1579,
+      "behavior_score": 0.06,
+      "visual_score": 0.7917,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 9126.39,
+      "pattern": "DOMAIN/products/list"
+    },
+    {
+      "url": "https://kareraking.com/",
+      "ok": true,
+      "wall_ms": 138.8,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3615,
+      "url_score": 0.3615,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 101.52,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://pametnaroda.cz/docs",
+      "ok": true,
+      "wall_ms": 24671.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.224,
+      "url_score": 0.3879,
+      "behavior_score": 0.06,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 24606.67,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://grandlapalazzo.com/docs",
+      "ok": true,
+      "wall_ms": 7772.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2871,
+      "url_score": 0.3268,
+      "behavior_score": 0.12,
+      "visual_score": 0.5417,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7652.17,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://magicadvisordelft.nl/index.html",
+      "ok": true,
+      "wall_ms": 9748.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1094,
+      "url_score": 0.1081,
+      "behavior_score": 0.12,
+      "visual_score": 0.0906,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 9616.75,
+      "pattern": "DOMAIN/index.html"
+    },
+    {
+      "url": "https://rummyguru.live/products/list",
+      "ok": true,
+      "wall_ms": 5912.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1932,
+      "url_score": 0.1498,
+      "behavior_score": 0.06,
+      "visual_score": 0.5464,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 5807.98,
+      "pattern": "DOMAIN/products/list"
+    },
+    {
+      "url": "https://valleyrosestudio.com/en/",
+      "ok": true,
+      "wall_ms": 8687.2,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.38,
+      "url_score": 0.6141,
+      "behavior_score": 0.17,
+      "visual_score": 0.3316,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8467.99,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://traditiondesvosges.com",
+      "ok": true,
+      "wall_ms": 11822.8,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2802,
+      "url_score": 0.3986,
+      "behavior_score": 0.25,
+      "visual_score": 0.104,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 11433.53,
+      "pattern": "DOMAIN"
+    },
+    {
+      "url": "https://knodomin.online/blog",
+      "ok": true,
+      "wall_ms": 6435.4,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2985,
+      "url_score": 0.3257,
+      "behavior_score": 0.06,
+      "visual_score": 0.721,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6247.35,
+      "pattern": "DOMAIN/blog"
+    },
+    {
+      "url": "https://toto80drone.com/en/",
+      "ok": true,
+      "wall_ms": 5275.7,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.303,
+      "url_score": 0.4236,
+      "behavior_score": 0.16,
+      "visual_score": 0.3477,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 5103.88,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://smartbetsdesk.uk/",
+      "ok": true,
+      "wall_ms": 6559.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2239,
+      "url_score": 0.2377,
+      "behavior_score": 0.12,
+      "visual_score": 0.4041,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6455.83,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://leveragepulse.net/about",
+      "ok": true,
+      "wall_ms": 7815.7,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3713,
+      "url_score": 0.595,
+      "behavior_score": 0.06,
+      "visual_score": 0.5464,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7568.7,
+      "pattern": "DOMAIN/about"
+    },
+    {
+      "url": "https://thesavanna.co.uk/search?q=test",
+      "ok": true,
+      "wall_ms": 15080.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2352,
+      "url_score": 0.2657,
+      "behavior_score": 0.17,
+      "visual_score": 0.3048,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 14391.48,
+      "pattern": "DOMAIN/search?q=test"
+    },
+    {
+      "url": "https://dzind.com/products/list",
+      "ok": true,
+      "wall_ms": 8228.8,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1193,
+      "url_score": 0.0244,
+      "behavior_score": 0.0,
+      "visual_score": 0.5479,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7729.46,
+      "pattern": "DOMAIN/products/list"
+    },
+    {
+      "url": "https://solarmusic.ir/index.html",
+      "ok": true,
+      "wall_ms": 12731.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0919,
+      "url_score": 0.0084,
+      "behavior_score": 0.16,
+      "visual_score": 0.1228,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 12098.38,
+      "pattern": "DOMAIN/index.html"
+    },
+    {
+      "url": "https://britdicedesk.uk/docs",
+      "ok": true,
+      "wall_ms": 8738.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2829,
+      "url_score": 0.2384,
+      "behavior_score": 0.12,
+      "visual_score": 0.6979,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8584.95,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://malloftoys.com/search?q=test",
+      "ok": true,
+      "wall_ms": 8723.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1335,
+      "url_score": 0.2825,
+      "behavior_score": 0.0,
+      "visual_score": 0.1027,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8451.19,
+      "pattern": "DOMAIN/search?q=test"
+    },
+    {
+      "url": "https://l.com",
+      "ok": true,
+      "wall_ms": 193.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0192,
+      "url_score": 0.0192,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 106.57,
+      "pattern": "DOMAIN"
+    },
+    {
+      "url": "https://bud5mn38g.com/docs",
+      "ok": true,
+      "wall_ms": 7900.8,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2552,
+      "url_score": 0.3166,
+      "behavior_score": 0.12,
+      "visual_score": 0.4028,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7630.03,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://arbitrageone.de/index.html",
+      "ok": true,
+      "wall_ms": 16833.4,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0498,
+      "url_score": 0.0397,
+      "behavior_score": 0.06,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 12745.67,
+      "pattern": "DOMAIN/index.html"
+    },
+    {
+      "url": "https://website61challenges.shop/",
+      "ok": true,
+      "wall_ms": 171.5,
+      "verdict": "likely_phishing",
+      "verdict_label": "High risk detected",
+      "confidence": 0.6952,
+      "url_score": 0.6952,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 99.13,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://raz-plus.com/docs",
+      "ok": true,
+      "wall_ms": 25265.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1695,
+      "url_score": 0.279,
+      "behavior_score": 0.06,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 24042.08,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://oathnet.org/docs",
+      "ok": true,
+      "wall_ms": 6444.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1484,
+      "url_score": 0.1975,
+      "behavior_score": 0.0,
+      "visual_score": 0.3468,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6349.69,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://video.az/",
+      "ok": true,
+      "wall_ms": 7768.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1523,
+      "url_score": 0.2306,
+      "behavior_score": 0.06,
+      "visual_score": 0.1804,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7020.22,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://www.masdearte.com",
+      "ok": true,
+      "wall_ms": 13855.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0277,
+      "url_score": 0.0073,
+      "behavior_score": 0.0,
+      "visual_score": 0.1241,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 13502.56,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://www.guitar-tuner.org/",
+      "ok": true,
+      "wall_ms": 7766.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2453,
+      "url_score": 0.2805,
+      "behavior_score": 0.16,
+      "visual_score": 0.3456,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7522.45,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://www.jimathosting.com",
+      "ok": true,
+      "wall_ms": 14940.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2245,
+      "url_score": 0.175,
+      "behavior_score": 0.12,
+      "visual_score": 0.5323,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 14530.1,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://trav-chat.com/en/",
+      "ok": true,
+      "wall_ms": 5756.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2305,
+      "url_score": 0.4166,
+      "behavior_score": 0.06,
+      "visual_score": 0.1994,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 5384.67,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://jogosfas.com/",
+      "ok": true,
+      "wall_ms": 20015.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2108,
+      "url_score": 0.2204,
+      "behavior_score": 0.29,
+      "visual_score": 0.0331,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 19829.17,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://www.superior-host.com/",
+      "ok": true,
+      "wall_ms": 10711.8,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1436,
+      "url_score": 0.2663,
+      "behavior_score": 0.06,
+      "visual_score": 0.0654,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 9800.79,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://www.alamonet.co.uk/",
+      "ok": true,
+      "wall_ms": 81574.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1725,
+      "url_score": 0.1725,
+      "behavior_score": 0.06,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "",
+        "visual": "TimeoutError: "
+      },
+      "latency_ms": 80889.3,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://pizzamarketplace.com/about",
+      "ok": true,
+      "wall_ms": 12511.5,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3788,
+      "url_score": 0.5749,
+      "behavior_score": 0.16,
+      "visual_score": 0.4243,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 12317.3,
+      "pattern": "DOMAIN/about"
+    },
+    {
+      "url": "https://www.visitajara.com",
+      "ok": true,
+      "wall_ms": 10489.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0508,
+      "url_score": 0.0392,
+      "behavior_score": 0.06,
+      "visual_score": 0.0555,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 9925.85,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://hazeronwiki.com/products/list",
+      "ok": true,
+      "wall_ms": 6280.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1268,
+      "url_score": 0.1627,
+      "behavior_score": 0.06,
+      "visual_score": 0.1886,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6060.72,
+      "pattern": "DOMAIN/products/list"
+    },
+    {
+      "url": "https://lotus365sky.com/about",
+      "ok": true,
+      "wall_ms": 5102.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1725,
+      "url_score": 0.285,
+      "behavior_score": 0.06,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 4758.55,
+      "pattern": "DOMAIN/about"
+    },
+    {
+      "url": "https://945industries.com/products/list",
+      "ok": true,
+      "wall_ms": 6434.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2748,
+      "url_score": 0.4526,
+      "behavior_score": 0.17,
+      "visual_score": 0.1289,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6224.67,
+      "pattern": "DOMAIN/products/list"
+    },
+    {
+      "url": "https://www.vic.ai",
+      "ok": true,
+      "wall_ms": 7916.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1614,
+      "url_score": 0.001,
+      "behavior_score": 0.25,
+      "visual_score": 0.3052,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7784.18,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://toki30.com/",
+      "ok": true,
+      "wall_ms": 6558.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2127,
+      "url_score": 0.3309,
+      "behavior_score": 0.0,
+      "visual_score": 0.4018,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6379.02,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://www.nexon.com.au",
+      "ok": true,
+      "wall_ms": 9174.1,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0874,
+      "url_score": 0.0,
+      "behavior_score": 0.16,
+      "visual_score": 0.1172,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8975.24,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://zee61nightss.de/products/list",
+      "ok": true,
+      "wall_ms": 226.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.183,
+      "url_score": 0.183,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 100.02,
+      "pattern": "DOMAIN/products/list"
+    },
+    {
+      "url": "https://www.galgamex.net/",
+      "ok": true,
+      "wall_ms": 8681.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1395,
+      "url_score": 0.1559,
+      "behavior_score": 0.0,
+      "visual_score": 0.3857,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7673.14,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://octopia-io.net/index.html",
+      "ok": true,
+      "wall_ms": 289.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0392,
+      "url_score": 0.0392,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 83.4,
+      "pattern": "DOMAIN/index.html"
+    },
+    {
+      "url": "https://animescomix.tv/search?q=test",
+      "ok": true,
+      "wall_ms": 7266.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2087,
+      "url_score": 0.2826,
+      "behavior_score": 0.16,
+      "visual_score": 0.1583,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7042.92,
+      "pattern": "DOMAIN/search?q=test"
+    },
+    {
+      "url": "https://autohebdo.net/docs",
+      "ok": true,
+      "wall_ms": 11952.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1576,
+      "url_score": 0.2721,
+      "behavior_score": 0.06,
+      "visual_score": 0.1237,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 11784.52,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://worstlobby.eu/",
+      "ok": true,
+      "wall_ms": 5740.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1681,
+      "url_score": 0.2812,
+      "behavior_score": 0.06,
+      "visual_score": 0.1582,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 5614.46,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://coloradomtn.edu/login",
+      "ok": true,
+      "wall_ms": 14273.0,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3313,
+      "url_score": 0.6157,
+      "behavior_score": 0.09,
+      "visual_score": 0.2451,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 14119.61,
+      "pattern": "DOMAIN/login"
+    },
+    {
+      "url": "https://garagemanager.ie/about",
+      "ok": true,
+      "wall_ms": 7473.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2291,
+      "url_score": 0.218,
+      "behavior_score": 0.06,
+      "visual_score": 0.5897,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7311.09,
+      "pattern": "DOMAIN/about"
+    },
+    {
+      "url": "https://hepsivaar.com",
+      "ok": true,
+      "wall_ms": 9327.7,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3107,
+      "url_score": 0.4205,
+      "behavior_score": 0.15,
+      "visual_score": 0.4124,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8908.48,
+      "pattern": "DOMAIN"
+    },
+    {
+      "url": "https://luckygame689.tech",
+      "ok": true,
+      "wall_ms": 7765.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1864,
+      "url_score": 0.3995,
+      "behavior_score": 0.06,
+      "visual_score": 0.0131,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7625.17,
+      "pattern": "DOMAIN"
+    },
+    {
+      "url": "https://pb8berkah.com/about",
+      "ok": true,
+      "wall_ms": 10956.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2595,
+      "url_score": 0.5096,
+      "behavior_score": 0.06,
+      "visual_score": 0.1581,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10823.17,
+      "pattern": "DOMAIN/about"
+    },
+    {
+      "url": "https://uni-augsburg.de/products/list",
+      "ok": true,
+      "wall_ms": 81013.2,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3556,
+      "url_score": 0.3556,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "",
+        "visual": "TimeoutError: "
+      },
+      "latency_ms": 78730.88,
+      "pattern": "DOMAIN/products/list"
+    },
+    {
+      "url": "https://londonslotvit.com/products/list",
+      "ok": true,
+      "wall_ms": 5573.4,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1504,
+      "url_score": 0.2408,
+      "behavior_score": 0.06,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 5375.34,
+      "pattern": "DOMAIN/products/list"
+    },
+    {
+      "url": "https://www.safedomain.net/",
+      "ok": true,
+      "wall_ms": 11706.7,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3424,
+      "url_score": 0.3827,
+      "behavior_score": 0.06,
+      "visual_score": 0.8266,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10891.43,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://wurmonline.com/contact",
+      "ok": true,
+      "wall_ms": 8079.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1625,
+      "url_score": 0.1786,
+      "behavior_score": 0.16,
+      "visual_score": 0.1352,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7893.02,
+      "pattern": "DOMAIN/contact"
+    },
+    {
+      "url": "https://attribuly.com/docs",
+      "ok": true,
+      "wall_ms": 5756.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2444,
+      "url_score": 0.3571,
+      "behavior_score": 0.06,
+      "visual_score": 0.3878,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 5541.02,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://babypark.jp/",
+      "ok": true,
+      "wall_ms": 11656.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1508,
+      "url_score": 0.1681,
+      "behavior_score": 0.16,
+      "visual_score": 0.0977,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 11547.07,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://www.infosport.ru",
+      "ok": true,
+      "wall_ms": 7746.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0612,
+      "url_score": 0.0182,
+      "behavior_score": 0.06,
+      "visual_score": 0.1498,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7244.44,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://www.gamersarenapro.com",
+      "ok": true,
+      "wall_ms": 10649.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1704,
+      "url_score": 0.0168,
+      "behavior_score": 0.39,
+      "visual_score": 0.0383,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10487.92,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://www.socolive55zzpz.net",
+      "ok": true,
+      "wall_ms": 6962.1,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1579,
+      "url_score": 0.1706,
+      "behavior_score": 0.06,
+      "visual_score": 0.3284,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6737.47,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://betondingen.nl/search?q=test",
+      "ok": true,
+      "wall_ms": 13302.0,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3263,
+      "url_score": 0.3406,
+      "behavior_score": 0.12,
+      "visual_score": 0.7102,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 13195.65,
+      "pattern": "DOMAIN/search?q=test"
+    },
+    {
+      "url": "https://galeriemagazine.com/en/",
+      "ok": true,
+      "wall_ms": 8012.2,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.4797,
+      "url_score": 0.5178,
+      "behavior_score": 0.32,
+      "visual_score": 0.723,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7881.02,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://bluevps.com/",
+      "ok": true,
+      "wall_ms": 8754.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1757,
+      "url_score": 0.1918,
+      "behavior_score": 0.06,
+      "visual_score": 0.3748,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8609.34,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://www.eastasiaeg.com/",
+      "ok": true,
+      "wall_ms": 9420.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2288,
+      "url_score": 0.3623,
+      "behavior_score": 0.09,
+      "visual_score": 0.2392,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7653.79,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://virtualresults.net/blog",
+      "ok": true,
+      "wall_ms": 10502.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1826,
+      "url_score": 0.3378,
+      "behavior_score": 0.06,
+      "visual_score": 0.1173,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10278.5,
+      "pattern": "DOMAIN/blog"
+    },
+    {
+      "url": "https://sisnet.ch/contact",
+      "ok": true,
+      "wall_ms": 7870.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2978,
+      "url_score": 0.2049,
+      "behavior_score": 0.06,
+      "visual_score": 0.959,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7518.29,
+      "pattern": "DOMAIN/contact"
+    },
+    {
+      "url": "https://stin.cc/contact",
+      "ok": true,
+      "wall_ms": 276.4,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1993,
+      "url_score": 0.1993,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 90.5,
+      "pattern": "DOMAIN/contact"
+    },
+    {
+      "url": "https://ilca.org/",
+      "ok": true,
+      "wall_ms": 8613.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1643,
+      "url_score": 0.2579,
+      "behavior_score": 0.06,
+      "visual_score": 0.1857,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8469.82,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://f1-boxbox.com/",
+      "ok": true,
+      "wall_ms": 12092.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2935,
+      "url_score": 0.4878,
+      "behavior_score": 0.22,
+      "visual_score": 0.052,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 11916.24,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://www.bbmundo.com/",
+      "ok": true,
+      "wall_ms": 12138.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1741,
+      "url_score": 0.2043,
+      "behavior_score": 0.16,
+      "visual_score": 0.1419,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 11900.92,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://www.odilejacob.fr/",
+      "ok": true,
+      "wall_ms": 11047.4,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3082,
+      "url_score": 0.4104,
+      "behavior_score": 0.06,
+      "visual_score": 0.6,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10347.33,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://jullyambery.net/about",
+      "ok": true,
+      "wall_ms": 8057.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1539,
+      "url_score": 0.2328,
+      "behavior_score": 0.06,
+      "visual_score": 0.184,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7793.19,
+      "pattern": "DOMAIN/about"
+    },
+    {
+      "url": "https://www.keeleklikk.ee",
+      "ok": true,
+      "wall_ms": 8337.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2884,
+      "url_score": 0.3377,
+      "behavior_score": 0.0,
+      "visual_score": 0.7665,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7759.17,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://newradio.ru/",
+      "ok": true,
+      "wall_ms": 10101.4,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1194,
+      "url_score": 0.2137,
+      "behavior_score": 0.06,
+      "visual_score": 0.0495,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 9647.13,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://naleo.org/search?q=test",
+      "ok": true,
+      "wall_ms": 10181.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1779,
+      "url_score": 0.2919,
+      "behavior_score": 0.06,
+      "visual_score": 0.1857,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10096.26,
+      "pattern": "DOMAIN/search?q=test"
+    },
+    {
+      "url": "https://www.privateregistrationxlcatlinquickquoteprofessional.com/",
+      "ok": true,
+      "wall_ms": 25786.9,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.4288,
+      "url_score": 0.7977,
+      "behavior_score": 0.06,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 25542.81,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://voegol.com/contact",
+      "ok": true,
+      "wall_ms": 8198.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1758,
+      "url_score": 0.031,
+      "behavior_score": 0.06,
+      "visual_score": 0.697,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7863.32,
+      "pattern": "DOMAIN/contact"
+    },
+    {
+      "url": "https://orumashops.com/index.html",
+      "ok": true,
+      "wall_ms": 5007.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0831,
+      "url_score": 0.0462,
+      "behavior_score": 0.12,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 4402.02,
+      "pattern": "DOMAIN/index.html"
+    },
+    {
+      "url": "https://absorbai.com",
+      "ok": true,
+      "wall_ms": 6528.6,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3109,
+      "url_score": 0.5037,
+      "behavior_score": 0.16,
+      "visual_score": 0.2269,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6308.72,
+      "pattern": "DOMAIN"
+    },
+    {
+      "url": "https://lacuevadeadulam.org/products/list",
+      "ok": true,
+      "wall_ms": 6192.2,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.315,
+      "url_score": 0.4146,
+      "behavior_score": 0.0,
+      "visual_score": 0.7458,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6024.23,
+      "pattern": "DOMAIN/products/list"
+    },
+    {
+      "url": "https://hunau.edu.cn/products/list",
+      "ok": true,
+      "wall_ms": 490.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0898,
+      "url_score": 0.0898,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 100.45,
+      "pattern": "DOMAIN/products/list"
+    },
+    {
+      "url": "https://j4j3k04p.com/",
+      "ok": true,
+      "wall_ms": 6463.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1804,
+      "url_score": 0.282,
+      "behavior_score": 0.06,
+      "visual_score": 0.218,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6212.21,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://rjghome.com/en/",
+      "ok": true,
+      "wall_ms": 24451.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2676,
+      "url_score": 0.4751,
+      "behavior_score": 0.06,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 23828.73,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://ravanelloeshop.it/?page=2",
+      "ok": true,
+      "wall_ms": 11095.1,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.138,
+      "url_score": 0.1409,
+      "behavior_score": 0.15,
+      "visual_score": 0.1084,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10921.34,
+      "pattern": "DOMAIN/?page=2"
+    },
+    {
+      "url": "https://nicepricenow.com/search?q=test",
+      "ok": true,
+      "wall_ms": 277.0,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3229,
+      "url_score": 0.3229,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 100.12,
+      "pattern": "DOMAIN/search?q=test"
+    },
+    {
+      "url": "https://springloans.co.za/search?q=test",
+      "ok": true,
+      "wall_ms": 7732.4,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3532,
+      "url_score": 0.3305,
+      "behavior_score": 0.29,
+      "visual_score": 0.5249,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7570.09,
+      "pattern": "DOMAIN/search?q=test"
+    },
+    {
+      "url": "https://dhccare.com/en/",
+      "ok": true,
+      "wall_ms": 7211.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2756,
+      "url_score": 0.443,
+      "behavior_score": 0.17,
+      "visual_score": 0.1518,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6966.89,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://primestream.us/en/",
+      "ok": true,
+      "wall_ms": 7521.1,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3132,
+      "url_score": 0.4306,
+      "behavior_score": 0.12,
+      "visual_score": 0.465,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7329.31,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://www.mzjtechnology.com/",
+      "ok": true,
+      "wall_ms": 11503.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1857,
+      "url_score": 0.3209,
+      "behavior_score": 0.06,
+      "visual_score": 0.1667,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 9240.16,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://tibbionkoloji2025.org/en/",
+      "ok": true,
+      "wall_ms": 9100.9,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3878,
+      "url_score": 0.4945,
+      "behavior_score": 0.19,
+      "visual_score": 0.5698,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8995.25,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://proctors.com.au/index.html",
+      "ok": true,
+      "wall_ms": 24886.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0595,
+      "url_score": 0.059,
+      "behavior_score": 0.06,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 24210.38,
+      "pattern": "DOMAIN/index.html"
+    },
+    {
+      "url": "https://coinflation.com/login",
+      "ok": true,
+      "wall_ms": 8250.6,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3058,
+      "url_score": 0.3911,
+      "behavior_score": 0.16,
+      "visual_score": 0.4266,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8031.38,
+      "pattern": "DOMAIN/login"
+    },
+    {
+      "url": "https://tryriot.com/",
+      "ok": true,
+      "wall_ms": 6359.1,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1511,
+      "url_score": 0.2541,
+      "behavior_score": 0.06,
+      "visual_score": 0.1271,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6100.52,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://publicseminar.org/search?q=test",
+      "ok": true,
+      "wall_ms": 10465.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2387,
+      "url_score": 0.3485,
+      "behavior_score": 0.16,
+      "visual_score": 0.1764,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10101.62,
+      "pattern": "DOMAIN/search?q=test"
+    },
+    {
+      "url": "https://greencom.net/",
+      "ok": true,
+      "wall_ms": 10806.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2335,
+      "url_score": 0.2204,
+      "behavior_score": 0.22,
+      "visual_score": 0.2869,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10431.0,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://decimal.pt/blog",
+      "ok": true,
+      "wall_ms": 19601.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1906,
+      "url_score": 0.1426,
+      "behavior_score": 0.06,
+      "visual_score": 0.5479,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 19145.05,
+      "pattern": "DOMAIN/blog"
+    },
+    {
+      "url": "https://nameserverinside.com/about",
+      "ok": true,
+      "wall_ms": 829.7,
+      "verdict": "likely_phishing",
+      "verdict_label": "High risk detected",
+      "confidence": 0.6389,
+      "url_score": 0.6389,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 143.33,
+      "pattern": "DOMAIN/about"
+    },
+    {
+      "url": "https://electromenager-compare.com/about",
+      "ok": true,
+      "wall_ms": 12235.7,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3943,
+      "url_score": 0.8295,
+      "behavior_score": 0.1,
+      "visual_score": 0.1127,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 11913.31,
+      "pattern": "DOMAIN/about"
+    },
+    {
+      "url": "https://www.skillcup.ru",
+      "ok": true,
+      "wall_ms": 19467.1,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.176,
+      "url_score": 0.01,
+      "behavior_score": 0.28,
+      "visual_score": 0.3,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 18745.62,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://sparkasse-magdeburg.de/blog",
+      "ok": true,
+      "wall_ms": 77946.9,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3962,
+      "url_score": 0.3962,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "",
+        "visual": "TimeoutError: "
+      },
+      "latency_ms": 77161.29,
+      "pattern": "DOMAIN/blog"
+    },
+    {
+      "url": "https://bodycodi.com/index.html",
+      "ok": true,
+      "wall_ms": 7622.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0783,
+      "url_score": 0.111,
+      "behavior_score": 0.06,
+      "visual_score": 0.0495,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7455.54,
+      "pattern": "DOMAIN/index.html"
+    },
+    {
+      "url": "https://tridonic.com/index.html",
+      "ok": true,
+      "wall_ms": 9371.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1546,
+      "url_score": 0.0312,
+      "behavior_score": 0.1,
+      "visual_score": 0.5104,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 9190.44,
+      "pattern": "DOMAIN/index.html"
+    },
+    {
+      "url": "https://lsmnoticias.com.br/?page=2",
+      "ok": true,
+      "wall_ms": 12233.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2417,
+      "url_score": 0.2314,
+      "behavior_score": 0.16,
+      "visual_score": 0.4259,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 11880.77,
+      "pattern": "DOMAIN/?page=2"
+    },
+    {
+      "url": "https://kakvapteke.by/?page=2",
+      "ok": true,
+      "wall_ms": 11487.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0962,
+      "url_score": 0.0795,
+      "behavior_score": 0.1,
+      "visual_score": 0.1222,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10447.57,
+      "pattern": "DOMAIN/?page=2"
+    },
+    {
+      "url": "https://www.tilengine.org/",
+      "ok": true,
+      "wall_ms": 5778.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2385,
+      "url_score": 0.2762,
+      "behavior_score": 0.0,
+      "visual_score": 0.6403,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 5574.96,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://esculab.com/about",
+      "ok": true,
+      "wall_ms": 9370.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1073,
+      "url_score": 0.022,
+      "behavior_score": 0.16,
+      "visual_score": 0.1725,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 9231.22,
+      "pattern": "DOMAIN/about"
+    },
+    {
+      "url": "https://www.jjiikkll11.com",
+      "ok": true,
+      "wall_ms": 250.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.15,
+      "url_score": 0.15,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 84.6,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://uneaune.com/?page=2",
+      "ok": true,
+      "wall_ms": 6439.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2026,
+      "url_score": 0.0703,
+      "behavior_score": 0.22,
+      "visual_score": 0.4323,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 5846.21,
+      "pattern": "DOMAIN/?page=2"
+    },
+    {
+      "url": "https://rekhtagujarati.org/blog",
+      "ok": true,
+      "wall_ms": 11820.1,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2981,
+      "url_score": 0.3172,
+      "behavior_score": 0.06,
+      "visual_score": 0.7362,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 11673.87,
+      "pattern": "DOMAIN/blog"
+    },
+    {
+      "url": "https://honda.com.pk/docs",
+      "ok": true,
+      "wall_ms": 5551.9,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0978,
+      "url_score": 0.1956,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 5389.34,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://bloommatrix.us",
+      "ok": true,
+      "wall_ms": 11578.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1861,
+      "url_score": 0.0289,
+      "behavior_score": 0.12,
+      "visual_score": 0.6329,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 11466.64,
+      "pattern": "DOMAIN"
+    },
+    {
+      "url": "https://hothindisexstories.com/login",
+      "ok": true,
+      "wall_ms": 10416.7,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3377,
+      "url_score": 0.549,
+      "behavior_score": 0.16,
+      "visual_score": 0.2707,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10302.02,
+      "pattern": "DOMAIN/login"
+    },
+    {
+      "url": "https://botticellis.org/blog",
+      "ok": true,
+      "wall_ms": 14555.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2191,
+      "url_score": 0.283,
+      "behavior_score": 0.06,
+      "visual_score": 0.4097,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 14039.08,
+      "pattern": "DOMAIN/blog"
+    },
+    {
+      "url": "https://devopscube.com/docs",
+      "ok": true,
+      "wall_ms": 5972.8,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2922,
+      "url_score": 0.4402,
+      "behavior_score": 0.12,
+      "visual_score": 0.3405,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 5701.72,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://dio.es.gov.br/en/",
+      "ok": true,
+      "wall_ms": 13211.1,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3486,
+      "url_score": 0.3436,
+      "behavior_score": 0.16,
+      "visual_score": 0.7357,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 12506.13,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://ohz4eigae2.com/contact",
+      "ok": true,
+      "wall_ms": 423.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2951,
+      "url_score": 0.2951,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 126.39,
+      "pattern": "DOMAIN/contact"
+    },
+    {
+      "url": "https://www.rdgusa.com",
+      "ok": true,
+      "wall_ms": 10886.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1544,
+      "url_score": 0.1748,
+      "behavior_score": 0.16,
+      "visual_score": 0.1023,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10751.32,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://bravekid.com/about",
+      "ok": true,
+      "wall_ms": 8302.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2124,
+      "url_score": 0.2111,
+      "behavior_score": 0.17,
+      "visual_score": 0.3,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8009.07,
+      "pattern": "DOMAIN/about"
+    },
+    {
+      "url": "https://weekli.systems/",
+      "ok": true,
+      "wall_ms": 6079.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.283,
+      "url_score": 0.3743,
+      "behavior_score": 0.06,
+      "visual_score": 0.5464,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 5799.08,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://lexicorient.com/contact",
+      "ok": true,
+      "wall_ms": 7115.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2508,
+      "url_score": 0.3422,
+      "behavior_score": 0.0,
+      "visual_score": 0.5697,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6903.61,
+      "pattern": "DOMAIN/contact"
+    },
+    {
+      "url": "https://www.cu.edu.ge/",
+      "ok": true,
+      "wall_ms": 16510.8,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.144,
+      "url_score": 0.222,
+      "behavior_score": 0.06,
+      "visual_score": 0.1561,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 15924.88,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://adlittle.com/search?q=test",
+      "ok": true,
+      "wall_ms": 15108.4,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1771,
+      "url_score": 0.1848,
+      "behavior_score": 0.0,
+      "visual_score": 0.5161,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 15011.66,
+      "pattern": "DOMAIN/search?q=test"
+    },
+    {
+      "url": "https://apkmedya.com.tr",
+      "ok": true,
+      "wall_ms": 19566.1,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.087,
+      "url_score": 0.0202,
+      "behavior_score": 0.06,
+      "visual_score": 0.2746,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 18917.96,
+      "pattern": "DOMAIN"
+    },
+    {
+      "url": "https://acgsecrets.hk/docs",
+      "ok": true,
+      "wall_ms": 7242.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0628,
+      "url_score": 0.0534,
+      "behavior_score": 0.06,
+      "visual_score": 0.0874,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7105.05,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://lidl.cz/en/",
+      "ok": true,
+      "wall_ms": 10203.1,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3747,
+      "url_score": 0.6122,
+      "behavior_score": 0.0,
+      "visual_score": 0.6493,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 9772.33,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://summitfe.org/docs",
+      "ok": true,
+      "wall_ms": 8795.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1862,
+      "url_score": 0.0935,
+      "behavior_score": 0.06,
+      "visual_score": 0.6242,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 8656.48,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://royalfloraholland.com/",
+      "ok": true,
+      "wall_ms": 7201.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2776,
+      "url_score": 0.4508,
+      "behavior_score": 0.22,
+      "visual_score": 0.0463,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7055.6,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://701bet10.com/en/",
+      "ok": true,
+      "wall_ms": 5901.4,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3695,
+      "url_score": 0.4167,
+      "behavior_score": 0.06,
+      "visual_score": 0.8939,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 5790.12,
+      "pattern": "DOMAIN/en/"
+    },
+    {
+      "url": "https://comicforum.de/contact",
+      "ok": true,
+      "wall_ms": 7152.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2151,
+      "url_score": 0.0599,
+      "behavior_score": 0.06,
+      "visual_score": 0.8358,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6762.39,
+      "pattern": "DOMAIN/contact"
+    },
+    {
+      "url": "https://daytonrealtors.org/contact",
+      "ok": true,
+      "wall_ms": 12231.3,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2575,
+      "url_score": 0.2841,
+      "behavior_score": 0.32,
+      "visual_score": 0.0791,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 11680.86,
+      "pattern": "DOMAIN/contact"
+    },
+    {
+      "url": "https://printscout.com.br/?page=2",
+      "ok": true,
+      "wall_ms": 15174.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2762,
+      "url_score": 0.2026,
+      "behavior_score": 0.21,
+      "visual_score": 0.556,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 14807.46,
+      "pattern": "DOMAIN/?page=2"
+    },
+    {
+      "url": "https://dhresource.com/blog",
+      "ok": true,
+      "wall_ms": 304.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1784,
+      "url_score": 0.1784,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 125.18,
+      "pattern": "DOMAIN/blog"
+    },
+    {
+      "url": "https://www.nwdb.info",
+      "ok": true,
+      "wall_ms": 7698.2,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2368,
+      "url_score": 0.0632,
+      "behavior_score": 0.16,
+      "visual_score": 0.7376,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 7529.36,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://empireaccess.com/index.html",
+      "ok": true,
+      "wall_ms": 14579.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1115,
+      "url_score": 0.0148,
+      "behavior_score": 0.16,
+      "visual_score": 0.2081,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 14364.61,
+      "pattern": "DOMAIN/index.html"
+    },
+    {
+      "url": "https://pr.hamburg/?page=2",
+      "ok": true,
+      "wall_ms": 10581.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1463,
+      "url_score": 0.0775,
+      "behavior_score": 0.23,
+      "visual_score": 0.1166,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 9556.08,
+      "pattern": "DOMAIN/?page=2"
+    },
+    {
+      "url": "https://brainkart.in/search?q=test",
+      "ok": true,
+      "wall_ms": 7211.4,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1988,
+      "url_score": 0.2541,
+      "behavior_score": 0.16,
+      "visual_score": 0.1659,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6975.05,
+      "pattern": "DOMAIN/search?q=test"
+    },
+    {
+      "url": "https://weezchat-ci.com/about",
+      "ok": true,
+      "wall_ms": 9775.6,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.194,
+      "url_score": 0.2657,
+      "behavior_score": 0.21,
+      "visual_score": 0.0186,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 9632.67,
+      "pattern": "DOMAIN/about"
+    },
+    {
+      "url": "https://med-stop.com/login",
+      "ok": true,
+      "wall_ms": 6996.3,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3408,
+      "url_score": 0.4586,
+      "behavior_score": 0.31,
+      "visual_score": 0.1668,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6936.56,
+      "pattern": "DOMAIN/login"
+    },
+    {
+      "url": "https://gunsys.com/docs",
+      "ok": true,
+      "wall_ms": 7506.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2064,
+      "url_score": 0.0385,
+      "behavior_score": 0.06,
+      "visual_score": 0.8349,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6946.88,
+      "pattern": "DOMAIN/docs"
+    },
+    {
+      "url": "https://koudini.ru/login",
+      "ok": true,
+      "wall_ms": 6706.4,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2472,
+      "url_score": 0.4093,
+      "behavior_score": 0.06,
+      "visual_score": 0.2975,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 6586.52,
+      "pattern": "DOMAIN/login"
+    },
+    {
+      "url": "https://ucc.edu/",
+      "ok": true,
+      "wall_ms": 11050.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1699,
+      "url_score": 0.3484,
+      "behavior_score": 0.06,
+      "visual_score": 0.0325,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 10785.11,
+      "pattern": "DOMAIN/"
+    },
+    {
+      "url": "https://guidemagazine.org/search?q=test",
+      "ok": true,
+      "wall_ms": 24703.1,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.1588,
+      "url_score": 0.2575,
+      "behavior_score": 0.06,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 24536.7,
+      "pattern": "DOMAIN/search?q=test"
+    },
+    {
+      "url": "https://www.alby.net",
+      "ok": true,
+      "wall_ms": 258.0,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.0019,
+      "url_score": 0.0019,
+      "behavior_score": 0.0,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": false,
+        "visual": false
+      },
+      "layer_errors": {
+        "behavior": "disabled by request",
+        "visual": "skipped",
+        "dns": "Domain does not resolve - browser and visual layers skipped"
+      },
+      "latency_ms": 163.5,
+      "pattern": "www.DOMAIN"
+    },
+    {
+      "url": "https://www.jmmapps.com/",
+      "ok": true,
+      "wall_ms": 24983.5,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.125,
+      "url_score": 0.1899,
+      "behavior_score": 0.06,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 24578.43,
+      "pattern": "www.DOMAIN/"
+    },
+    {
+      "url": "https://j8vh.com/search?q=test",
+      "ok": true,
+      "wall_ms": 12094.7,
+      "verdict": "legitimate",
+      "verdict_label": "Safe to visit",
+      "confidence": 0.2041,
+      "url_score": 0.2281,
+      "behavior_score": 0.18,
+      "visual_score": 0.0,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": false
+      },
+      "layer_errors": {
+        "visual": "low_visual_content"
+      },
+      "latency_ms": 11929.64,
+      "pattern": "DOMAIN/search?q=test"
+    },
+    {
+      "url": "https://pion.ru/blog",
+      "ok": true,
+      "wall_ms": 11988.5,
+      "verdict": "suspicious",
+      "verdict_label": "Proceed with caution",
+      "confidence": 0.3421,
+      "url_score": 0.3879,
+      "behavior_score": 0.32,
+      "visual_score": 0.2946,
+      "layers_available": {
+        "url": true,
+        "behavior": true,
+        "visual": true
+      },
+      "layer_errors": {},
+      "latency_ms": 11854.41,
+      "pattern": "DOMAIN/blog"
+    }
+  ]
+}
