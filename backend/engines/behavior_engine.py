@@ -249,8 +249,19 @@ def create_driver(timeout: int = None):
     opts.add_experimental_option("prefs", prefs)
     opts.add_experimental_option("excludeSwitches", ["enable-logging"])
 
+    # Resolve the primary service before the try: a misconfigured
+    # PD_CHROMEDRIVER must fail fast rather than be masked by the fallback.
     service = _build_service()
-    driver = webdriver.Chrome(service=service, options=opts)
+    try:
+        driver = webdriver.Chrome(service=service, options=opts)
+    except Exception:
+        # The fast path (Selenium Manager) could not resolve a driver. Fall
+        # back to webdriver-manager, which may consult the network - only pay
+        # that cost when the primary path has already failed.
+        fallback = _webdriver_manager_service()
+        if fallback is None:
+            raise
+        driver = webdriver.Chrome(service=fallback, options=opts)
 
     # Best-effort: works on older ChromeDriver builds, ignored on newer ones.
     try:
@@ -262,14 +273,21 @@ def create_driver(timeout: int = None):
 
 
 def _build_service():
-    """Locate a usable ChromeDriver.
+    """Locate a usable ChromeDriver for the primary launch path.
 
     Resolution order:
 
     1. ``PD_CHROMEDRIVER`` - an explicit path. Containers install a
        version-matched driver and must never try to download one at runtime.
-    2. webdriver-manager's cache (populated at image build time).
-    3. Selenium 4.6+ Selenium Manager, which resolves the driver itself.
+    2. Selenium Manager (ships with Selenium 4.6+). It resolves a
+       version-matched driver from its own cache and only downloads when
+       nothing matches.
+
+    webdriver-manager is deliberately *not* consulted here: it performs an
+    online version check on every call, which blocked for ~64s on a filtered
+    network and blew the browser layer's wall-clock budget, silently degrading
+    the analysis to URL-only. It is kept as a fallback via
+    :func:`_webdriver_manager_service` for images that pre-cached it.
     """
     from selenium.webdriver.chrome.service import Service
 
@@ -281,6 +299,14 @@ def _build_service():
         # rather than silently falling back to a download attempt.
         raise RuntimeError(f"PD_CHROMEDRIVER={explicit!r} does not exist")
 
+    return Service()
+
+
+def _webdriver_manager_service():
+    """Best-effort webdriver-manager driver, used only when Selenium Manager
+    fails. Returns ``None`` (rather than raising) if no driver is available."""
+    from selenium.webdriver.chrome.service import Service
+
     try:
         from webdriver_manager.chrome import ChromeDriverManager
 
@@ -290,7 +316,7 @@ def _build_service():
             return Service(path)
     except Exception:
         pass
-    return Service()
+    return None
 
 
 # --------------------------------------------------------------------------
