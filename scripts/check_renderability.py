@@ -133,6 +133,14 @@ def probe(url: str, timeout: int = 20) -> dict:
 
 
 def main() -> None:
+    # A page's visible text can contain characters the console codepage cannot
+    # encode (e.g. CJK or emoji); without this a print() would raise
+    # UnicodeEncodeError and abort the run mid-report.
+    try:
+        sys.stdout.reconfigure(errors="replace")
+    except Exception:
+        pass
+
     parser = argparse.ArgumentParser(
         description="Check whether sites render in headless Chrome")
     parser.add_argument("urls", nargs="+")
