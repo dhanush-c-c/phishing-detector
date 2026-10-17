@@ -54,10 +54,11 @@ Pre-registration date: 2026-10-17
 SIZE CHECK (uses no scores)
 ---------------------------
 Run before scoring; paste the printed counts into the report:
+  import pandas as pd, tldextract
   f = pd.read_csv("data/eval/final/verified_online_<DATE>.csv")
   t = pd.to_datetime(f.submission_time, utc=True, errors="coerce")
   f = f[t >= pd.Timestamp("2026-10-18", tz="UTC")].drop_duplicates("url")
-  f["domain"] = <registered_domain(f.url)>
+  f["domain"] = f.url.map(lambda u: (lambda e: f"{e.domain}.{e.suffix}" if e.suffix else e.domain)(tldextract.extract(u)))
   ex = set(pd.read_csv("data/eval/final/exclude_domains.csv").domain)
   new = f[~f.domain.isin(ex)]
   print(len(f), len(new), new.domain.nunique())   # after --since, after exclusion, unique domains
