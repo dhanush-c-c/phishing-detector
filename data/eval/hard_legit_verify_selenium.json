@@ -1,0 +1,133 @@
+{
+  "date": "2026-10-17",
+  "kind": "headless-chrome",
+  "method": "selenium get + current_url/title",
+  "checks": [
+    {
+      "url": "https://gitlab.com/users/sign_in",
+      "category": "login-portal",
+      "expected_domain": "gitlab.com",
+      "in_training": false,
+      "final_url": "https://gitlab.com/users/sign_in",
+      "title": "Just a moment...",
+      "err": null
+    },
+    {
+      "url": "https://www.facebook.com/login",
+      "category": "login-portal",
+      "expected_domain": "facebook.com",
+      "in_training": false,
+      "final_url": "https://www.facebook.com/login",
+      "title": "Facebook",
+      "err": null
+    },
+    {
+      "url": "https://slack.com/signin",
+      "category": "login-portal",
+      "expected_domain": "slack.com",
+      "in_training": false,
+      "final_url": "https://slack.com/signin",
+      "title": "Slack",
+      "err": null
+    },
+    {
+      "url": "https://www.maybank2u.com.my/",
+      "category": "bank-login",
+      "expected_domain": "maybank2u.com.my",
+      "in_training": false,
+      "final_url": "https://www.maybank2u.com.my/home/m2u/common/login.do",
+      "title": "Maybank2u | Maybank Malaysia",
+      "err": null
+    },
+    {
+      "url": "https://www.bdo.com.ph/",
+      "category": "bank-login",
+      "expected_domain": "bdo.com.ph",
+      "in_training": false,
+      "final_url": "https://www.bdo.com.ph/personal",
+      "title": "Challenge Validation",
+      "err": null
+    },
+    {
+      "url": "https://www.canada.ca/",
+      "category": "government",
+      "expected_domain": "canada.ca",
+      "in_training": false,
+      "final_url": "https://www.canada.ca/",
+      "title": "Canada.ca",
+      "err": null
+    },
+    {
+      "url": "https://www.etsy.com/your/account",
+      "category": "ecommerce-account",
+      "expected_domain": "etsy.com",
+      "in_training": false,
+      "final_url": "https://www.etsy.com/in-en/signin?from_page=https%3A%2F%2Fwww.etsy.com%2Fyour%2Faccount",
+      "title": "etsy.com",
+      "err": null
+    },
+    {
+      "url": "https://www.tokopedia.com/",
+      "category": "ecommerce-checkout",
+      "expected_domain": "tokopedia.com",
+      "in_training": false,
+      "final_url": "https://www.tokopedia.com/",
+      "title": "Situs Jual Beli Online Terlengkap, Mudah & Aman | Tokopedia",
+      "err": null
+    },
+    {
+      "url": "https://www.revolut.com/",
+      "category": "payment",
+      "expected_domain": "revolut.com",
+      "in_training": false,
+      "final_url": "https://www.revolut.com/",
+      "title": "Banking & Beyond | Revolut United Kingdom",
+      "err": null
+    },
+    {
+      "url": "https://www.mastercard.com/",
+      "category": "payment",
+      "expected_domain": "mastercard.com",
+      "in_training": false,
+      "final_url": "https://www.mastercard.com/in/en.html",
+      "title": "Mastercard \u2013 A global technology company in the payments industry | Mastercard India",
+      "err": null
+    },
+    {
+      "url": "https://is.gd/",
+      "category": "shortener",
+      "expected_domain": "is.gd",
+      "in_training": false,
+      "final_url": "https://is.gd/",
+      "title": "Just a moment...",
+      "err": null
+    },
+    {
+      "url": "https://www.linkedin.com/jobs/search/?keywords=engineer&location=India",
+      "category": "tracking-heavy",
+      "expected_domain": "linkedin.com",
+      "in_training": false,
+      "final_url": "https://www.linkedin.com/jobs/search/?keywords=engineer&location=India&position=1&pageNum=0",
+      "title": "Engineer Jobs in India (11,000+ Open Roles) | LinkedIn",
+      "err": null
+    },
+    {
+      "url": "https://www.nike.com/",
+      "category": "brand-owned",
+      "expected_domain": "nike.com",
+      "in_training": false,
+      "final_url": "https://www.nike.in/",
+      "title": "Nike. Just Do It. Nike IN",
+      "err": null
+    },
+    {
+      "url": "https://www.adidas.com/",
+      "category": "brand-owned",
+      "expected_domain": "adidas.com",
+      "in_training": false,
+      "final_url": "https://www.adidas.com/",
+      "title": "adidas",
+      "err": null
+    }
+  ]
+}

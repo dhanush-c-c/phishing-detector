@@ -255,8 +255,8 @@ production deployment needs the other layers, allow-lists, or a human-review ste
   Accuracy >= 95%                NOT MET (URL layer alone: external 83.1%,
                                  in-distribution 90.89%; fused untested)
   False-positive rate < 3%       NOT MET on Tranco (external 3.3%, CI 2.36-4.60;
-                                 in-distribution 3.48%); NOT MET on hard-legit
-                                 either (6.36%, CI 3.12-12.56, n=110; section 14)
+                                 in-distribution 3.48%); NOT MET on this hard set
+                                 (6.36%, CI 3.12-12.56, n=110; section 14)
   F1 >= 0.94                     NOT MET (external 0.8044; in-distribution ~0.912
                                  - both URL layer alone)
   Analysis latency < 5 s (P95)   URL layer 0.044 s; full pipeline UNTESTED
@@ -286,6 +286,15 @@ production deployment needs the other layers, allow-lists, or a human-review ste
   8. Ran a post-hoc replication (section 13): PhishTank re-pulled the same day, seed
      7, with 39,671 earlier-sample domains excluded. Same-day only, so it is a
      replication, not the final later-day holdout.
+  9. Hard-legit expansion, pre-scoring decisions (2026-10-17, section 14): dropped 15
+     of the 87 new rows (11 cross-domain redirects, 1 lost path, 3 already in
+     training) and relabelled 4 marketplace homepages from ecommerce-checkout to
+     brand-owned. All decided from verification alone, before any scoring of the new
+     set.
+  10. Expansion method: 87 URLs drafted from general knowledge across the existing
+     categories, without consulting per-URL model scores. The verified set was frozen
+     in commit f681028 BEFORE the confirmatory scoring run, which used the unchanged
+     calibrated scorer and threshold 0.7143.
 
 
 11. LIMITATIONS AND OPEN ITEMS
@@ -397,9 +406,13 @@ google.com), 1 lost its path (shopify.com/login->homepage), 3 were already in th
 training data (github.com, google.com), and nike.com redirected to nike.in. Four
 marketplace homepages were relabelled from ecommerce-checkout to brand-owned because
 they are homepages, not checkout pages. data/eval/hard_legit.csv records verified
-yes/no plus the 2026-10-17 date for the 72 kept batch-2 rows; the original 41 seed
-rows are left blank (they were not part of this verification pass). No reviewer name
-is recorded - the check was automated, not a human sign-off.
+yes/no plus the 2026-10-17 date for the 72 kept batch-2 rows. The original 41 seed
+rows were NOT verified by this same procedure and are left blank (blank = not assessed
+here, not failed). No reviewer name is recorded - the check was automated, not a human
+sign-off. This is a point-in-time check on 2026-10-17; the sites can change afterwards.
+Of the 72 kept new rows, 48 are bare homepages and 24 carry a path or query string (3
+have query strings); the four relabels above move entries toward bare homepages, which
+are easier than path-heavy URLs.
 
 Result at threshold 0.7143 (fixed in advance), scorer ml.calibrated_scorer:score:
                           sites   false positives   FPR       95% CI
@@ -407,16 +420,25 @@ Result at threshold 0.7143 (fixed in advance), scorer ml.calibrated_scorer:score
   new (verified)            72          2           2.78%   [0.77%,  9.57%]
   combined                 110          7           6.36%   [3.12%, 12.56%]
 
-The combined set is 110, not the 122 first estimated: 15 of the 87 new rows failed
-verification and 3 original rows overlapped training. Section 7's original-38 figure
-(13.16%) reproduces exactly.
+Count waterfall: 41 original seed + 87 new = 128 rows drafted; minus 15 verification
+failures = 113 rows in the file; minus 3 original rows whose registrable domain is in
+the training data = 110 scored. (An earlier interim figure of 122 came from the
+pre-verification overlap check, which removed only the 6 training-overlap rows; it
+predates the 15 verification drops.) Section 7's original-38 figure (13.16%)
+reproduces exactly.
 
 The two new false positives are both Amazon UK (https://www.amazon.co.uk/ and
 https://www.amazon.co.uk/gp/css/order-history); the original five are section 7's
 (services.sbi.bank.in, sbigeneral.in, login.microsoftonline.com, and two amazon.in
-paths). Adding the new sites LOWERED the pooled FPR (13.16% -> 6.36%) because the new
-batch is not flagged at this threshold; that is an observation about this set, not
-evidence of an improvement.
+paths). The new batch (2.78%) looks better than the original (13.16%), but that is NOT
+read as the model handling these sites well: the two intervals overlap (5.75-27.33 vs
+0.77-9.57), so the difference is not established; and the comparison is confounded -
+verification removed 11 cross-domain redirects (e.g. americanexpress.com -> bank.in,
+nike.com -> nike.in), which are exactly the odd URLs most likely to be false positives,
+the new URLs were
+drafted from general knowledge (favouring well-known, clean domains), and the original
+38 were assembled with the FP-prone categories in mind. Use the pooled figure below,
+not the new-batch figure.
 
 By category (combined set; counts are small, so listed, not interpreted):
   government 0/13, payment 0/11, brand-owned 0/11, tracking-heavy 0/7,
@@ -424,8 +446,14 @@ By category (combined set; counts are small, so listed, not interpreted):
   ecommerce-account 2/8, bank-login 2/24.
 
 Reading: at the calibrated operating point the URL layer flags 7 of 110 verified,
-hard-looking legitimate sites (6.4%, CI 3.1-12.6%). The PRD <3% FPR target is still
-NOT met on this set. The set now exceeds the 100-site size section 11 asked for, but
-it is a stress set and its FPR should not be read as a population estimate.
+hard-looking legitimate sites: 6.36% (CI 3.12-12.56). The combined interval's lower
+bound (3.12%) is above the 3% PRD target, so on THIS hard set the FPR target is NOT
+met. This is a deliberately adversarial stress set whose sites survived automated
+verification, so it is not a random sample of legitimate sites and its FPR must not be
+read as a population estimate; the Tranco result (3.3%, CI 2.36-4.60, section 7) is
+the closer-to-typical figure.
 Artifacts: data/eval/url_eval_summary_20261017_114349.json (its per-URL rows CSV is
-not committed).
+not committed). The verification script (scripts/verify_hard_legit.py) and its two raw
+outputs (data/eval/hard_legit_verify_http.json and
+data/eval/hard_legit_verify_selenium.json) were added in the commit immediately after
+eval-draft-2.
