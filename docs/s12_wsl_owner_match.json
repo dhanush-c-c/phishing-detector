@@ -1,0 +1,32 @@
+{
+  "test": "WSL2 owner-match test",
+  "kernel": "5.15.167.4-microsoft-standard-WSL2",
+  "date_utc": "2026-10-17T12:10:53Z",
+  "canary": "http://192.168.25.235:8765/",
+  "resolver": "10.255.255.254",
+  "scanner_user": "s12scan=1001",
+  "control_user": "s12ctl=1002",
+  "phase_a_no_rules": {
+    "control_http": "HTTP 200\nexit=0",
+    "scanner_http": "HTTP 200\nexit=0"
+  },
+  "phase_b_scanner_rules": {
+    "control_http": "HTTP 200\nexit=0",
+    "scanner_http": "URLError: <urlopen error [Errno 111] Connection refused>\nexit=1",
+    "control_dns": "resolved 12 addr(s)\nexit=0",
+    "scanner_dns": "resolved 12 addr(s)\nexit=0"
+  },
+  "rules_installed": [
+    "- -A OUTPUT -p udp -m owner --uid-owner 1001 -m comment --comment pd_s12 -m udp --dport 53 -j ACCEPT",
+    "- -A OUTPUT -p tcp -m owner --uid-owner 1001 -m comment --comment pd_s12 -m tcp --dport 53 -j ACCEPT",
+    "- -A OUTPUT -m owner --uid-owner 1001 -m comment --comment pd_s12 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT",
+    "- -A OUTPUT -d 127.0.0.0/8 -m owner --uid-owner 1001 -m comment --comment pd_s12 -j REJECT --reject-with icmp-port-unreachable",
+    "- -A OUTPUT -d 10.0.0.0/8 -m owner --uid-owner 1001 -m comment --comment pd_s12 -j REJECT --reject-with icmp-port-unreachable",
+    "- -A OUTPUT -d 172.16.0.0/12 -m owner --uid-owner 1001 -m comment --comment pd_s12 -j REJECT --reject-with icmp-port-unreachable",
+    "- -A OUTPUT -d 192.168.0.0/16 -m owner --uid-owner 1001 -m comment --comment pd_s12 -j REJECT --reject-with icmp-port-unreachable",
+    "- -A OUTPUT -d 169.254.0.0/16 -m owner --uid-owner 1001 -m comment --comment pd_s12 -j REJECT --reject-with icmp-port-unreachable",
+    "- -A OUTPUT -d 100.64.0.0/10 -m owner --uid-owner 1001 -m comment --comment pd_s12 -j REJECT --reject-with icmp-port-unreachable"
+  ],
+  "rules_remaining_after_cleanup": 0,
+  "pass": true
+}
