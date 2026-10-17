@@ -1247,9 +1247,14 @@ Two distinct causes, both handled in the code but worth knowing:
 
 **`NoSuchDriverException: Unable to obtain driver for chrome`**
 
-The first `ChromeDriverManager().install()` call downloads the driver. If it  
-is interrupted the cached binary can be incomplete. Delete  
-`~/.wdm/drivers/chromedriver` and retry.
+Driver resolution prefers Selenium Manager (Selenium 4.6+), which reuses a  
+matching driver from `~/.cache/selenium` and only downloads when none matches;  
+`webdriver-manager` is used only as a fallback (it checks for updates online on  
+every call). If a download is interrupted the cached binary can be incomplete —  
+delete `~/.cache/selenium/chromedriver` (or `~/.wdm/drivers/chromedriver`) and  
+retry. On a network that blocks the driver hosts, the browser layers otherwise  
+give up after their wall-clock budget and the analysis falls back to the  
+URL-only score, so set `PD_CHROMEDRIVER` to a local driver there.
 
 **Visual layer reports `no_reference_db`**
 
