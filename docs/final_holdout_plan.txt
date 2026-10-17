@@ -1,0 +1,102 @@
+LATER-DAY HOLDOUT PLAN (PRE-REGISTRATION)
+=========================================
+Written and committed BEFORE any data from the final pull is seen. The rules below are
+frozen here. Nothing about the run may be adjusted after the numbers are seen.
+
+Code state frozen at: bfcfcf72eae3894234ec992070630b72304a0253
+Pre-registration date: 2026-10-17
+
+1. DATE
+   One pull, on or after 2026-10-24 (about a week after the previous pull, whose feed was
+   downloaded 2026-10-17). One run. No earlier pull.
+
+2. ONLY NEW SUBMISSIONS
+   --since 2026-10-18, the day after the previous pull. The exclusion list (item 5) still
+   removes any overlap with earlier samples.
+
+3. MINIMUM SIZE
+   At least 300 phishing URLs after exclusion. At about 70% recall, 300 gives roughly
+   +/-5 points and 500 about +/-4 (n=104 gave about +/-9). If fewer than 300 are available
+   on the planned date, extend once by 3 days and report whatever is available then. Do
+   not keep pulling until the number looks good.
+
+4. EVERYTHING ELSE FROZEN
+   Same scorer (ml.calibrated_scorer:score) and threshold 0.7143 as every earlier run.
+   Nothing in the pipeline changes. sha256 of the model files:
+     9663cab3f96887db50ee79f9c1f15eb252bfbd773a6fc2a18fa8111aa51f1b11  rf_model.pkl
+     f84d4b5f0e162ff07d73849a8330ec7b8967175e48aa85fe254f9af57fdc1d89  feature_names.pkl
+     626b1ef976f3967bbd178559216934f8ac0e2f6e13e9acdc132934361025206e  calibration.json
+     828acc2511688f8497d562bcc70d7417bb3a37d4c92f4728ac40147b786dc288  calibration_metadata.json
+
+5. EXCLUSION LIST
+   Training domains + every earlier phishing domain + Tranco domains (including the
+   seed-7 sample) + every hard-legit domain. Frozen file:
+     data/eval/final/exclude_domains.csv
+     144952 domains; sha256 2b4c605a582452ac06bdcc457a7b8a34f1161bb4ced4c6182a7f9dbaa5bb9c54
+   Built from: data/processed/features.csv domains, data/eval/verified_online.csv,
+   data/eval/verified_online_fresh.csv, data/eval/top-1m.csv ranks 1000-100000,
+   data/eval/hard_legit.csv, data/eval/union_train_domains.csv.
+   (hard_legit.csv sha256 b04ff7828c428c00e67c199f9ee5ffa7fc3a6a5bee0d277d4fefd2c3dc7915d8)
+
+6. FRESH TRANCO SAMPLE
+   New seed: --seed 11 (different from the earlier 42 and 7).
+
+7. TWO ANALYSES
+   Primary: URL-level (comparable to earlier runs). Sensitivity: a second run with
+   --dedupe-domain. Many phishing URLs sit on shared hosting domains, which breaks the
+   independence assumption behind the confidence intervals, so report both.
+
+8. NOTHING PRE-JUDGED
+   Report whatever comes out. If recall is clearly below 69.5% that is a drift finding.
+   Do not re-tune the threshold.
+
+
+SIZE CHECK (uses no scores)
+---------------------------
+Run before scoring; paste the printed counts into the report:
+  f = pd.read_csv("data/eval/final/verified_online_<DATE>.csv")
+  t = pd.to_datetime(f.submission_time, utc=True, errors="coerce")
+  f = f[t >= pd.Timestamp("2026-10-18", tz="UTC")].drop_duplicates("url")
+  f["domain"] = <registered_domain(f.url)>
+  ex = set(pd.read_csv("data/eval/final/exclude_domains.csv").domain)
+  new = f[~f.domain.isin(ex)]
+  print(len(f), len(new), new.domain.nunique())   # after --since, after exclusion, unique domains
+
+
+RUN COMMANDS
+------------
+Primary (URL-level):
+  python scripts/eval_url_layer.py ^
+    --phishtank data/eval/final/verified_online_<DATE>.csv ^
+    --tranco data/eval/top-1m.csv ^
+    --hard-legit data/eval/hard_legit.csv ^
+    --train-csv data/eval/final/exclude_domains.csv ^
+    --scorer ml.calibrated_scorer:score --threshold 0.7143 ^
+    --since 2026-10-18 --n-phish 5000 --n-legit <N> --seed 11 ^
+    --out-dir data/eval/final
+
+Sensitivity (same, plus --dedupe-domain, separate out-dir):
+    ... --dedupe-domain --out-dir data/eval/final_dedupe
+
+The hard-legit set is reused, so show it as the unchanged comparison row and do not
+present it as fresh. If --n-legit is set equal to the post-exclusion phishing count, the
+combined accuracy/precision can be reported; otherwise report recall, Tranco FPR,
+ROC-AUC and the prevalence table and skip combined accuracy/precision (class-mix dependent).
+
+
+PROVENANCE (no live phishing URLs published)
+--------------------------------------------
+Keep the raw feed and the per-URL rows CSVs local (or defanged). Record in the report:
+the feed's sha256, download time, row counts at each filtering step, and the summary
+JSONs. Confirm no earlier rows CSV containing live URLs was committed to a public repo.
+
+
+AFTER THE RUN
+-------------
+- Add a new section 15, "Later-day holdout (final)". Leave section 13 as the replication.
+- Update the status line and the section 9 rows to cite the final figures; write the new
+  summary paragraph from them.
+- Commit and tag eval-draft-3, keeping earlier tags where they are. Use eval-final only at
+  submission.
+- Before tagging: search the file for [FILL], CONFIRM and stale numbers, and check that
+  every figure in section 9 and the summary traces to a summary JSON.

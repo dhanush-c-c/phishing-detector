@@ -410,9 +410,11 @@ yes/no plus the 2026-10-17 date for the 72 kept batch-2 rows. The original 41 se
 rows were NOT verified by this same procedure and are left blank (blank = not assessed
 here, not failed). No reviewer name is recorded - the check was automated, not a human
 sign-off. This is a point-in-time check on 2026-10-17; the sites can change afterwards.
-Of the 72 kept new rows, 48 are bare homepages and 24 carry a path or query string (3
-have query strings); the four relabels above move entries toward bare homepages, which
-are easier than path-heavy URLs.
+Of the 72 kept new rows, 48 are bare homepages and 24 with a path or query (of which
+3 have a query string); the four relabels above move entries toward bare homepages,
+which are easier than path-heavy URLs. Several rows come from the same organization
+(amazon.* x7, google x4, linkedin x4, apple x3, microsoft x3), so the 110-site interval
+is slightly optimistic - the effective sample size is smaller than the site count.
 
 Result at threshold 0.7143 (fixed in advance), scorer ml.calibrated_scorer:score:
                           sites   false positives   FPR       95% CI
