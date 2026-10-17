@@ -1,0 +1,498 @@
+{
+  "entries": 41,
+  "kept": 38,
+  "dropped_training_overlap": [
+    {
+      "url": "https://accounts.google.com/signin/v2/identifier",
+      "domain": "google.com"
+    },
+    {
+      "url": "https://www.google.com/search?q=bank+login&utm_source=newsletter&utm_medium=email&utm_campaign=march",
+      "domain": "google.com"
+    },
+    {
+      "url": "https://www.netflix.com/in/login",
+      "domain": "netflix.com"
+    }
+  ],
+  "false_positive_rate": 0.1579,
+  "flagged": [
+    {
+      "url": "https://bit.ly/",
+      "url_score": 0.4113
+    },
+    {
+      "url": "https://tinyurl.com/",
+      "url_score": 0.3156
+    },
+    {
+      "url": "https://www.google.co.in/search?q=weather&oq=weather",
+      "url_score": 0.4621
+    },
+    {
+      "url": "https://login.microsoftonline.com/",
+      "url_score": 0.807
+    },
+    {
+      "url": "https://services.sbi.bank.in/",
+      "url_score": 0.9498
+    },
+    {
+      "url": "https://www.sbigeneral.in/",
+      "url_score": 0.8367
+    }
+  ],
+  "results": [
+    {
+      "url": "https://www.onlinesbi.sbi/",
+      "category": "bank-login",
+      "source": "hand-curated seed",
+      "domain": "onlinesbi.sbi",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://retail.onlinesbi.sbi/retail/login.htm",
+      "category": "bank-login",
+      "source": "hand-curated seed",
+      "domain": "onlinesbi.sbi",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://netbanking.hdfcbank.com/netbanking/",
+      "category": "bank-login",
+      "source": "hand-curated seed",
+      "domain": "hdfcbank.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.icicibank.com/personal-banking/accounts/savings-account",
+      "category": "bank-login",
+      "source": "hand-curated seed",
+      "domain": "icicibank.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.axisbank.com/retail/cards/credit-card",
+      "category": "bank-login",
+      "source": "hand-curated seed",
+      "domain": "axisbank.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.paytm.com/",
+      "category": "payment",
+      "source": "hand-curated seed",
+      "domain": "paytm.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.phonepe.com/",
+      "category": "payment",
+      "source": "hand-curated seed",
+      "domain": "phonepe.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.paypal.com/in/signin",
+      "category": "payment",
+      "source": "hand-curated seed",
+      "domain": "paypal.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.irctc.co.in/nget/train-search",
+      "category": "government",
+      "source": "hand-curated seed",
+      "domain": "irctc.co.in",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.digilocker.gov.in/",
+      "category": "government",
+      "source": "hand-curated seed",
+      "domain": "digilocker.gov.in",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.incometax.gov.in/iec/foportal/",
+      "category": "government",
+      "source": "hand-curated seed",
+      "domain": "incometax.gov.in",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.india.gov.in/",
+      "category": "government",
+      "source": "hand-curated seed",
+      "domain": "india.gov.in",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.amazon.in/gp/css/order-history",
+      "category": "ecommerce-account",
+      "source": "hand-curated seed",
+      "domain": "amazon.in",
+      "url_score": 0.6008,
+      "verdict": "likely_phishing",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.amazon.in/gp/buy/checkout/ecom-checkout",
+      "category": "ecommerce-checkout",
+      "source": "hand-curated seed",
+      "domain": "amazon.in",
+      "url_score": 0.6062,
+      "verdict": "likely_phishing",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.flipkart.com/account/orders",
+      "category": "ecommerce-account",
+      "source": "hand-curated seed",
+      "domain": "flipkart.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.flipkart.com/viewcart",
+      "category": "ecommerce-checkout",
+      "source": "hand-curated seed",
+      "domain": "flipkart.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.myntra.com/my/orders",
+      "category": "ecommerce-account",
+      "source": "hand-curated seed",
+      "domain": "myntra.com",
+      "url_score": 0.0283,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.myntra.com/checkout/cart",
+      "category": "ecommerce-checkout",
+      "source": "hand-curated seed",
+      "domain": "myntra.com",
+      "url_score": 0.0188,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://bit.ly/",
+      "category": "shortener",
+      "source": "hand-curated seed",
+      "domain": "bit.ly",
+      "url_score": 0.4113,
+      "verdict": "suspicious",
+      "flagged": true,
+      "error": null
+    },
+    {
+      "url": "https://tinyurl.com/",
+      "category": "shortener",
+      "source": "hand-curated seed",
+      "domain": "tinyurl.com",
+      "url_score": 0.3156,
+      "verdict": "suspicious",
+      "flagged": true,
+      "error": null
+    },
+    {
+      "url": "https://www.google.co.in/",
+      "category": "country-domain",
+      "source": "hand-curated seed",
+      "domain": "google.co.in",
+      "url_score": 0.5871,
+      "verdict": "likely_phishing",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.google.co.in/search?q=weather&oq=weather",
+      "category": "country-domain",
+      "source": "hand-curated seed",
+      "domain": "google.co.in",
+      "url_score": 0.4621,
+      "verdict": "suspicious",
+      "flagged": true,
+      "error": null
+    },
+    {
+      "url": "https://www.amazon.in/",
+      "category": "country-domain",
+      "source": "hand-curated seed",
+      "domain": "amazon.in",
+      "url_score": 0.6286,
+      "verdict": "likely_phishing",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://login.microsoftonline.com/",
+      "category": "login-portal",
+      "source": "hand-curated seed",
+      "domain": "microsoftonline.com",
+      "url_score": 0.807,
+      "verdict": "phishing",
+      "flagged": true,
+      "error": null
+    },
+    {
+      "url": "https://login.live.com/",
+      "category": "login-portal",
+      "source": "hand-curated seed",
+      "domain": "live.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.icloud.com/",
+      "category": "login-portal",
+      "source": "hand-curated seed",
+      "domain": "icloud.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://outlook.live.com/mail/0/",
+      "category": "login-portal",
+      "source": "hand-curated seed",
+      "domain": "live.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.amazon.in/s?k=shoes&ref=nb_sb_noss_2&crid=1ABCDE&sprefix=sho",
+      "category": "tracking-heavy",
+      "source": "hand-curated seed",
+      "domain": "amazon.in",
+      "url_score": 0.2019,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.flipkart.com/search?q=laptop&otracker=search&otracker1=search&marketplace=FLIPKART&as-show=on",
+      "category": "tracking-heavy",
+      "source": "hand-curated seed",
+      "domain": "flipkart.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://in.linkedin.com/in/some-user-profile?trk=public_profile",
+      "category": "tracking-heavy",
+      "source": "hand-curated seed",
+      "domain": "linkedin.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/credit-card-offers-travel",
+      "category": "tracking-heavy",
+      "source": "hand-curated seed",
+      "domain": "hdfcbank.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://services.sbi.bank.in/",
+      "category": "bank-login",
+      "source": "hand-curated seed",
+      "domain": "bank.in",
+      "url_score": 0.9498,
+      "verdict": "phishing",
+      "flagged": true,
+      "error": null
+    },
+    {
+      "url": "https://www.sbigeneral.in/",
+      "category": "bank-login",
+      "source": "hand-curated seed",
+      "domain": "sbigeneral.in",
+      "url_score": 0.8367,
+      "verdict": "phishing",
+      "flagged": true,
+      "error": null
+    },
+    {
+      "url": "https://microsoft.com/en-in/",
+      "category": "brand-owned",
+      "source": "hand-curated seed",
+      "domain": "microsoft.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.apple.com/in/",
+      "category": "brand-owned",
+      "source": "hand-curated seed",
+      "domain": "apple.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.dropbox.com/login",
+      "category": "login-portal",
+      "source": "hand-curated seed",
+      "domain": "dropbox.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.adobe.com/in/account.html",
+      "category": "login-portal",
+      "source": "hand-curated seed",
+      "domain": "adobe.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    },
+    {
+      "url": "https://www.ebay.com/signin/",
+      "category": "login-portal",
+      "source": "hand-curated seed",
+      "domain": "ebay.com",
+      "url_score": 0.05,
+      "verdict": "legitimate",
+      "flagged": false,
+      "error": null
+    }
+  ],
+  "live": {
+    "checked": 38,
+    "alive": 22,
+    "unreachable": [
+      {
+        "url": "https://www.onlinesbi.sbi/",
+        "status": 404
+      },
+      {
+        "url": "https://www.irctc.co.in/nget/train-search",
+        "status": "ReadTimeout"
+      },
+      {
+        "url": "https://www.amazon.in/gp/css/order-history",
+        "status": 405
+      },
+      {
+        "url": "https://www.amazon.in/gp/buy/checkout/ecom-checkout",
+        "status": 405
+      },
+      {
+        "url": "https://www.myntra.com/my/orders",
+        "status": "ReadTimeout"
+      },
+      {
+        "url": "https://www.myntra.com/checkout/cart",
+        "status": "ReadTimeout"
+      },
+      {
+        "url": "https://bit.ly/",
+        "status": 405
+      },
+      {
+        "url": "https://www.amazon.in/",
+        "status": 503
+      },
+      {
+        "url": "https://login.live.com/",
+        "status": 404
+      },
+      {
+        "url": "https://outlook.live.com/mail/0/",
+        "status": 405
+      },
+      {
+        "url": "https://www.amazon.in/s?k=shoes&ref=nb_sb_noss_2&crid=1ABCDE&sprefix=sho",
+        "status": 503
+      },
+      {
+        "url": "https://in.linkedin.com/in/some-user-profile?trk=public_profile",
+        "status": 999
+      },
+      {
+        "url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/credit-card-offers-travel",
+        "status": "ReadTimeout"
+      },
+      {
+        "url": "https://services.sbi.bank.in/",
+        "status": "ConnectionError"
+      },
+      {
+        "url": "https://www.adobe.com/in/account.html",
+        "status": "SSLError"
+      },
+      {
+        "url": "https://www.ebay.com/signin/",
+        "status": 403
+      }
+    ]
+  },
+  "note": "seed set; expand to 100+ entries and hand-verify ownership before quoting the FPR as final"
+}

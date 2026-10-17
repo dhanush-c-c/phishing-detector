@@ -1,10 +1,17 @@
 PHISHING WEBSITE DETECTOR - EVALUATION REPORT
 =============================================
 
-STATUS: COMPLETE for URL layer, fusion and SSRF. Section 7 is a DEVELOPMENT
-sample (guided the calibration choices). Section 13 is the separate post-hoc run;
-it is same-day (see its caveat) and low-n for phishing. All [FILL] items below are
-filled from files in this repo; none are placeholders.
+STATUS: DRAFT FOR SUBMISSION.
+URL layer: results on a development sample and a same-day replication; the final
+  later-day holdout is pending.
+Fusion: tested (F-01..F-09).
+SSRF: submit-time validation tested; egress/redirect protection (S-12) and the
+  Linux container run are unverified.
+Behavior, visual and fused system: not evaluated at scale.
+
+SUMMARY: On unseen domains the URL layer alone reaches ~70% recall at ~3.3% false
+positives (in-distribution: 86% recall at 3.5%). Targets of 95% accuracy and <3% FPR
+are not met by the URL layer alone. Fused-system performance is untested at scale.
 
 
 1. SCOPE
@@ -28,8 +35,13 @@ the fused three-layer system. All accuracy figures below are URL layer only.
   script's >=0.60 rule, with 13 single features at 0.60-0.70, not the ~1.0 that
   construction artifacts produce. Highest: special_char_ratio 0.7034,
   entropy_url 0.6959, num_hyphens 0.6934, num_digits 0.6907; group
-  entropy_host+digit_letter_ratio 0.7409. Interpretation: genuine lexical signals,
-  reviewed and acceptable (docs/leak_check.json).
+  entropy_host+digit_letter_ratio 0.7409 (docs/leak_check.json).
+  Interpretation: the ~1.0 construction artifacts are absent, but moderate
+  single-feature signal remains (up to 0.70 for one feature, 0.74 for a pair). It may
+  reflect real lexical differences or differences between the legitimate and phishing
+  data sources; this check cannot tell them apart. The drop on external data is
+  consistent with some source shift. The dataset is not claimed to be leak-free.
+  Accepted as a moderate-signal result (see decision log, section 10).
 - In-distribution grouped test accuracy of the original model: 91.66%
   (recall 89.52%, FPR 5.76%, F1 0.9213, ROC-AUC 0.9706).
 - Before the grouped split (plain stratified 80/20), the same model reported
@@ -116,8 +128,10 @@ Scoring errors: 0.
   Combined ROC-AUC           0.8711
   URL-layer latency          p50 0.107 s, p95 0.150 s
 
-The drop from 91.66% (in-distribution) to 83.35% is the distribution shift this
-fresh feed was meant to expose.
+The drop from 91.66% (in-distribution) to 83.35% (external) is consistent with
+distribution shift between the training data and this fresh feed. The two samples
+also differ in source and class mix, so the size of the gap is not attributed to
+shift alone.
 An independent ML-layer-only measurement (ml.evaluate, 50 runs, deployed model,
 feature extraction + RF inference) gives p50 41.7 ms, p95 51.1 ms; the eval-runner
 per-URL timings above (0.107/0.150 s) are larger because they include the scorer's
@@ -151,6 +165,9 @@ Variant comparison (retrain without has_brand_kw, grouped validation, paired
 domain-level bootstrap, 300 reps): recall diff +0.002, 95% CI [-0.007, +0.011] ->
 NO clear difference. The baseline "all" variant was kept, i.e. has_brand_kw is
 retained; the 34-row signal does not survive the bootstrap.
+Operating points: if the raw operating-points table from this analysis is quoted
+later, label its raw-0.4 EXTERNAL recall (86.2%) as external. It looks like the
+in-distribution calibrated recall (86.19%, section 6) but is a different quantity.
 Artifacts: data/eval/error_analysis/report.txt and worst_*.csv.
 
 
@@ -163,8 +180,9 @@ Artifacts: data/eval/error_analysis/report.txt and worst_*.csv.
   validation 0.0029).
 - Threshold rule: lowest threshold with validation FPR <= 3%, applied on
   out-of-fold calibrated validation scores. Result: 0.7143.
-- The deployed calibrated model is trained on about 64% of the data (fit subset:
-  31,140 rows; val 7,788; test 11,072).
+- The deployed calibrated model is trained on about 62% of the data (fit subset:
+  31,140 of 50,000 rows; val 7,788; test 11,072; grouped splits do not give exact
+  proportions).
 - Calibrated probabilities reflect the TRAINING class balance, not real-world
   prevalence. "0.92" is a score relative to that mix, not a 92% chance that a random
   URL is phishing.
@@ -196,10 +214,15 @@ Reading:
   improvement is not demonstrated. Country-domain false positives fell to 0/3;
   bank-login is still 2/7.
 - External recall (69.5%) is well below the in-distribution recall (86.19%,
-  section 6) - that gap is the distribution shift.
-- ROC-AUC fell 0.8711 -> 0.8632. Verified cause: the fit-subset model's RAW scores
-  on this sample give ROC-AUC 0.8627, essentially equal to the calibrated 0.8632.
-  So the drop is the smaller training set (64% of data), NOT isotonic ties.
+  section 6) - a gap consistent with distribution shift. The gap may also include
+  differences in the phishing mix and freshness. FPR stayed essentially steady
+  (3.48% in-distribution, 3.3% external) while recall fell about 17 points, so the
+  shift mostly shows up in phishing detection. This is an observation, not a proven
+  cause.
+- ROC-AUC fell 0.8711 -> 0.8632. The fit-subset model's RAW scores on this sample
+  give ROC-AUC 0.8627, essentially equal to the calibrated 0.8632; by elimination
+  this is consistent with the smaller training subset (about 62% of the data) rather
+  than with isotonic ties. This is shown by elimination, not by a direct test.
 - The Tranco FPR uses bare homepages, which are easier than real legitimate URLs.
 - Hard-legit alternative definition: scored against the verdict tiers
   (suspicious + phishing) rather than a raw 0.5 cut, the same set was 15.8% (6/38,
@@ -229,15 +252,21 @@ production deployment needs the other layers, allow-lists, or a human-review ste
 9. PRD TARGETS
 --------------
   Target                         Status
-  Accuracy >= 95%                NOT MET (URL layer alone: 83.1%; fused untested)
-  False-positive rate < 3%       NOT MET on Tranco (3.3%, CI 2.36-4.60);
-                                 NOT DEMONSTRATED on hard-legit (n=38)
-  F1 >= 0.94                     NOT MET (0.8044, URL layer alone)
+  Accuracy >= 95%                NOT MET (URL layer alone: external 83.1%,
+                                 in-distribution 90.89%; fused untested)
+  False-positive rate < 3%       NOT MET on Tranco (external 3.3%, CI 2.36-4.60;
+                                 in-distribution 3.48%); NOT DEMONSTRATED on
+                                 hard-legit (n=38)
+  F1 >= 0.94                     NOT MET (external 0.8044; in-distribution ~0.912
+                                 - both URL layer alone)
   Analysis latency < 5 s (P95)   URL layer 0.044 s; full pipeline UNTESTED
                                  (needs live-capture latency run)
   Visual match accuracy >= 90%   UNTESTED
   Sandboxed browser execution    PARTIAL: container design done, egress rules
-                                 unverified (S-12)
+                                 unverified (S-12). S-13 (download blocking),
+                                 S-14 (huge page / infinite redirect loop) and
+                                 S-16 (log retention) are UNTESTED (not SSRF
+                                 tests; see sections 3 and 11)
 
 
 10. DECISION LOG (CHOICES MADE AFTER SEEING RESULTS)
@@ -251,11 +280,18 @@ production deployment needs the other layers, allow-lists, or a human-review ste
   5. Title/brand heuristic changed after E-01 failed. CONFIRMED (see section 3).
   6. The sample used in section 7 is the same one that motivated steps 2-4, so it is
      a development sample, not an untouched holdout.
+  7. Accepted the leak-check SUSPICIOUS verdict as a moderate-signal result (up to
+     0.70 single-feature / 0.74 pair); the dataset is not claimed to be leak-free
+     (section 2).
+  8. Ran a post-hoc replication (section 13): PhishTank re-pulled the same day, seed
+     7, with 39,671 earlier-sample domains excluded. Same-day only, so it is a
+     replication, not the final later-day holdout.
 
 
 11. LIMITATIONS AND OPEN ITEMS
 ------------------------------
-  - Distribution shift: in-distribution accuracy overstates external performance.
+  - Distribution shift: in-distribution accuracy likely overstates external
+    performance.
   - TLD shortcut learning: legitimate training data is concentrated in a few TLDs.
   - Training-data overlap with PhishTank at the source level.
   - Hard-legit set is small (37-38, target 100+); the 3% FPR claim needs about 100
@@ -266,6 +302,9 @@ production deployment needs the other layers, allow-lists, or a human-review ste
   - Live-capture latency for the browser layers not measured.
   - S-12 (redirect to internal address) unverified; DNS rebinding relies on the
     network layer.
+  - S-13 (download blocking), S-14 (huge page / infinite redirect loop) and S-16
+    (log retention) are UNTESTED; they are not SSRF tests (see section 3). Do not
+    assume they are covered by the SSRF work.
   - Cross-origin redirect counting, meta-refresh and off-screen iframes: recorded,
     see section 3.
   - Not handled: brand-new phishing kits, CAPTCHA-protected pages, sites that detect
@@ -288,12 +327,18 @@ production deployment needs the other layers, allow-lists, or a human-review ste
   python scripts/eval_url_layer.py --phishtank <export.csv> --tranco <top-1m.csv> \
       --hard-legit data/eval/hard_legit.csv --train-csv <training domains CSV> \
       --scorer ml.calibrated_scorer:score --threshold 0.7143
+  # Section 13 replication (same-day feed; union exclusion, seed 7, since 2026-10-01):
+  python scripts/eval_url_layer.py --phishtank data/eval/verified_online_fresh.csv \
+      --tranco data/eval/top-1m.csv --hard-legit data/eval/hard_legit.csv \
+      --train-csv data/eval/union_train_domains.csv \
+      --scorer ml.calibrated_scorer:score --threshold 0.7143 \
+      --since 2026-10-01 --seed 7 --out-dir data/eval/fresh
   python scripts/analyze_errors.py --rows data/eval/url_eval_rows_<stamp>.csv \
       --features ml.features:extract_features
 
 
-13. FRESH HOLDOUT (POST-HOC RUN)
---------------------------------
+13. REPLICATION (SAME-DAY FEED; FINAL HOLDOUT PENDING)
+------------------------------------------------------
 Method: PhishTank re-pulled after the section 7 run (feed mtime 2026-10-17
 06:56 UTC), Tranco sample drawn with seed 7, and the registered domains of every
 earlier sample merged into the --train-csv exclusion list (39,671 domains).
@@ -301,19 +346,23 @@ Threshold unchanged at 0.7143; no re-runs with other thresholds. Scoring errors:
 
 CAVEAT (state this plainly): the re-pull is only a few hours after the development
 sample, so 1,479 of 1,583 recent phishing submissions were already excluded as
-overlap, leaving only 104 phishing URLs. A submission-grade fresh holdout must use
-a feed pulled on a later day (new submissions), keeping the threshold fixed.
+overlap, leaving only 104 phishing URLs. A submission-grade later-day holdout must
+use a feed pulled on a later day (new submissions), keeping the threshold fixed.
 
   Download date of the feed: 2026-10-17 (mtime 06:56:19 UTC)
   Phishing recall:           70.19%   CI [60.81% - 78.14%]   (n = 104)
   Tranco FPR:                 3.60%   CI [2.61% - 4.94%]     (n = 1000)
   Hard-legit FPR (reused):   13.51%   n = 37   (CI 5.91% - 27.98%)
-  Combined precision / accuracy / ROC-AUC: 66.97% / 93.93% / 0.8942
-       (combined accuracy and precision are distorted by the 104:1000
-        phishing:legitimate ratio; the ROC-AUC is ratio-independent.)
+  ROC-AUC:                   0.8942
+       (This ROC-AUC is on a different phishing mix - only 104 URLs - so it is NOT
+        comparable to section 7's 0.8632 and is not an improvement. Combined
+        accuracy/precision are deliberately omitted here: their correct arithmetic
+        depends on the 104:1000 phishing:legitimate ratio and is easy to misquote.)
 
-Reading: the low-n phishing recall (70.2%) is consistent with section 7's 69.5%,
-and the Tranco FPR (3.6%) is consistent with 3.3% - the separation between the
-development sample and this post-hoc sample is within noise. The result does not
-contradict section 7; it is simply too small to be a distinct final number.
+Reading: the Tranco side is a genuinely independent replication (new seed 7, with
+39,671 earlier-sample domains excluded) and its FPR (3.6%) matches section 7's 3.3%.
+The phishing side is the weak part: only 104 URLs (CI 60.8-78.1), so its 70.2%
+recall is consistent with section 7's 69.5% but too small to be a distinct final
+number. The result neither contradicts nor strengthens section 7; a submission-grade
+replication needs a feed pulled on a later day (new submissions), threshold fixed.
 Artifacts: data/eval/fresh/url_eval_rows_20261017_065709.csv and summary JSON.

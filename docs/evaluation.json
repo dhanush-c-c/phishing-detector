@@ -1,0 +1,92 @@
+{
+  "split": "grouped",
+  "test_rows": 11072,
+  "metrics": {
+    "accuracy": 0.9166,
+    "precision": 0.9491,
+    "recall": 0.8952,
+    "f1": 0.9213,
+    "roc_auc": 0.9706,
+    "false_positive_rate": 0.0576,
+    "false_negative_rate": 0.1048,
+    "confusion_matrix": {
+      "tn": 4744,
+      "fp": 290,
+      "fn": 633,
+      "tp": 5405
+    }
+  },
+  "targets": {
+    "accuracy": 0.95,
+    "false_positive_rate": 0.03,
+    "f1": 0.94
+  },
+  "top_features": [
+    {
+      "feature": "special_char_ratio",
+      "importance": 0.09587002482267022
+    },
+    {
+      "feature": "entropy_url",
+      "importance": 0.08036398598249386
+    },
+    {
+      "feature": "num_digits",
+      "importance": 0.07504450252140388
+    },
+    {
+      "feature": "entropy_host",
+      "importance": 0.06962666014833217
+    },
+    {
+      "feature": "num_hyphens",
+      "importance": 0.06703922957838833
+    },
+    {
+      "feature": "avg_word_length",
+      "importance": 0.06272278002989862
+    },
+    {
+      "feature": "digit_letter_ratio",
+      "importance": 0.060541683492967874
+    },
+    {
+      "feature": "domain_length",
+      "importance": 0.05046722982257903
+    },
+    {
+      "feature": "longest_word_length",
+      "importance": 0.04360855814068735
+    },
+    {
+      "feature": "hostname_length",
+      "importance": 0.032561403404915035
+    }
+  ],
+  "leak_check": {
+    "verdict": "SUSPICIOUS",
+    "suspicious_single_features": [
+      "special_char_ratio",
+      "entropy_url",
+      "num_hyphens",
+      "num_digits",
+      "digit_letter_ratio",
+      "avg_word_length",
+      "longest_word_length",
+      "entropy_host",
+      "hostname_length",
+      "hyphens_in_domain",
+      "digits_in_domain",
+      "path_length",
+      "url_length"
+    ],
+    "threshold": 0.6
+  },
+  "latency_url_layer": {
+    "runs": 50,
+    "p50_ms": 41.73,
+    "p95_ms": 51.07,
+    "note": "URL feature extraction + RF inference; excludes network and browser layers"
+  },
+  "ablation": null
+}

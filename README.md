@@ -8,6 +8,16 @@ fingerprinting** into a single, explainable confidence score.
 > SJB Institute of Technology, Bengaluru
 
 > Full hardening evaluation report: [`docs/EVALUATION.txt`](docs/EVALUATION.txt).
+>
+> Data & model notes: the report's numbers are traceable through the committed
+> aggregate summaries (`data/eval/**/url_eval_summary_*.json`), the doc reports
+> (`docs/evaluation.json`, `docs/leak_check.json`, `docs/hard_legit.json`) and
+> `ml/models_calibrated/calibration*.json`. Intentionally NOT committed (large,
+> and they embed live phishing URLs): the raw feeds
+> (`data/eval/verified_online*.csv`, `top-1m.csv`, `union_train_domains.csv`),
+> the per-URL scoring rows (`data/eval/**/url_eval_rows_*.csv`), the
+> `data/eval/error_analysis/` dumps, and the model binaries (`*.pkl`). Regenerate
+> them with the commands in `docs/EVALUATION.txt` §12.
 
   
 

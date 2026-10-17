@@ -1,0 +1,301 @@
+{
+  "dataset": "features.csv",
+  "rows": 50000,
+  "features": 48,
+  "threshold": 0.6,
+  "single_feature": [
+    {
+      "feature": "special_char_ratio",
+      "accuracy": 0.7034
+    },
+    {
+      "feature": "entropy_url",
+      "accuracy": 0.6959
+    },
+    {
+      "feature": "num_hyphens",
+      "accuracy": 0.6934
+    },
+    {
+      "feature": "num_digits",
+      "accuracy": 0.6907
+    },
+    {
+      "feature": "digit_letter_ratio",
+      "accuracy": 0.6819
+    },
+    {
+      "feature": "avg_word_length",
+      "accuracy": 0.6771
+    },
+    {
+      "feature": "longest_word_length",
+      "accuracy": 0.6644
+    },
+    {
+      "feature": "entropy_host",
+      "accuracy": 0.6572
+    },
+    {
+      "feature": "hostname_length",
+      "accuracy": 0.6381
+    },
+    {
+      "feature": "hyphens_in_domain",
+      "accuracy": 0.6334
+    },
+    {
+      "feature": "digits_in_domain",
+      "accuracy": 0.6118
+    },
+    {
+      "feature": "path_length",
+      "accuracy": 0.6046
+    },
+    {
+      "feature": "url_length",
+      "accuracy": 0.6016
+    },
+    {
+      "feature": "has_brand_kw",
+      "accuracy": 0.5717
+    },
+    {
+      "feature": "num_brand_kw",
+      "accuracy": 0.5717
+    },
+    {
+      "feature": "brand_in_subdomain_or_path",
+      "accuracy": 0.5703
+    },
+    {
+      "feature": "num_letters",
+      "accuracy": 0.5609
+    },
+    {
+      "feature": "has_https",
+      "accuracy": 0.5507
+    },
+    {
+      "feature": "has_suspicious_word",
+      "accuracy": 0.5475
+    },
+    {
+      "feature": "num_ampersand",
+      "accuracy": 0.5462
+    },
+    {
+      "feature": "query_length",
+      "accuracy": 0.5429
+    },
+    {
+      "feature": "num_equal",
+      "accuracy": 0.5424
+    },
+    {
+      "feature": "tld_suspicious",
+      "accuracy": 0.5309
+    },
+    {
+      "feature": "num_suspicious_words",
+      "accuracy": 0.5279
+    },
+    {
+      "feature": "domain_length",
+      "accuracy": 0.5244
+    },
+    {
+      "feature": "has_login_token",
+      "accuracy": 0.5227
+    },
+    {
+      "feature": "num_underscore",
+      "accuracy": 0.5222
+    },
+    {
+      "feature": "domain_token_count",
+      "accuracy": 0.5221
+    },
+    {
+      "feature": "num_special_chars",
+      "accuracy": 0.5188
+    },
+    {
+      "feature": "num_subdomains",
+      "accuracy": 0.5176
+    },
+    {
+      "feature": "num_dots",
+      "accuracy": 0.5108
+    },
+    {
+      "feature": "num_percent",
+      "accuracy": 0.5107
+    },
+    {
+      "feature": "has_hex_encoding",
+      "accuracy": 0.5106
+    },
+    {
+      "feature": "num_at",
+      "accuracy": 0.5096
+    },
+    {
+      "feature": "is_ip",
+      "accuracy": 0.5091
+    },
+    {
+      "feature": "tld_length",
+      "accuracy": 0.5091
+    },
+    {
+      "feature": "num_question",
+      "accuracy": 0.505
+    },
+    {
+      "feature": "has_redirect_token",
+      "accuracy": 0.5046
+    },
+    {
+      "feature": "redirect_token_count",
+      "accuracy": 0.5046
+    },
+    {
+      "feature": "port_present",
+      "accuracy": 0.503
+    },
+    {
+      "feature": "num_slashes",
+      "accuracy": 0.5025
+    },
+    {
+      "feature": "dots_in_domain",
+      "accuracy": 0.5022
+    },
+    {
+      "feature": "shortener_in_path",
+      "accuracy": 0.5017
+    },
+    {
+      "feature": "num_tilde",
+      "accuracy": 0.5016
+    },
+    {
+      "feature": "double_slash_in_path",
+      "accuracy": 0.5004
+    },
+    {
+      "feature": "hostname_is_punycode",
+      "accuracy": 0.5003
+    },
+    {
+      "feature": "is_shortened",
+      "accuracy": 0.5002
+    },
+    {
+      "feature": "num_hash",
+      "accuracy": 0.5
+    }
+  ],
+  "suspicious_single_features": [
+    {
+      "feature": "special_char_ratio",
+      "accuracy": 0.7034
+    },
+    {
+      "feature": "entropy_url",
+      "accuracy": 0.6959
+    },
+    {
+      "feature": "num_hyphens",
+      "accuracy": 0.6934
+    },
+    {
+      "feature": "num_digits",
+      "accuracy": 0.6907
+    },
+    {
+      "feature": "digit_letter_ratio",
+      "accuracy": 0.6819
+    },
+    {
+      "feature": "avg_word_length",
+      "accuracy": 0.6771
+    },
+    {
+      "feature": "longest_word_length",
+      "accuracy": 0.6644
+    },
+    {
+      "feature": "entropy_host",
+      "accuracy": 0.6572
+    },
+    {
+      "feature": "hostname_length",
+      "accuracy": 0.6381
+    },
+    {
+      "feature": "hyphens_in_domain",
+      "accuracy": 0.6334
+    },
+    {
+      "feature": "digits_in_domain",
+      "accuracy": 0.6118
+    },
+    {
+      "feature": "path_length",
+      "accuracy": 0.6046
+    },
+    {
+      "feature": "url_length",
+      "accuracy": 0.6016
+    }
+  ],
+  "groups": [
+    {
+      "features": [
+        "path_length"
+      ],
+      "accuracy": 0.6131
+    },
+    {
+      "features": [
+        "url_length"
+      ],
+      "accuracy": 0.6232
+    },
+    {
+      "features": [
+        "num_dots"
+      ],
+      "accuracy": 0.5277
+    },
+    {
+      "features": [
+        "entropy_url"
+      ],
+      "accuracy": 0.6959
+    },
+    {
+      "features": [
+        "has_https"
+      ],
+      "accuracy": 0.5507
+    },
+    {
+      "features": [
+        "num_hyphens",
+        "domain_length"
+      ],
+      "accuracy": 0.6953
+    },
+    {
+      "features": [
+        "entropy_host",
+        "digit_letter_ratio"
+      ],
+      "accuracy": 0.7409
+    }
+  ],
+  "verdict": "SUSPICIOUS"
+}

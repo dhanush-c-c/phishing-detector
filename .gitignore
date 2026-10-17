@@ -1,0 +1,57 @@
+# ---- Python ----
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+# pytest scratch dirs / captured output from local runs
+.pytest_tmp*/
+.pytest_out*.txt
+
+# ---- ML artefacts (regenerate with ml/train.py) ----
+*.pkl
+ml/models/*.pkl
+ml/models/*.png
+
+# ---- Data (download with scripts/fetch_datasets.py) ----
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.csv
+
+# ---- Evaluation data: large and/or contains live phishing URLs ----
+# Raw feeds
+data/eval/verified_online*.csv
+data/eval/top-1m.csv
+data/eval/union_train_domains.csv
+# Per-URL scoring rows and per-URL error dumps (live phishing URLs)
+data/eval/**/url_eval_rows_*.csv
+data/eval/error_analysis/
+# Working scratch
+data/eval/md_vs_txt.diff
+# Fitted model binaries
+ml/models_calibrated/*.pkl
+
+# ---- Screenshots / cache ----
+screenshots/reference/*.png
+screenshots/cache/
+!screenshots/reference/.gitkeep
+
+# ---- Node / React ----
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-error.log*
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# ---- Local config ----
+.env
+.env.local
