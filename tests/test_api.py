@@ -178,6 +178,84 @@ def test_unresolvable_domain_returns_422_in_strict_mode(api_client,
     assert response.json()["detail"]["error_code"] == "UNRESOLVABLE_DOMAIN"
 
 
+def _real_pipeline_client(monkeypatch, resolver):
+    """A TestClient that uses the REAL fusion pipeline (app.analyze unstubbed).
+
+    The resolver is injected so ``backend.security.validate_target`` really
+    runs, and the three browser entry points are replaced with spies that raise,
+    so the test fails loudly if a DNS failure ever lets a browser layer run.
+    """
+    from fastapi.testclient import TestClient
+
+    from backend import fusion
+    from backend import security
+
+    calls = {"browser_session": 0, "analyze_behavior": 0, "analyze_visual": 0}
+
+    def _spy(name):
+        def _boom(*args, **kwargs):
+            calls[name] += 1
+            raise AssertionError(f"{name} must not run for an unresolved host")
+        return _boom
+
+    monkeypatch.setattr(security.socket, "getaddrinfo", resolver)
+    monkeypatch.setattr(app_module, "is_model_ready", lambda: True)
+    monkeypatch.setattr(fusion, "run_browser_session", _spy("browser_session"))
+    monkeypatch.setattr(fusion, "analyze_behavior", _spy("analyze_behavior"))
+    monkeypatch.setattr(fusion, "analyze_visual", _spy("analyze_visual"))
+    return TestClient(app_module.app), calls
+
+
+def test_dns_failure_is_url_only_and_never_starts_the_browser(monkeypatch):
+    """gaierror at validation -> HTTP 200, ML-only, and no browser layer runs."""
+    import socket
+
+    def _nxdomain(host, port, *args, **kwargs):
+        raise socket.gaierror(-2, "Name or service not known")
+
+    monkeypatch.setattr(config, "STRICT_DNS", False)
+    client, calls = _real_pipeline_client(monkeypatch, _nxdomain)
+
+    response = client.post(
+        "/api/v1/analyze",
+        json={"url": "http://this-host-does-not-resolve.invalid/"})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["dns_resolved"] is False
+    assert body["layers_used"] == 1
+    assert body["layers_available"] == {
+        "url": True, "behavior": False, "visual": False}
+    assert "dns" in body["layer_errors"]
+    assert calls == {"browser_session": 0, "analyze_behavior": 0,
+                     "analyze_visual": 0}
+
+
+def test_private_address_at_validation_returns_422(monkeypatch):
+    """A resolver answering a private IP at validation is refused (HTTP 422).
+
+    This is the submit-time check only. It cannot see a TOCTOU change where the
+    validation lookup returns a public IP and the browser's later lookup returns
+    a private one; DNS rebinding in that window is covered only by the
+    network-layer egress rules (S-12), not by this function.
+    """
+    import socket
+
+    def _private(host, port, *args, **kwargs):
+        return [(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP, "",
+                 ("10.0.0.5", port or 443))]
+
+    client, calls = _real_pipeline_client(monkeypatch, _private)
+
+    response = client.post(
+        "/api/v1/analyze", json={"url": "http://internal.example.com/"})
+
+    assert response.status_code == 422
+    assert response.json()["detail"]["error_code"] == "BLOCKED_ADDRESS"
+    assert calls == {"browser_session": 0, "analyze_behavior": 0,
+                     "analyze_visual": 0}
+
+
 def test_analyze_options_are_validated(api_client):
     response = api_client.post("/api/v1/analyze", json={
         "url": "https://example.com",
