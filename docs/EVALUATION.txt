@@ -378,6 +378,15 @@ production deployment needs the other layers, allow-lists, or a human-review ste
      and it is unchanged since that commit. ml/ (including ml/calibrated_scorer.py)
      and backend/engines/url_engine.py are untouched. The post-freeze
      behavior_engine.py edit (item 12) is off the holdout scoring path.
+  14. 2026-10-18, before the pull: no alternative source. If the unauthenticated
+      download fails, retry once the same day, then use the single 3-day
+      extension to 2026-10-27, then report whatever exists. If PhishTank is
+      unavailable past that, report the outcome and do not substitute another
+      feed. Decided before any feed is pulled; because the last sentence goes
+      beyond the committed plan's extension rule and this report is editable
+      (not frozen), the same wording is also in the provenance email, which is
+      the timestamp outside the repo. The download itself is unauthenticated per
+      the plan amendment of 2026-10-18 (no PHISHTANK_API_KEY).
 
 
 11. LIMITATIONS AND OPEN ITEMS
