@@ -101,14 +101,25 @@ Behavior signals (browser marker tests)
 
 SSRF protection
   - validate_target (backend/security.py): http/https only, hostname via
-    urlparse, every resolved address must be globally routable and not multicast,
-    fail closed on DNS failure.
+    urlparse, every resolved address must be globally routable and not multicast.
+    It fails closed: an unresolvable host raises UNRESOLVABLE_DOMAIN.
+  - DNS default at the endpoint (backend/app.py check_domain_resolves): an
+    INVALID_URL always returns 400 and a BLOCKED_ADDRESS always returns 422, but
+    a host that does not resolve is analysed STRUCTURALLY rather than refused -
+    HTTP 200, ML/URL layer only, dns_resolved=false, behavior and visual layers
+    disabled, with a layer_errors.dns note. Setting PD_STRICT_DNS=1 restores the
+    PRD's 422 UNRESOLVABLE_DOMAIN. This default is deliberate (a dead domain is
+    itself informative and refusing to answer helps nobody); validate_target
+    itself still fails closed, and the endpoint catches only the
+    UNRESOLVABLE_DOMAIN code to degrade.
   - Tests S-01..S-11 plus 2 API integration tests: 19 passed, 1 skipped
     (tests/test_ssrf.py). S-13..S-16 (download, huge page, rate limit, log
     retention) are NOT implemented as SSRF tests; rate limiting is covered
     separately in test_api.py. On Windows, numeric hosts such as 2130706433 fail
-    in getaddrinfo and return UNRESOLVABLE_DOMAIN instead of BLOCKED_ADDRESS (both
-    are HTTP 422). Linux container run: NOT PERFORMED (no Docker on this host).
+    in getaddrinfo to UNRESOLVABLE_DOMAIN instead of BLOCKED_ADDRESS (both raise
+    from validate_target; at the endpoint BLOCKED_ADDRESS is 422 while
+    UNRESOLVABLE_DOMAIN degrades to 200 by default, or 422 under PD_STRICT_DNS=1).
+    Linux container run: NOT PERFORMED (no Docker on this host).
   - S-12 (public URL redirecting to an internal address, blocked by an egress rule):
     VERIFIED on 2026-10-17 with a WSL2 owner-match test
     (scripts/s12_wsl_owner_match.sh, docs/s12_wsl_owner_match.json). Two restricted
@@ -281,8 +292,10 @@ production deployment needs the other layers, allow-lists, or a human-review ste
                                  (6.36%, CI 3.12-12.56, n=110; section 14)
   F1 >= 0.94                     NOT MET (external 0.8044; in-distribution ~0.912
                                  - both URL layer alone)
-  Analysis latency < 5 s (P95)   NOT MET for the full pipeline: P95 16.7 s, p50
-                                 7.3 s (Appendix A). URL layer alone is 0.044 s.
+  Analysis latency < 5 s (P95)   NOT MET for the full pipeline: P95 13.0 s, p50
+                                 7.3 s (Appendix A, rerun on the fixed tree at
+                                 commit 39d7965; the first run was P95 16.7 s).
+                                 URL layer alone is 0.044 s.
   Visual match accuracy >= 90%   UNTESTED
   Sandboxed browser execution    PARTIAL: container design done; the egress redirect
                                  block (S-12) VERIFIED via a WSL2 owner-match test,
@@ -318,6 +331,24 @@ production deployment needs the other layers, allow-lists, or a human-review ste
      categories, without consulting per-URL model scores. The verified set was frozen
      in commit f681028 BEFORE the confirmatory scoring run, which used the unchanged
      calibrated scorer and threshold 0.7143.
+  11. Development ablation and full-pipeline latency (Appendix A): a live 240-URL
+     convenience sample (seed 5) run on behavior_engine blob a58e6be at commit
+     150513c; results committed in f1f30b3. Behavior signals were unavailable for 1
+     of 240 rows (0.4%) - the same row for the URL+behavior and three-layer
+     configurations - so the ablation is not materially affected by missing behavior
+     signals.
+  12. Post-freeze driver-resolution edit (backend/engines/behavior_engine.py, commit
+     39d7965): prefer Selenium Manager for the primary launch path, keep
+     webdriver-manager as a fallback, and fail fast on a bad PD_CHROMEDRIVER. Reason:
+     on a filtered network webdriver-manager ran an online version check on every
+     call, blocked for about 64 s, blew the browser layer's wall-clock budget and
+     silently degraded the analysis to URL-only. Signal logic is untouched, so the
+     ablation scores are unchanged. The frozen holdout scoring path
+     (ml.calibrated_scorer -> ml.features) does not import this module, so the
+     pre-registered holdout is unaffected. Because the original latency run (blob
+     a58e6be, WSL2) could include the 64 s stall, latency was rerun on the fixed tree;
+     the rerun (docs/latency_full_rerun.json) is the headline in section 9 and the
+     original (docs/latency_full.json) is kept for comparison.
 
 
 11. LIMITATIONS AND OPEN ITEMS
@@ -332,8 +363,9 @@ production deployment needs the other layers, allow-lists, or a human-review ste
   - Tranco sample is bare homepages (optimistic FPR).
   - Behavior and visual layers: measured only on a 240-URL convenience sample
     (Appendix A), not at the URL layer's scale; no representative live evaluation.
-  - Full-pipeline latency measured on 50 URLs only (Appendix A): P95 16.7 s. Name
-    resolution and the browser layers dominate; a single host and VM overhead apply.
+  - Full-pipeline latency measured on 50 URLs only (Appendix A): P95 13.0 s on the
+    fixed tree (16.7 s in the first run). Name resolution and the browser layers
+    dominate; a single host and VM/host overhead apply.
   - S-12 (redirect to internal address) VERIFIED via a WSL2 owner-match test, but the
     Docker image run is not performed, so image-level egress isolation is unverified;
     DNS rebinding relies on that network layer.
@@ -514,8 +546,13 @@ A.1 METHOD
   Fusion weights were frozen at url 0.40 / behavior 0.40 / visual 0.20
   (backend/config.py); the fused score renormalises over the layers that ran. No
   threshold or weight was tuned.
-- Coverage: behavior signals on 239/240 URLs; a usable visual score (screenshot plus a
-  reference match) on 215/240.
+- Coverage: behavior signals on 239/240 URLs (behavior unavailable for 1/240 = 0.4%,
+  the same row for the URL+behavior and three-layer configurations, whose fusion then
+  renormalises to URL-only for it); a usable visual score (screenshot plus a reference
+  match) on 215/240.
+- Code state: behavior_engine.py blob a58e6be (unchanged since commit 9c498f7), run at
+  commit 150513c, results committed in f1f30b3. The later driver-resolution edit
+  (section 10, item 12) does not change signal logic, so these scores are unaffected.
 
 A.2 ROC-AUC (primary; 10,000 bootstrap resamples, seed 5)
 ```
@@ -551,17 +588,37 @@ At the alert boundary the fused system recovers a little recall over URL-only bu
 far more legitimate sites (13-16% vs 1.7%). This is the scale mismatch, not a tuned
 operating point.
 
-A.4 FULL-PIPELINE LATENCY (n = 50; 25 phishing, 25 legitimate)
+A.4 FULL-PIPELINE LATENCY (n = 50: 25 phishing, 25 legitimate)
+Sample: 25 live phishing URLs (PhishTank submissions dated on or before 2026-10-17) and
+25 legitimate Tranco bare homepages - half the sample is live phishing, not benign-only.
+Headline = the rerun on the fixed tree (commit 39d7965, docs/latency_full_rerun.json);
+the original run (blob a58e6be / commit f1f30b3, docs/latency_full.json) is kept for
+comparison.
 ```
-  p50    7,251 ms
-  p95   16,715 ms
-  mean   9,658 ms
-  min    3,716 ms
-  max   74,779 ms
+                         rerun all 50   rerun full 44   first run all 50
+  p50                       7,341 ms       7,261 ms          7,251 ms
+  p95                      12,953 ms      11,889 ms         16,715 ms
+  mean                      7,605 ms       7,311 ms          9,658 ms
+  min                       3,411 ms       3,411 ms          3,716 ms
+  max                      19,707 ms      13,641 ms         74,779 ms
+  partial analyses             6/50            n/a              7/50
 ```
-7 of 50 analyses were partial (one or more layers dropped, mainly the visual layer with
-no reference match). The P95 is about 3.3x the PRD's 5 s target; name resolution and the
-browser layers dominate.
+"Full 44" is the 44 analyses where all three layers ran; the 6 partial runs (a layer
+dropped, mainly the visual layer with no reference match) are excluded from that column
+and included in the "all 50" column. The partial runs are not the slow ones - excluding
+them lowers P95.
+Imprecision: n=50 is small. A 10,000-resample bootstrap (seed 5) puts the P95 95%
+interval at 10.5-17.0 s over all 50 (9.9-13.4 s over the 44 full-pipeline runs), so quote
+the interval, not the point estimate.
+Reading: the rerun P95 (12.95 s all, 11.89 s full) is roughly 2.4-2.6x the PRD's 5 s
+target (first run 3.3x); name resolution and the browser layers dominate. P95 and max
+fell sharply while p50 barely moved, consistent with removing webdriver-manager's
+per-call online check (section 10, item 12). Environment difference: the first run was on
+a single host inside a WSL2 VM (Linux Chrome on the isolated ablation distro); the rerun
+is on the Windows host (Chrome 155.0.8059.80). Both used the fixed 8 s page-load timeout
+and the same regenerated seed-5 sample, so the host and OS changed as well as the driver
+path: the improvement cannot be attributed to the fix alone and is a lower bound on its
+effect.
 
 A.5 CAVEATS
 - A convenience sample of 240 URLs on one machine; not representative of live traffic.
@@ -569,14 +626,20 @@ A.5 CAVEATS
   to a different final page.
 - Phishing URLs are a single day's submissions; legitimate URLs are Tranco bare
   homepages, which are easier than real legitimate URLs.
-- Latency used a fixed 8 s page-load timeout on a single host inside a WSL2 VM.
+- Latency used a fixed 8 s page-load timeout. The first run was on a single host inside
+  a WSL2 VM; the headline rerun is on the Windows host. The two runs differ in host and
+  OS as well as in the driver-resolution fix, so the p95 improvement cannot be
+  attributed to the fix alone.
 - These numbers are indicative and must not be quoted as the model's general
   performance.
 
 A.6 ARTIFACTS
 - docs/ablation_plan.txt (pre-registered before collection), docs/ablation_result.json,
-  docs/latency_full.json.
+  docs/latency_full.json (first latency run), docs/latency_full_rerun.json (headline
+  rerun on the fixed tree).
 - Scripts: scripts/ablation_collect.py, scripts/ablation_score.py,
   scripts/latency_capture.py.
 - Per-URL rows (which contain live URLs) are kept locally under data/eval/ablation/ and
-  are not committed.
+  are not committed. The per-URL sample/rows from the isolated distro were removed with
+  the throwaway distro; the seed-5 sample used by the latency rerun was regenerated
+  deterministically from the same feeds (scripts/ablation_collect.build_sample).
