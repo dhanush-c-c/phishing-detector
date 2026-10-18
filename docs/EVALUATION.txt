@@ -73,9 +73,18 @@ Fusion
     (browser_error / browser_skipped; visual status != "ok").
   - F-09 (all layers unavailable): PASS. Verdict is "unavailable", not
     "legitimate" (tests/test_fusion.py::test_F09_all_layers_unavailable_is_not_legitimate).
-  - Partial-analysis note shown to the user when fewer than three layers ran:
+  - Partial-analysis notice shown to the user when fewer than three layers ran:
     DONE. Response carries partial_analysis, layers_used and analysis_note
-    (asserted in test_F08); frontend ResultCard.jsx renders the note.
+    (asserted in test_F08); frontend ResultCard.jsx renders the note plus a badge
+    beside every partial verdict - "URL-only score" when only the URL layer ran,
+    otherwise "Partial score (N of 3 layers)" - and, when the domain did not
+    resolve, a "Domain did not resolve - URL-only score" notice. No partial
+    verdict is shown without a label.
+  - Demo chips (frontend UrlForm.jsx): the "Phishing" and "Clone" example hosts
+    do not resolve, so those chips return URL-only scores (Clone therefore cannot
+    show a visual match); the third chip is relabelled "Blocked IP" (203.0.113.45,
+    refused as BLOCKED_ADDRESS). Recorded outcomes: Safe (sbi.co.in) legitimate;
+    Phishing 96% and Clone 87%, both URL-only; Blocked IP error card.
 
 Behavior signals (browser marker tests)
   - Audit found no leaked-variable bug, redirects use Navigation Timing, and iframe
@@ -120,6 +129,17 @@ SSRF protection
     from validate_target; at the endpoint BLOCKED_ADDRESS is 422 while
     UNRESOLVABLE_DOMAIN degrades to 200 by default, or 422 under PD_STRICT_DNS=1).
     Linux container run: NOT PERFORMED (no Docker on this host).
+  - Mocked-resolver tests (tests/test_api.py, hermetic - no network, no browser):
+    a resolver that raises gaierror at validation yields HTTP 200,
+    dns_resolved=false, only the URL layer scored, and the browser / behavior /
+    visual entry points are never called (spies assert this); a resolver that
+    answers a private address at validation yields 422 BLOCKED_ADDRESS. These pin
+    the default and confirm no browser layer runs for an unresolved host.
+  - DNS rebinding (TOCTOU) is NOT covered by the submit-time check: if the
+    validation lookup returns a public address and the browser's later lookup
+    returns a private one, only the network-layer egress rules stop it - and
+    those (S-12) are exercised by the WSL2 owner-match test but NOT by the Docker
+    image run, so image-level egress isolation remains unverified.
   - S-12 (public URL redirecting to an internal address, blocked by an egress rule):
     VERIFIED on 2026-10-17 with a WSL2 owner-match test
     (scripts/s12_wsl_owner_match.sh, docs/s12_wsl_owner_match.json). Two restricted
@@ -349,6 +369,15 @@ production deployment needs the other layers, allow-lists, or a human-review ste
      a58e6be, WSL2) could include the 64 s stall, latency was rerun on the fixed tree;
      the rerun (docs/latency_full_rerun.json) is the headline in section 9 and the
      original (docs/latency_full.json) is kept for comparison.
+  13. Freeze-scope check (bfcfcf7..HEAD limited to ml/, scripts/eval_url_layer.py,
+     backend/engines/url_engine.py, data/eval/final/): the only difference is
+     data/eval/final/exclude_domains.csv, which did not exist at bfcfcf7 and was
+     created by the holdout pre-registration commit 0fb0580. It is a holdout
+     input, not code; its sha256 is
+     2b4c605a582452ac06bdcc457a7b8a34f1161bb4ced4c6182a7f9dbaa5bb9c54
+     and it is unchanged since that commit. ml/ (including ml/calibrated_scorer.py)
+     and backend/engines/url_engine.py are untouched. The post-freeze
+     behavior_engine.py edit (item 12) is off the holdout scoring path.
 
 
 11. LIMITATIONS AND OPEN ITEMS
