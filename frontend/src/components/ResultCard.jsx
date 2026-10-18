@@ -6,6 +6,12 @@ import { pct, verdictStyle } from "../theme";
 export default function ResultCard({ result, onReset }) {
   const [showBreakdown, setShowBreakdown] = useState(true);
   const v = verdictStyle(result.verdict);
+  const urlOnly = result.layers_used === 1;
+  const unresolved = result.dns_resolved === false;
+  const partial = result.layers_used < 3;
+  const scoreLabel = urlOnly
+    ? "URL-only score"
+    : `Partial score (${result.layers_used} of 3 layers)`;
 
   const layers = [
     {
@@ -65,6 +71,11 @@ export default function ResultCard({ result, onReset }) {
                     whitelisted domain
                   </span>
                 )}
+                {partial && (
+                  <span className="chip bg-slate-100 text-slate-700 border-slate-300">
+                    {scoreLabel}
+                  </span>
+                )}
               </div>
               <p className={`mt-2 text-sm font-medium ${v.text}`}>
                 {v.message}
@@ -78,7 +89,7 @@ export default function ResultCard({ result, onReset }) {
                 {pct(result.confidence)}
               </div>
               <div className="text-[11px] text-slate-500">
-                composite risk
+                {partial ? scoreLabel : "composite risk"}
               </div>
             </div>
           </div>
@@ -128,8 +139,17 @@ export default function ResultCard({ result, onReset }) {
           <p className="text-xs font-medium text-amber-900 mb-1">
             {result.layers_used === 0
               ? "Analysis unavailable"
+              : unresolved
+              ? "Domain did not resolve - URL-only score"
               : "Partial analysis - some layers were unavailable"}
           </p>
+          {unresolved && (
+            <p className="text-[11px] text-amber-800 mb-1.5">
+              The domain did not resolve, so only the URL structure was
+              analysed. Treat this as a URL-only score, not a full page
+              analysis.
+            </p>
+          )}
           {result.analysis_note && (
             <p className="text-[11px] text-amber-800 mb-1.5">
               {result.analysis_note}

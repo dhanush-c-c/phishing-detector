@@ -1,10 +1,30 @@
 import { useState } from "react";
 
 const EXAMPLES = [
-  { label: "Safe", url: "https://www.sbi.co.in/", tone: "text-emerald-700" },
-  { label: "Phishing", url: "http://paypal-verify-secure.xyz/login", tone: "text-red-700" },
-  { label: "Clone", url: "http://paypal.com.secure-login.tk/account", tone: "text-orange-700" },
-  { label: "IP host", url: "http://203.0.113.45/paypal/login.php", tone: "text-red-700" },
+  {
+    label: "Safe",
+    url: "https://www.sbi.co.in/",
+    tone: "text-emerald-700",
+    note: "Full three-layer analysis",
+  },
+  {
+    label: "Phishing",
+    url: "http://paypal-verify-secure.xyz/login",
+    tone: "text-red-700",
+    note: "Demo host does not resolve - URL-only score",
+  },
+  {
+    label: "Clone",
+    url: "http://paypal.com.secure-login.tk/account",
+    tone: "text-orange-700",
+    note: "Demo host does not resolve - URL-only score (no visual match)",
+  },
+  {
+    label: "Blocked IP",
+    url: "http://203.0.113.45/paypal/login.php",
+    tone: "text-red-700",
+    note: "Reserved address - refused as BLOCKED_ADDRESS (422)",
+  },
 ];
 
 export default function UrlForm({
@@ -69,7 +89,7 @@ export default function UrlForm({
             disabled={loading}
             onClick={() => setUrl(ex.url)}
             className={`text-xs font-medium hover:underline disabled:opacity-50 ${ex.tone}`}
-            title={ex.url}
+            title={`${ex.url} - ${ex.note}`}
           >
             {ex.label}
           </button>
@@ -82,6 +102,12 @@ export default function UrlForm({
           {showOptions ? "▾ Hide options" : "▸ Analysis options"}
         </button>
       </div>
+
+      <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+        The Phishing and Clone demo hosts do not resolve, so those chips return
+        URL-only scores (Clone cannot show a visual match). The Blocked IP chip
+        is refused as a reserved address.
+      </p>
 
       {showOptions && (
         <div className="mt-3 pt-3 border-t border-slate-100 grid sm:grid-cols-2 gap-2">
