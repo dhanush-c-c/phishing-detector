@@ -6,6 +6,14 @@ frozen here. Nothing about the run may be adjusted after the numbers are seen.
 Code state frozen at: bfcfcf72eae3894234ec992070630b72304a0253
 Pre-registration date: 2026-10-17
 
+AMENDMENT (2026-10-18, before the pull)
+---------------------------------------
+Amendment (before the pull): the PHISHTANK_API_KEY was not obtainable. The feed will be
+downloaded once, unauthenticated, from PhishTank's public online-valid.csv, which the
+developer page allows at limited volume. Source, --since 2026-10-18, exclusion list,
+threshold 0.7143 and the analyses are unchanged. If the download fails, retry once the same
+day, then use the next day within the existing 3-day extension.
+
 1. DATE
    One pull, on or after 2026-10-24 (about a week after the previous pull, whose feed was
    downloaded 2026-10-17). One run. No earlier pull.
