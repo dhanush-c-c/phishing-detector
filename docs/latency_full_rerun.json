@@ -1,0 +1,44 @@
+{
+  "n": 50,
+  "n_phish": 25,
+  "n_legit": 25,
+  "page_load_timeout_s": 8,
+  "latency_ms": {
+    "note": "all 50 analyses, including the 6 partial runs",
+    "n": 50,
+    "p50": 7341.14,
+    "p95": 12953.21,
+    "mean": 7604.99,
+    "min": 3411.12,
+    "max": 19707.09
+  },
+  "n_partial_analysis": 6,
+  "note": "Full URL+behavior+visual pipeline, single shared browser session, per-analysis wall clock. Per-URL rows kept locally (live URLs).",
+  "run_commit": "39d7965200e63ab93031d8a7f641fe27443aaf93",
+  "run_date": "2026-10-17",
+  "environment": "Windows host (not WSL2 VM); primary driver path after the Selenium-Manager fix; Chrome 155.0.8059.80",
+  "artifact": "rerun (headline); supersedes docs/latency_full.json, which is kept for comparison",
+  "sample": "deterministic seed-5 sample regenerated from the same feeds (ablation/sample.csv)",
+  "sample_composition": "25 live phishing URLs (PhishTank submissions dated on or before 2026-10-17, registered domains in the frozen exclusion list removed) + 25 legitimate Tranco bare homepages (ranks 1000-100000). Half the sample is live phishing, not benign-only.",
+  "latency_ms_full_pipeline_only": {
+    "note": "the 44 analyses where all three layers ran (6 partial runs excluded)",
+    "n": 44,
+    "p50": 7260.61,
+    "p95": 11889.48,
+    "mean": 7310.91,
+    "min": 3411.12,
+    "max": 13640.95
+  },
+  "p95_ci95_bootstrap": {
+    "method": "10000 bootstrap resamples of the per-analysis latency, seed 5",
+    "all_50": [
+      10502.31,
+      16977.33
+    ],
+    "full_pipeline_only_44": [
+      9919.26,
+      13421.35
+    ]
+  },
+  "imprecision_note": "n=50 is small; the 95% bootstrap interval for P95 spans about 10.5-17.0 s over all 50 analyses (about 9.9-13.4 s over the 44 full-pipeline runs), so quote the interval, not the point estimate. The 6 partial runs are not the slow ones: excluding them lowers P95."
+}
