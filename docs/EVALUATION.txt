@@ -581,11 +581,19 @@ met. This is a deliberately adversarial stress set whose sites survived automate
 verification, so it is not a random sample of legitimate sites and its FPR must not be
 read as a population estimate; the Tranco result (3.3%, CI 2.36-4.60, section 7) is
 the closer-to-typical figure.
-- Whitelist coverage: 65 of the 110 combined hard-legit rows are on whitelisted
-  domains (clamped to <= 0.05), so the pooled 6.36% FPR above is the whitelist-on
-  value; all seven false positives are on non-whitelisted hosts (e.g.
-  services.sbi.bank.in, sbigeneral.in, login.microsoftonline.com, amazon.in,
-  amazon.co.uk). The clamp is therefore already helping this figure.
+- Whitelist status (descriptive, post hoc split of the same 110 rows):
+                    sites   false positives   FPR       95% CI
+    overall           110          7           6.36%   [3.12%, 12.56%]
+    in whitelist       65          0           0.00%   [0.00%,  5.58%]
+    not in whitelist    45          7          15.56%   [7.75%, 28.78%]
+  The 65 in-whitelist rows are clamped by the whitelist to <= 0.05, so 0/65 is a
+  property of the clamp, not a clean model result. On the 45 rows the clamp does not
+  touch, the FPR is 7/45 = 15.56% (CI 7.75-28.78); both 15.56% and the pooled 6.36%
+  are reported with equal prominence. All seven false positives are on non-whitelisted
+  hosts (services.sbi.bank.in, sbigeneral.in, login.microsoftonline.com, amazon.in,
+  amazon.co.uk). The split is descriptive, not a causal estimate: the whitelisted 65
+  are mostly banks and big brands, while the non-whitelisted 45 carry the government,
+  country-domain and Amazon UK rows.
 Artifacts: data/eval/url_eval_summary_20261017_114349.json (its per-URL rows CSV is
 not committed). The verification script (scripts/verify_hard_legit.py) and its two raw
 outputs (data/eval/hard_legit_verify_http.json and
