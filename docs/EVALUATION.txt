@@ -232,6 +232,11 @@ Artifacts: data/eval/error_analysis/report.txt and worst_*.csv.
   validation 0.0029).
 - Threshold rule: lowest threshold with validation FPR <= 3%, applied on
   out-of-fold calibrated validation scores. Result: 0.7143.
+- The whitelist clamp is NOT applied during training, calibration or threshold
+  selection: ml.calibrate_and_select works only on the feature CSV and never calls
+  is_whitelisted, so 0.7143 is chosen without it. The clamp is applied only when
+  scoring - backend.engines.url_engine.analyze_url and the external scorer
+  ml.calibrated_scorer:score - which is what sections 7, 13, 14 and Appendix A use.
 - The deployed calibrated model is trained on about 62% of the data (fit subset:
   31,140 of 50,000 rows; val 7,788; test 11,072; grouped splits do not give exact
   proportions).
@@ -283,6 +288,11 @@ Reading:
   bank/government hosts block HEAD, geo-restrict, or are slow); whether a URL
   "belongs to the real organization" still needs a human eye - the checker only
   confirms the host answers.
+- Whitelist coverage of this sample (data/whitelist.txt, 176 entries): Tranco
+  4/1000 rows are on whitelisted domains (hsbc.com and three .gov.in hosts, e.g.
+  mahagst.gov.in; clamped to <= 0.05), phishing 0/1000, hard-legit (n=38) 27/38.
+  The clamp lowers the Tranco and hard-legit FPR above; it does not touch the
+  phishing recall here because no sampled phishing URL sits on a whitelisted host.
 Artifacts: data/eval/url_eval_rows_20261017_064841.csv and summary JSON;
 docs/hard_legit.json.
 
@@ -422,6 +432,26 @@ production deployment needs the other layers, allow-lists, or a human-review ste
   - Ablation: ml/evaluate.py --layers <csv> is the in-distribution hook; the live
     ablation in Appendix A is the external counterpart. Its sample is a convenience
     set, so treat the AUC ordering as indicative, not established.
+  - Manual smoke tests (2026-10-18, docs/manual_smoke_test.md; n small, not an
+    accuracy evaluation) recorded findings F1-F4. F1: login.microsoftonline.com
+    scores suspicious (url 0.81) because the whitelist lists microsoft.com and not
+    microsoftonline.com. F2: an unresolved host still carries a phishing/legit
+    headline verdict (e.g. services.sbi.bank.in, 95% Phishing) with only
+    partial_analysis / layer_errors.dns marking it URL-only. F3: xn--pypal-4ve.com
+    decodes to a Cyrillic homograph of paypal and is scored legitimate (no homograph
+    check). F4: 0x7f.0.0.1 (hex loopback) is not rejected as an address; it degrades
+    to a URL-only 200 (no connection is made, so no SSRF). All four are recorded;
+    fixes are deferred until after the final holdout run and, if made, logged as
+    post-freeze edits (section 10 pattern, item 12).
+  - Whitelist weakness (from the same count): a whitelist match is host-based, so a
+    phishing page hosted on a trusted platform is clamped. In the ablation sample,
+    10/120 phishing rows (Dropbox, Adobe Express) are clamped to <= 0.05. The
+    primary result keeps the whitelist on; a whitelist-off sensitivity analysis is
+    proposed in plan amendment 2.
+  - Tranco legit band: the frozen exclusion list covers all of top-1m ranks
+    1000-100000, so the planned run's default band leaves 0 available Tranco rows
+    (in-band 99,001; excluded 99,001; remaining 0). Plan amendment 2 moves the fresh
+    legitimate sample to an available band; the decision is made before the pull.
   - Full hermetic suite: 359 passed, 1 skipped (the Docker-based S-12 SSRF test,
     skipped without Docker; the S-12 design is separately verified above), 7 browser
     tests deselected.
@@ -551,6 +581,11 @@ met. This is a deliberately adversarial stress set whose sites survived automate
 verification, so it is not a random sample of legitimate sites and its FPR must not be
 read as a population estimate; the Tranco result (3.3%, CI 2.36-4.60, section 7) is
 the closer-to-typical figure.
+- Whitelist coverage: 65 of the 110 combined hard-legit rows are on whitelisted
+  domains (clamped to <= 0.05), so the pooled 6.36% FPR above is the whitelist-on
+  value; all seven false positives are on non-whitelisted hosts (e.g.
+  services.sbi.bank.in, sbigeneral.in, login.microsoftonline.com, amazon.in,
+  amazon.co.uk). The clamp is therefore already helping this figure.
 Artifacts: data/eval/url_eval_summary_20261017_114349.json (its per-URL rows CSV is
 not committed). The verification script (scripts/verify_hard_legit.py) and its two raw
 outputs (data/eval/hard_legit_verify_http.json and
@@ -588,6 +623,12 @@ A.1 METHOD
   the same row for the URL+behavior and three-layer configurations, whose fusion then
   renormalises to URL-only for it); a usable visual score (screenshot plus a reference
   match) on 215/240.
+- Whitelist coverage of the ablation sample: 0/120 Tranco legit and 10/120 phishing
+  rows are on whitelisted domains. The 10 are phishing pages hosted on trusted
+  platforms (5 on www.dropbox.com, 5 on new.express.adobe.com); because
+  ml.calibrated_scorer applies the whitelist clamp, their URL score is forced to
+  <= 0.05, so they are false negatives in every configuration. This platform-abuse
+  case is what the whitelist-off sensitivity analysis (plan amendment 2) quantifies.
 - Code state: behavior_engine.py blob a58e6be (unchanged since commit 9c498f7), run at
   commit 150513c, results committed in f1f30b3. The later driver-resolution edit
   (section 10, item 12) does not change signal logic, so these scores are unaffected.
