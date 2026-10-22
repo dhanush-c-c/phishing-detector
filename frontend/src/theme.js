@@ -1,60 +1,60 @@
-// Verdict presentation, matching PRD section 9.2.
+// Verdict presentation, matching PRD section 9.2 and the dark console theme.
 
 export const VERDICTS = {
   legitimate: {
     label: "Legitimate",
     icon: "✅",
     message: "Safe to visit",
-    hex: "#2E7D32",
-    bg: "bg-emerald-50",
-    border: "border-emerald-200",
-    badge: "bg-emerald-100 text-emerald-800 border-emerald-300",
-    bar: "bg-emerald-600",
-    text: "text-emerald-800",
+    hex: "#34D399",
+    bg: "bg-emerald-500/10",
+    border: "border-emerald-400/25",
+    badge: "bg-emerald-500/10 text-emerald-300 border-emerald-400/30",
+    bar: "bg-emerald-400",
+    text: "text-emerald-300",
   },
   suspicious: {
     label: "Suspicious",
     icon: "⚠️",
     message: "Proceed with caution",
-    hex: "#F57F17",
-    bg: "bg-amber-50",
-    border: "border-amber-200",
-    badge: "bg-amber-100 text-amber-900 border-amber-300",
-    bar: "bg-amber-500",
-    text: "text-amber-900",
+    hex: "#FBBF24",
+    bg: "bg-amber-500/10",
+    border: "border-amber-400/25",
+    badge: "bg-amber-500/10 text-amber-300 border-amber-400/30",
+    bar: "bg-amber-400",
+    text: "text-amber-300",
   },
   likely_phishing: {
     label: "Likely Phishing",
     icon: "🚨",
     message: "High risk detected",
-    hex: "#E64A19",
-    bg: "bg-orange-50",
-    border: "border-orange-200",
-    badge: "bg-orange-100 text-orange-900 border-orange-300",
-    bar: "bg-orange-600",
-    text: "text-orange-900",
+    hex: "#FB923C",
+    bg: "bg-orange-500/10",
+    border: "border-orange-400/25",
+    badge: "bg-orange-500/10 text-orange-300 border-orange-400/30",
+    bar: "bg-orange-400",
+    text: "text-orange-300",
   },
   phishing: {
     label: "Phishing",
     icon: "❌",
     message: "Do not visit",
-    hex: "#C62828",
-    bg: "bg-red-50",
-    border: "border-red-200",
-    badge: "bg-red-100 text-red-800 border-red-300",
-    bar: "bg-red-700",
-    text: "text-red-800",
+    hex: "#F87171",
+    bg: "bg-red-500/10",
+    border: "border-red-400/25",
+    badge: "bg-red-500/10 text-red-300 border-red-400/30",
+    bar: "bg-red-400",
+    text: "text-red-300",
   },
   unavailable: {
     label: "Analysis unavailable",
     icon: "⬜",
     message: "No layer could analyse this URL",
-    hex: "#64748B",
-    bg: "bg-slate-100",
-    border: "border-slate-300",
-    badge: "bg-slate-200 text-slate-700 border-slate-400",
-    bar: "bg-slate-500",
-    text: "text-slate-700",
+    hex: "#94A3B8",
+    bg: "bg-slate-500/10",
+    border: "border-slate-400/25",
+    badge: "bg-slate-500/10 text-slate-300 border-slate-400/30",
+    bar: "bg-slate-400",
+    text: "text-slate-300",
   },
 };
 
@@ -66,10 +66,22 @@ export function verdictStyle(verdict) {
 
 // Severity chips for behavioral signals
 export const SEVERITY = {
-  very_high: { label: "Very High", cls: "bg-red-100 text-red-800 border-red-300" },
-  high: { label: "High", cls: "bg-orange-100 text-orange-800 border-orange-300" },
-  medium: { label: "Medium", cls: "bg-amber-100 text-amber-800 border-amber-300" },
-  low: { label: "Low", cls: "bg-slate-100 text-slate-600 border-slate-300" },
+  very_high: {
+    label: "Very High",
+    cls: "bg-red-500/10 text-red-300 border-red-400/30",
+  },
+  high: {
+    label: "High",
+    cls: "bg-orange-500/10 text-orange-300 border-orange-400/30",
+  },
+  medium: {
+    label: "Medium",
+    cls: "bg-amber-500/10 text-amber-300 border-amber-400/30",
+  },
+  low: {
+    label: "Low",
+    cls: "bg-slate-500/10 text-slate-300 border-slate-400/30",
+  },
 };
 
 export function severityStyle(severity) {
