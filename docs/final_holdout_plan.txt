@@ -78,7 +78,6 @@ Primary (URL-level):
   python scripts/eval_url_layer.py ^
     --phishtank data/eval/final/verified_online_<DATE>.csv ^
     --tranco data/eval/top-1m.csv ^
-    --hard-legit data/eval/hard_legit.csv ^
     --train-csv data/eval/final/exclude_domains.csv ^
     --scorer ml.calibrated_scorer:score --threshold 0.7143 ^
     --since 2026-10-18 --n-phish 5000 --n-legit <N> --seed 11 ^
@@ -87,8 +86,10 @@ Primary (URL-level):
 Sensitivity (same, plus --dedupe-domain, separate out-dir):
     ... --dedupe-domain --out-dir data/eval/final_dedupe
 
-The hard-legit set is reused, so show it as the unchanged comparison row and do not
-present it as fresh. If --n-legit is set equal to the post-exclusion phishing count, the
+The hard-legit set is reused, so show it as the unchanged section-14 comparison row
+and do not present it as fresh. Do not pass --hard-legit to the holdout run: every
+hard-legit domain is in the exclusion list, so all rows would be dropped before
+scoring. If --n-legit is set equal to the post-exclusion phishing count, the
 combined accuracy/precision can be reported; otherwise report recall, Tranco FPR,
 ROC-AUC and the prevalence table and skip combined accuracy/precision (class-mix dependent).
 
@@ -103,9 +104,92 @@ JSONs. Confirm no earlier rows CSV containing live URLs was committed to a publi
 AFTER THE RUN
 -------------
 - Add a new section 15, "Later-day holdout (final)". Leave section 13 as the replication.
+- Section 15's hard-legit row is section 14's unchanged result (6.36% overall;
+  15.56% on the 45 non-whitelisted rows; 33.64% whitelist-off), not a new score.
 - Update the status line and the section 9 rows to cite the final figures; write the new
   summary paragraph from them.
 - Commit and tag eval-draft-3, keeping earlier tags where they are. Use eval-final only at
   submission.
 - Before tagging: search the file for [FILL], CONFIRM and stale numbers, and check that
   every figure in section 9 and the summary traces to a summary JSON.
+
+
+AMENDMENT 2 (2026-10-18, before the pull) - WHITELIST, SENSITIVITY, EXCLUSION LIST
+----------------------------------------------------------------------------------
+Written and committed before any holdout data is seen; every choice below was
+decided before any data from the pending pull was seen. It changes only how the
+whitelist is recorded, adds one secondary analysis, and corrects one sampling input
+(the exclusion list, which had swallowed the entire default Tranco band). The primary
+scoring method, threshold (0.7143), --since (2026-10-18), the two analyses and the
+size rule are unchanged.
+
+(a) FREEZE THE WHITELIST. data/whitelist.txt is on the scoring path: the primary
+    scorer ml.calibrated_scorer:score applies the same <= 0.05 clamp as
+    backend.engines.url_engine. It was not previously listed among the frozen
+    artifacts, so it is frozen now, alongside the rest:
+      data/whitelist.txt  LF sha256
+        3c9ac1323ba54f7ac89de1eca55f88e130dd80e0f10170fd9ab9a9a2f09be6d0  (176 entries)
+
+(b) PRIMARY RUN UNCHANGED. The primary analysis still uses
+    ml.calibrated_scorer:score at threshold 0.7143 with the whitelist ON, exactly
+    as written in the run commands above. None of the primary numbers change. The
+    hard-legit comparison row is the unchanged section-14 result and is not
+    re-scored in the holdout run: all 113 hard-legit rows (93 domains) are in the
+    exclusion list by design (section 5), so --hard-legit is omitted from the run
+    commands or every row would be dropped before scoring.
+
+(c) WHITELIST-OFF SENSITIVITY (secondary, reported separately). A new script
+    outside the frozen files - scripts/whitelist_off_sensitivity.py - recomputes
+    the same URL-layer scores WITHOUT the whitelist clamp: same model, same
+    feature names and same calibration as ml.calibrated_scorer, the only change
+    being that is_whitelisted is not applied. It is parity-checked against the
+    frozen scorer: on non-whitelisted URLs its score must agree with
+    ml.calibrated_scorer:score within float tolerance (absolute difference <= 1e-9
+    on the 4-dp scores). A pre-freeze check across all 2,041 non-whitelisted rows
+    in the section-14 file (superseding the earlier 300-URL spot check, which was a
+    subset of the same rows) gave a maximum difference of 0.0. It reports the same
+    metrics (recall, Tranco FPR, hard-legit FPR, combined) on the primary sample so
+    the whitelist's effect is visible. On the existing section-14 rows the no-clamp
+    hard-legit FPR is 33.64% versus 6.36% with the clamp (an existing-data
+    observation, not a holdout result). This is a secondary result and is never
+    merged with the primary run.
+      scripts/whitelist_off_sensitivity.py  LF sha256
+        66f15e6bd86dcf4293c559f9ea628d6586345a3c8be32e9ecf8ce748146d6fda
+
+(d) EXCLUSION-LIST CORRECTION (RANK BAND UNCHANGED). The original exclusion list
+    (data/eval/final/exclude_domains.csv, old sha256 2b4c605a..., 144,952
+    domains) took its Tranco source as all of top-1m ranks 1000-100000 - all
+    99,001 domains - not only the domains actually used. That was over-broad:
+    training legitimate domains were stride-sampled across the full 1M list
+    (ml/build_dataset.py:load_real_legitimate_urls), so the band contains only
+    3,858 training domains, 2,117 earlier Tranco samples, 50 hard-legit and 525
+    earlier phishing-feed domains. Those four category counts sum to 6,550 but
+    overlap: the direct set union inside the band is 5,342 domains, not 6,550.
+    Listing the whole band therefore exhausted the default band without removing
+    any unseen data:
+        band 1000-100000 :   in-band 99,001   actually used (union) 5,342
+                             remaining 93,659
+    Before the pull the list was rebuilt from the actual sources only: training
+    domains (data/processed/features.csv plus union_train_domains.csv, 39,671),
+    every earlier phishing-feed domain (11,451), every domain in the earlier
+    per-URL rows files, the ablation sample and the latency sample, and every
+    hard-legit domain (93). This is a superset of every domain the earlier runs
+    saw, so the fresh sample cannot include any domain seen in earlier runs. The
+    rebuilt file has 51,294 domains and LF sha256
+        63ca1f306325eeee7dd6438dd369eb1caf0c4b90a8c6bdc4bcecfd084298f32a
+    (committed in 1d66431, no tag); the old 2b4c605a... hash stays in the history.
+    The band keeps 93,659 of its 99,001 domains available, so the fresh legitimate
+    sample is drawn from the original band (ranks 1000-100000) with seed 11,
+    unchanged. The phishing sampling, --since and threshold are untouched. This is
+    a sampling-input correction, decided before any data from the pending pull was
+    seen, on the same footing as the unauthenticated-download amendment.
+
+(e) POST HOC HARD-LEGIT STRATA (NOT PRE-REGISTERED). The whitelist-status split
+    in section 14 - 0/65 clamped by the whitelist, and 7/45 = 15.56% (CI 7.75-28.78)
+    on the rows the clamp does not touch, reported with equal prominence to the
+    pooled 6.36% (CI 3.12-12.56) - is a descriptive, post hoc split of the existing
+    110 rows. It is not a new test, changes no primary analysis, and is labelled as
+    post hoc wherever it appears.
+
+If this amendment is adopted it is committed (no tag) and its hash emailed
+alongside the earlier plan and amendment hashes, before the pull.
