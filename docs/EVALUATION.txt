@@ -16,7 +16,9 @@ Behavior, visual and fused system: measured at small scale (Appendix A), not at 
 
 SUMMARY: On unseen domains the URL layer alone reaches ~70% recall at ~3.3% false
 positives (in-distribution: 86% recall at 3.5%). Targets of 95% accuracy and <3% FPR
-are not met by the URL layer alone. In a 240-URL live ablation the three-layer fused
+are not met by the URL layer alone. On the 110-row hard-legit set its FPR is 6.36%
+with the whitelist on, 15.56% on the 45 rows the clamp does not touch, and 33.64%
+with the whitelist off (section 14). In a 240-URL live ablation the three-layer fused
 configuration ranked highest (ROC-AUC 0.822 vs 0.776 URL-only), but the individual AUC
 confidence intervals overlap and URL+behavior was no better than URL-only, so this is a
 direction only; the sample is small and not representative.
@@ -319,7 +321,9 @@ production deployment needs the other layers, allow-lists, or a human-review ste
                                  small convenience sample, Appendix A)
   False-positive rate < 3%       NOT MET on Tranco (external 3.3%, CI 2.36-4.60;
                                  in-distribution 3.48%); NOT MET on this hard set
-                                 (6.36%, CI 3.12-12.56, n=110; section 14)
+                                 (6.36%, CI 3.12-12.56, n=110; 15.56% on the 45
+                                 non-whitelisted rows; 33.64% whitelist-off;
+                                 section 14)
   F1 >= 0.94                     NOT MET (external 0.8044; in-distribution ~0.912
                                  - both URL layer alone)
   Analysis latency < 5 s (P95)   NOT MET for the full pipeline: P95 13.0 s, p50
@@ -575,7 +579,9 @@ By category (combined set; counts are small, so listed, not interpreted):
   ecommerce-account 2/8, bank-login 2/24.
 
 Reading: at the calibrated operating point the URL layer flags 7 of 110 verified,
-hard-looking legitimate sites: 6.36% (CI 3.12-12.56). The combined interval's lower
+hard-looking legitimate sites: 6.36% (CI 3.12-12.56). With the whitelist off the
+same 110 rows give 37/110 = 33.64% (CI 25.49-42.89); the 45 rows the clamp does not
+touch give 15.56% (CI 7.75-28.78). The whitelist-on interval's lower
 bound (3.12%) is above the 3% PRD target, so on THIS hard set the FPR target is NOT
 met. This is a deliberately adversarial stress set whose sites survived automated
 verification, so it is not a random sample of legitimate sites and its FPR must not be
@@ -586,12 +592,15 @@ the closer-to-typical figure.
     overall           110          7           6.36%   [3.12%, 12.56%]
     in whitelist       65          0           0.00%   [0.00%,  5.58%]
     not in whitelist    45          7          15.56%   [7.75%, 28.78%]
+    whitelist off     110         37          33.64%   [25.49%, 42.89%]
   The 65 in-whitelist rows are clamped by the whitelist to <= 0.05, so 0/65 is a
   property of the clamp, not a clean model result. On the 45 rows the clamp does not
   touch, the FPR is 7/45 = 15.56% (CI 7.75-28.78); both 15.56% and the pooled 6.36%
-  are reported with equal prominence. All seven false positives are on non-whitelisted
-  hosts (services.sbi.bank.in, sbigeneral.in, login.microsoftonline.com, amazon.in,
-  amazon.co.uk). The split is descriptive, not a causal estimate: the whitelisted 65
+  are reported with equal prominence. With the clamp off (Amendment 2 sensitivity)
+  the same 110 rows give 37/110 = 33.64% (CI 25.49-42.89). All seven false positives
+  are on non-whitelisted hosts (services.sbi.bank.in, sbigeneral.in,
+  login.microsoftonline.com, amazon.in, amazon.co.uk). The split is descriptive, not
+  a causal estimate: the whitelisted 65
   are mostly banks and big brands, while the non-whitelisted 45 carry the government,
   country-domain and Amazon UK rows.
 Artifacts: data/eval/url_eval_summary_20261017_114349.json (its per-URL rows CSV is
