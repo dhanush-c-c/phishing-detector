@@ -16,10 +16,13 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import subprocess
 import sys
 
 from docx import Document
-from docx.shared import Pt, RGBColor
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Pt, RGBColor, Twips
 
 TITLE_RE = re.compile(r"^PHISHING WEBSITE DETECTOR")
 SECTION_RE = re.compile(r"^(\d{1,2})\.\s+[A-Z]")
@@ -27,11 +30,35 @@ APPENDIX_RE = re.compile(r"^APPENDIX\s+[A-Z]\.")
 SUBSECTION_RE = re.compile(r"^[A-Z]\.\d+\s+[A-Z]")
 RULE_RE = re.compile(r"^[-=]{3,}\s*$")
 BODY_FONT = "Consolas"
-BODY_SIZE = Pt(9)
+BODY_SIZE = Pt(8)
 
 
 def _rule(line: str) -> bool:
     return bool(RULE_RE.match(line))
+
+
+def _git_short_head() -> str:
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try:
+        return subprocess.check_output(
+            ["git", "-C", repo, "rev-parse", "--short", "HEAD"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def _set_cs_size(rPr, half_points: int) -> None:
+    szCs = rPr.find(qn("w:szCs"))
+    if szCs is None:
+        szCs = OxmlElement("w:szCs")
+        sz = rPr.find(qn("w:sz"))
+        if sz is not None:
+            sz.addnext(szCs)
+        else:
+            rPr.append(szCs)
+    szCs.set(qn("w:val"), str(half_points))
 
 
 def _add_body(doc: Document, line: str) -> None:
@@ -41,6 +68,7 @@ def _add_body(doc: Document, line: str) -> None:
     run = p.add_run(line)
     run.font.name = BODY_FONT
     run.font.size = BODY_SIZE
+    _set_cs_size(run._element.get_or_add_rPr(), 16)
 
 
 def _add_heading(doc: Document, line: str, level: int) -> None:
@@ -54,9 +82,13 @@ def build(src: str, out: str) -> None:
         lines = fh.read().split("\n")
 
     doc = Document()
+    section = doc.sections[0]
+    section.left_margin = Twips(1000)
+    section.right_margin = Twips(1000)
     style = doc.styles["Normal"]
     style.font.name = BODY_FONT
     style.font.size = BODY_SIZE
+    _set_cs_size(style.element.get_or_add_rPr(), 16)
 
     i = 0
     while i < len(lines):
@@ -97,11 +129,11 @@ def build(src: str, out: str) -> None:
     doc.add_page_break()
     note = doc.add_paragraph()
     run = note.add_run(
-        "DRAFT rendering generated from docs/EVALUATION.txt by "
-        "scripts/make_report_docx.py. Regenerate after the later-day holdout run; "
-        "do not treat this file as the final artifact.")
+        f"Generated from docs/EVALUATION.txt at commit {_git_short_head()} by "
+        "scripts/make_report_docx.py.")
     run.font.name = BODY_FONT
-    run.font.size = Pt(8)
+    run.font.size = BODY_SIZE
+    _set_cs_size(run._element.get_or_add_rPr(), 16)
     run.font.color.rgb = RGBColor(0x80, 0x80, 0x80)
 
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
