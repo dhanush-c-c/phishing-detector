@@ -3,35 +3,73 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
+
   html {
+    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 font-sans;
+    @apply bg-ink-950 font-sans text-slate-200;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(
+        ellipse 70% 50% at 50% -10%,
+        rgba(34, 211, 238, 0.1),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 45% 40% at 95% 18%,
+        rgba(139, 92, 246, 0.08),
+        transparent 65%
+      );
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-cyan-400/30 text-white;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #e2e8f0;
+    -webkit-box-shadow: 0 0 0 1000px #0b1220 inset;
+    transition: background-color 9999s ease-out;
   }
 }
 
 @layer components {
   .card {
-    @apply bg-white rounded-2xl border border-slate-200 shadow-sm;
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.025] backdrop-blur-sm;
+  }
+
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-[#0a101a]/80 backdrop-blur-xl;
   }
 
   .btn-primary {
-    @apply bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 disabled:cursor-not-allowed
-           text-white font-medium rounded-xl px-6 py-3 transition-colors
-           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3
+      font-semibold text-slate-950 transition-colors hover:bg-cyan-300
+      focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2
+      focus:ring-offset-ink-950 disabled:cursor-not-allowed disabled:bg-slate-700
+      disabled:text-slate-400;
   }
 
   .btn-ghost {
-    @apply text-slate-600 hover:text-brand-700 hover:bg-slate-100
-           font-medium rounded-lg px-3 py-1.5 transition-colors text-sm;
+    @apply inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium
+      text-slate-400 transition-colors hover:bg-white/5 hover:text-cyan-300
+      focus:outline-none focus:ring-2 focus:ring-cyan-400/60 focus:ring-offset-2
+      focus:ring-offset-ink-950;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5
-           text-xs font-medium border;
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5
+      text-xs font-medium;
   }
 
   .mono {
@@ -45,9 +83,164 @@
   height: 8px;
 }
 .scroll-thin::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
 }
 .scroll-thin::-webkit-scrollbar-track {
   background: transparent;
+}
+
+/* ---- React Bits Star Border ------------------------------------------ */
+.star-border-container {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--border-radius, 1.75rem);
+  isolation: isolate;
+}
+
+.border-gradient-bottom,
+.border-gradient-top {
+  position: absolute;
+  width: 300%;
+  height: 70%;
+  border-radius: 50%;
+  opacity: 0.55;
+  filter: blur(1px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.border-gradient-bottom {
+  bottom: -18px;
+  right: -250%;
+  animation: star-movement-bottom linear infinite alternate;
+}
+
+.border-gradient-top {
+  top: -18px;
+  left: -250%;
+  animation: star-movement-top linear infinite alternate;
+}
+
+.inner-content {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--border-radius, 1.75rem);
+  background: rgba(7, 11, 18, 0.92);
+}
+
+@keyframes star-movement-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes star-movement-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
+}
+
+/* ---- React Bits Shiny Text ------------------------------------------- */
+.shiny-text {
+  background: linear-gradient(
+    120deg,
+    rgba(226, 232, 240, 0.42) 35%,
+    rgba(255, 255, 255, 0.98) 50%,
+    rgba(226, 232, 240, 0.42) 65%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine var(--shine-speed, 5s) linear infinite;
+}
+
+.shiny-text-disabled {
+  animation: none;
+  background: none;
+  color: inherit;
+}
+
+@keyframes shine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+/* ---- Aceternity Meteors ---------------------------------------------- */
+.meteor {
+  position: absolute;
+  top: -10%;
+  width: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: #67e8f9;
+  box-shadow:
+    0 0 0 1px rgba(103, 232, 249, 0.15),
+    0 0 12px rgba(103, 232, 249, 0.45);
+  transform: rotate(215deg);
+  opacity: 0;
+  animation: meteor linear infinite;
+}
+
+.meteor::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 90px;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(103, 232, 249, 0.8),
+    transparent
+  );
+}
+
+@keyframes meteor {
+  0% {
+    transform: rotate(215deg) translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(215deg) translateX(-540px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
