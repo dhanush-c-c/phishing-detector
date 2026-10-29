@@ -468,9 +468,10 @@ or a human-review step.
       unavailable past that, report the outcome and do not substitute another
       feed. Decided before any feed is pulled; because the last sentence goes
       beyond the committed plan's extension rule and this report is editable
-      (not frozen), the same wording is also in the provenance email, which is
-      the timestamp outside the repo. The download itself is unauthenticated per
-      the plan amendment of 2026-10-18 (no PHISHTANK_API_KEY).
+      (not frozen), the same wording was intended for the provenance email, but
+      that email was not sent, so no independent timestamp outside the repo
+      exists. The download itself is unauthenticated per the plan amendment of
+      2026-10-18 (no PHISHTANK_API_KEY).
    15. Later-day holdout pulled 2026-10-29, within the pre-registered window that
       opened 2026-10-24; one pull only and no 3-day extension was used.
    16. Frontend redesign merged as commit 643e7a8 after eval-draft-3 (de83c09).
@@ -721,10 +722,11 @@ chosen from feed contents. Feed sha256
 04a983545b145c55707ec33b4a9c8acb0e1bb90b6953eb2ff7dc53c68e658f23; 54,099 raw
 rows (recorded before parsing). After --since 2026-10-18 and URL dedup: 1,382
 rows. After the frozen 51,294-domain exclusion list: 1,064 phishing URLs (835
-registered domains), above the 300 minimum. The final-run summary JSON
-(data/eval/final/url_eval_summary_20261029_044101.json) records the scoring run at
-2026-10-29T04:41:01Z; git reflog places HEAD at 6e1a603 from 2026-10-22 until the
-report commit de83c09, so the run's git hash was 6e1a603. The frozen plan (sha256
+registered domains), above the 300 minimum. The run most likely used HEAD 6e1a603,
+consistent with the summary JSON's run timestamp (2026-10-29T04:41:01Z) and the
+local git reflog; 6e1a603 is an ancestor of the report commit de83c09. The summary
+JSON does not record the git hash, and the reflog is local, so this is inferred, not
+independently proven. The frozen plan (sha256
 e09f525ba1be2ad00adc8e5fd542692b0915cb68c8c5735ffc5d699285094fe1), whitelist
 (sha256 3c9ac1323ba54f7ac89de1eca55f88e130dd80e0f10170fd9ab9a9a2f09be6d0),
 exclusion list (sha256
