@@ -37,10 +37,11 @@ Earlier runs: The final FPR is above both earlier runs - development 3.30% and
 same-day replication 3.60%. Recall is 1.17 points below development 69.50%, and its
 CI includes that value. Against development the unpooled normal-approximation
 z is 2.1; against replication it is about 1.75, so the evidence is stronger against
-development than against replication, and neither comparison is decisive. Clamped-row
-differences cannot account for the gaps: the largest bound is 0.8 points (replication
-8/1,000) against a 1.57-point gap, and 0.4 points (development 4/1,000) against a
-1.87-point gap. The three runs are reported separately and are not blended.
+development than against replication, and neither comparison is decisive. Even if
+every clamped row would otherwise have been flagged, the clamp could account for at
+most 0.4 points in development (4/1,000) versus the 1.87-point gap, and at most 0.8
+points in replication (8/1,000) versus the 1.57-point gap. The three runs are
+reported separately and are not blended.
 
 Caveats: The in-distribution-to-external gap is 86.19% -> 68.33% recall and 3.48%
 -> 5.17% FPR, but the two evaluations use different sources and class mixes, so it
@@ -720,8 +721,10 @@ chosen from feed contents. Feed sha256
 04a983545b145c55707ec33b4a9c8acb0e1bb90b6953eb2ff7dc53c68e658f23; 54,099 raw
 rows (recorded before parsing). After --since 2026-10-18 and URL dedup: 1,382
 rows. After the frozen 51,294-domain exclusion list: 1,064 phishing URLs (835
-registered domains), above the 300 minimum. HEAD at pull/scoring time was
-6e1a603; the report commit de83c09 followed the run. The frozen plan (sha256
+registered domains), above the 300 minimum. The final-run summary JSON
+(data/eval/final/url_eval_summary_20261029_044101.json) records the scoring run at
+2026-10-29T04:41:01Z; git reflog places HEAD at 6e1a603 from 2026-10-22 until the
+report commit de83c09, so the run's git hash was 6e1a603. The frozen plan (sha256
 e09f525ba1be2ad00adc8e5fd542692b0915cb68c8c5735ffc5d699285094fe1), whitelist
 (sha256 3c9ac1323ba54f7ac89de1eca55f88e130dd80e0f10170fd9ab9a9a2f09be6d0),
 exclusion list (sha256
@@ -774,11 +777,11 @@ and the holdout excludes domains from the training feed, which is where most
 platform-abuse phishing on trusted hosts would sit, so the holdout can barely
 exercise the weakness. In the development ablation, 10 of 120 phishing rows were
 clamped to <= 0.05. This secondary analysis is not merged with the primary result.
-Clamped-row differences cannot account for the FPR gaps: development clamped
-4/1,000 Tranco rows (at most 0.4 points), replication clamped 8/1,000 (at most 0.8
-points), and the final holdout clamped 2/1,064 (0.19 points, neither flagged). The
-largest clamp-related difference is 0.8 points, below the 1.87-point development gap
-and the 1.57-point replication gap.
+Even if every clamped row would otherwise have been flagged, the clamp could
+account for at most 0.4 points in development (4/1,000) versus the 1.87-point gap,
+and at most 0.8 points in replication (8/1,000) versus the 1.57-point gap. The final
+holdout clamped 2/1,064 (0.19 points, neither flagged). These are two separate
+comparisons, not a pooled bound.
 
 Hard-legit row (unchanged section 14, not re-scored): overall 6.36% (7/110, CI
 3.12-12.56); 15.56% (7/45, CI 7.75-28.78) on rows the clamp does not touch; 33.64%
