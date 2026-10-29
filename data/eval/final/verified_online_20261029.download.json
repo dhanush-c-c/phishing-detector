@@ -1,0 +1,12 @@
+{
+  "source_url": "https://data.phishtank.com/data/online-valid.csv",
+  "user_agent": "phishing-detector-holdout/1.0 (academic research; contact: dhanush20230@users.noreply.github.com)",
+  "http_status": 200,
+  "download_start_utc": "2026-10-29T04:36:45.082433+00:00",
+  "download_end_utc": "2026-10-29T04:36:49.740100+00:00",
+  "bytes": 10400930,
+  "sha256": "04a983545b145c55707ec33b4a9c8acb0e1bb90b6953eb2ff7dc53c68e658f23",
+  "raw_lines_including_header": 54100,
+  "raw_rows_excluding_header": 54099,
+  "file": "data\\eval\\final\\verified_online_20261029.csv"
+}

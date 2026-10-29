@@ -1,0 +1,91 @@
+{
+  "threshold": 0.7143,
+  "sets": {
+    "phishtank": {
+      "n_scored": 1064,
+      "n_errors": 0,
+      "recall": {
+        "k": 727,
+        "n": 1064,
+        "rate": 0.6832706766917294,
+        "ci95": [
+          0.6547010607823431,
+          0.7105216464056894
+        ]
+      }
+    },
+    "tranco": {
+      "n_scored": 1064,
+      "n_errors": 0,
+      "false_positive_rate": {
+        "k": 55,
+        "n": 1064,
+        "rate": 0.05169172932330827,
+        "ci95": [
+          0.039927266195114636,
+          0.06668180391415998
+        ]
+      }
+    }
+  },
+  "combined_phish_vs_tranco": {
+    "confusion": {
+      "TP": 727,
+      "FP": 55,
+      "TN": 1009,
+      "FN": 337
+    },
+    "accuracy": 0.8157894736842105,
+    "precision": 0.9296675191815856,
+    "recall": 0.6832706766917294,
+    "f1": 0.7876489707475622,
+    "n_phish": 1064,
+    "n_legit": 1064,
+    "note": "Precision depends on the phish:legit ratio of the samples.",
+    "roc_auc": 0.8576070403923342
+  },
+  "url_layer_latency_seconds": {
+    "p50": 0.06016954999995505,
+    "p95": 0.19879587499997323,
+    "note": "Meaningful only with --workers 1."
+  },
+  "run": {
+    "utc": "2026-10-29T04:41:01.913015+00:00",
+    "args": {
+      "phishtank": "data\\eval\\final\\verified_online_20261029.csv",
+      "tranco": "data\\eval\\top-1m.csv",
+      "hard_legit": null,
+      "train_csv": "data\\eval\\final\\exclude_domains.csv",
+      "scorer": "ml.calibrated_scorer:score",
+      "threshold": 0.7143,
+      "n_phish": 5000,
+      "n_legit": 1064,
+      "min_rank": 1000,
+      "max_rank": 100000,
+      "since": "2026-10-18",
+      "dedupe_domain": false,
+      "seed": 11,
+      "workers": 1,
+      "out_dir": "data\\eval\\final"
+    },
+    "inputs": {
+      "phishtank": {
+        "file": "data\\eval\\final\\verified_online_20261029.csv",
+        "file_mtime_utc": "2026-10-29T04:36:49.738120+00:00",
+        "rows_in_file": 54099,
+        "rows_after_since_filter": 1382,
+        "removed_train_overlap": 318,
+        "available": 1064,
+        "sampled": 1064
+      },
+      "tranco": {
+        "file": "data\\eval\\top-1m.csv",
+        "rows_in_file": 1000000,
+        "removed_train_overlap": 5343,
+        "available": 93658,
+        "sampled": 1064,
+        "note": "Bare-homepage URLs: easier than real-world legitimate URLs, so this FPR is optimistic. See the hard-legit set."
+      }
+    }
+  }
+}

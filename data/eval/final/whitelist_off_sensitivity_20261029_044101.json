@@ -1,0 +1,83 @@
+{
+  "threshold": 0.7143,
+  "rows_file": "C:\\Users\\Dhanush\\Documents\\Dhanush\\Projects\\phishing-detector\\data\\eval\\final\\url_eval_rows_20261029_044101.csv",
+  "whitelisted_rows": 2,
+  "non_whitelisted_rows": 2126,
+  "parity": {
+    "n": 2126,
+    "max_abs_diff": 0.0,
+    "tolerance": 1e-09
+  },
+  "sets": {
+    "phishtank": {
+      "metric": "recall",
+      "n": 1064,
+      "whitelist_on": {
+        "k": 727,
+        "n": 1064,
+        "rate": 0.6832706766917294,
+        "ci95": [
+          0.6547010607823431,
+          0.7105216464056894
+        ]
+      },
+      "whitelist_off": {
+        "k": 727,
+        "n": 1064,
+        "rate": 0.6832706766917294,
+        "ci95": [
+          0.6547010607823431,
+          0.7105216464056894
+        ]
+      }
+    },
+    "tranco": {
+      "metric": "FPR",
+      "n": 1064,
+      "whitelist_on": {
+        "k": 55,
+        "n": 1064,
+        "rate": 0.05169172932330827,
+        "ci95": [
+          0.039927266195114636,
+          0.06668180391415998
+        ]
+      },
+      "whitelist_off": {
+        "k": 55,
+        "n": 1064,
+        "rate": 0.05169172932330827,
+        "ci95": [
+          0.039927266195114636,
+          0.06668180391415998
+        ]
+      }
+    }
+  },
+  "combined_phish_vs_tranco": {
+    "whitelist_on": {
+      "confusion": {
+        "TP": 727,
+        "FP": 55,
+        "TN": 1009,
+        "FN": 337
+      },
+      "accuracy": 0.8157894736842105,
+      "precision": 0.9296675191815856,
+      "recall": 0.6832706766917294,
+      "f1": 0.7876489707475622
+    },
+    "whitelist_off": {
+      "confusion": {
+        "TP": 727,
+        "FP": 55,
+        "TN": 1009,
+        "FN": 337
+      },
+      "accuracy": 0.8157894736842105,
+      "precision": 0.9296675191815856,
+      "recall": 0.6832706766917294,
+      "f1": 0.7876489707475622
+    }
+  }
+}
