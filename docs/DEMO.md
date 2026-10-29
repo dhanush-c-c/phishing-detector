@@ -88,10 +88,11 @@ curl -X POST http://127.0.0.1:8000/api/v1/analyze \
 python scripts/final_test.py --api http://127.0.0.1:8000
 ```
 
-> "40-URL benchmark: 20/20 legitimate and 20/20 phishing correctly classified,
-> zero false positives. The model reports 92.1% accuracy on 50,000 rows of
-> **real** data — the Tranco top-1M for legitimate sites and 746,289
-> deduplicated phishing URLs from Phishing.Database, URLhaus and OpenPhish."
+> "40-URL smoke benchmark: 20/20 legitimate and 20/20 phishing correctly
+> classified. That is a smoke test, not the evaluation. On the final later-day
+> holdout the URL layer reaches 68.3% recall at 5.2% Tranco false positives;
+> combined accuracy is 81.6%. The earlier development sample was 69.5% recall at
+> 3.3% FPR. Accuracy and FPR targets are not met by the URL layer alone."
 
 ---
 
@@ -123,7 +124,12 @@ Four layers of defence:
    so we score against the median reference and require at least 6 absolute
    ORB keypoint matches before naming a brand.
 
-Measured result: the false-positive rate on the held-out test split is 0.04%.
+Measured result: 5.17% Tranco FPR on the final holdout (95% CI 3.99-6.67),
+3.48% in-distribution, and 6.36% on the 110-row hard-legit set (15.56% on the 45
+rows the whitelist does not cover; 33.64% with the clamp off). The whitelist is a
+mitigation, not a fix: the holdout excludes training-feed domains, so it can
+barely exercise platform-abuse phishing on trusted hosts (the development
+ablation clamped 10/120 phishing rows).
 
 ### "How would you scale this?"
 
@@ -142,40 +148,41 @@ Measured result: the false-positive rate on the held-out test split is 0.04%.
 
 Be honest here — it scores better than pretending there are none.
 
-1. **One in five legitimate sites is flagged (20.6%).** Measured end-to-end over
-   160 genuinely held-out real domains: 33 were reported as *suspicious* or
-   worse. The mechanism is domain length and hyphenation — the model's strongest
-   features — so real businesses like `sparkasse-magdeburg.de` and `lidl.cz` get
-   caught. This is the most serious limitation: **48 URL-structural features
-   cannot separate legitimate from phishing traffic at an acceptable
-   false-alarm rate.** Fixing it needs reputation data (domain age, TLS
-   history, blocklists), not better tuning. An earlier measurement of this same
-   quantity reported 0.63% — it was wrong by a factor of 33 because the test
-   URLs accidentally matched a training artifact.
-2. **Both PRD accuracy targets are missed.** Accuracy is 92.1% against a ≥ 0.95
-   target, and the URL layer flags 16.4% of legitimate URLs at the PRD's 0.30
-   band edge against a < 3% target. Getting inside 3% needs the edge at 0.60,
-   which drops detection from 94.0% to 86.0%.
-3. **Recall is 0.8904 — 11.0% of phishing URLs are missed** by the ML layer
-   alone, which is precisely why the behavioral and visual layers are
-   load-bearing rather than decorative.
+1. **The URL layer's false-positive rate is 5.17% on ordinary homepages.** On the
+   final holdout's 1,064 Tranco homepages, 55 were flagged (95% CI 3.99-6.67).
+   That is above the <3% target. On the 110-row hard-legit set the FPR is 6.36%
+   with the whitelist on and 15.56% on the 45 rows the clamp does not cover;
+   with the clamp off it is 33.64%. The mechanism is domain length and
+   hyphenation - the model's strongest features - so real businesses like
+   `sparkasse-magdeburg.de` and `lidl.cz` get caught. **48 URL-structural
+   features cannot separate legitimate from phishing traffic at an acceptable
+   false-alarm rate.** Fixing it needs reputation data (domain age, TLS history,
+   blocklists), not better tuning.
+2. **Both PRD accuracy targets are missed.** Accuracy is 81.58% on the final
+   holdout against a >= 0.95 target, and the Tranco FPR is 5.17% against < 3%.
+   The in-distribution figures are 90.89% accuracy and 3.48% FPR. The fused
+   system was not tested at the URL layer's scale.
+3. **Recall is 68.33% - 31.7% of phishing URLs are missed** by the ML layer
+   alone, which is why the other layers matter, although the fused system is
+   untested at scale. Development recall was 69.50%.
 4. **The browser layers only run ~81% of the time on real traffic.** 30 of 160
    real domains produced no usable browser data. The dominant cause is
    **Cloudflare bot management** — `scripts/check_renderability.py` shows both
    `claude.ai` and `chatgpt.com` redirect headless Chrome to a "Just a moment…"
    interstitial. It degrades correctly and says so, but 60% of the fusion weight
    contributed nothing on a fifth of the sample.
-5. **Latency misses the PRD's 5-second target** — ~8.7 s median on real domains,
-   and an 82 s worst case. The architectural reason is above.
+5. **Latency misses the PRD's 5-second target** - full-pipeline P95 is 13.0 s
+   (n=50, 6 partial runs; 95% bootstrap interval 10.5-17.0 s), p50 7.3 s. The
+   two latency runs used different environments, so the difference is not
+   attributable to the driver fix alone. The architectural reason is above.
 6. **Visual matching covers 30 brands**, not the PRD's 200.
 7. **The visual layer is unreliable on very dynamic pages** — it reports
    `low_visual_content` and returns zero rather than guessing.
 8. **Tranco is used as the legitimate class, and ranked lists contain some
-   malicious domains.** I tested whether that explains the false positives by
-   cross-referencing all 160 evaluated domains against the 221,920 registrable
-   domains in the three phishing feeds. **Zero matches.** So 20.6% is a genuine
-   false-positive rate, not dirty labels — though the feeds are incomplete, so
-   that is not proof the flagged sites are innocent.
+   malicious domains.** The final holdout removes training-feed domains by
+   registered domain, but feed coverage is incomplete; a flagged Tranco site is
+   not proof it is malicious. The 5.17% FPR is a URL-layer estimate, not a
+   guarantee about label quality.
 9. **The legitimate class is synthesised, not collected** — real domains from
    Tranco, but generated paths and subdomains. That has now caused two separate
    training artifacts. The build-time self-checks catch the constant-feature
@@ -232,9 +239,10 @@ is noise. The top features are all structural: `url_length`, `num_special_chars`
 `num_subdomains`, `num_letters`, `path_length`.
 
 That is the general method: after training, look for any feature that could act
-as a free shortcut, and prove it did not become one. On real data the model
-settled at 92.1% accuracy — lower than the synthetic 99.7%, and actually
-meaningful.
+as a free shortcut, and prove it did not become one. At that stage the model
+settled at 92.1% accuracy - lower than the synthetic 99.7%, and actually
+meaningful. The final calibrated model reports 90.89% in-distribution and
+81.58% on the final external holdout.
 
 **Then the same bug happened again, in a form I had not anticipated.** The
 legitimate class was built by concatenating a scheme onto a bare Tranco domain,
@@ -244,10 +252,11 @@ the real phishing rows had a path. The model learned "has a path ⇒ phishing":
 trailing slash decided the verdict.
 
 The fix was to stop inventing the legitimate URLs' structure and instead borrow
-its *shape* distribution from the real phishing feed — same path depths, same
-query presence, same subdomain depth — while keeping the path text neutral so no
-phishing keyword leaks in. Accuracy fell to 92.1% and the FPR rose to 4.8%,
-which is the honest cost.
+its *shape* distribution from the real phishing feed - same path depths, same
+query presence, same subdomain depth - while keeping the path text neutral so no
+phishing keyword leaks in. At that stage accuracy fell to 92.1% and the FPR rose
+to 4.8%; the final calibrated model reports 90.89% in-distribution and 81.58%
+on the final external holdout.
 
 The lesson is now encoded rather than remembered: `build_dataset.py` refuses to
 emit a dataset where any feature is **constant within one class while varying

@@ -2,8 +2,12 @@ PHISHING WEBSITE DETECTOR - EVALUATION REPORT
 =============================================
 
 STATUS: DRAFT FOR SUBMISSION.
-URL layer: final later-day holdout completed 2026-10-29 (section 15); development
-  and same-day replication results remain in sections 7 and 13.
+URL layer: final later-day holdout completed 2026-10-29 (section 15): 68.33% recall
+  at 5.17% Tranco FPR. The FPR is above both earlier runs - development 3.30% and
+  same-day replication 3.60% - by about 2.1 standard errors against development, so
+  it is probably more than noise but not decisive. The three runs are reported
+  separately and are not blended. Development and replication remain in sections 7
+  and 13.
 Layers: a 240-URL live ablation (Appendix A) now measures URL-only, URL+behavior and
   the three-layer fused configuration. It is a convenience sample, not the holdout,
   and its numbers are indicative only.
@@ -17,16 +21,19 @@ Behavior, visual and fused system: measured at small scale (Appendix A), not at 
 SUMMARY: On the final later-day holdout (2026-10-29; 1,064 unseen phishing URLs and
 1,064 Tranco homepages) the URL layer alone reaches 68.33% recall (95% CI 65.47-71.05)
 at 5.17% Tranco false positives (95% CI 3.99-6.67); combined accuracy is 81.58% and
-precision 92.97%. The recall point estimate is 1.17 points below the development
-69.50% (its CI includes that value), while the Tranco FPR point estimate is above the
-development 3.30% (CIs overlap); see section 15. Targets of 95% accuracy and <3% FPR
-are not met by the URL layer alone (in-distribution: 86.19% recall at 3.48% FPR). On
-the 110-row hard-legit set its FPR is 6.36% with the whitelist on, 15.56% on the 45
-rows the clamp does not touch, and 33.64% with the whitelist off (section 14). In a
-240-URL live ablation the three-layer fused configuration ranked highest (ROC-AUC
-0.822 vs 0.776 URL-only), but the individual AUC confidence intervals overlap and
-URL+behavior was no better than URL-only, so this is a direction only; the sample is
-small and not representative.
+precision 92.97%. The FPR is above both earlier runs (development 3.30%, same-day
+replication 3.60%); against development it is about 2.1 standard errors, so probably
+more than noise but not decisive. The runs are reported separately and are not
+blended. The recall point estimate is 1.17 points below development 69.50% (its CI
+includes that value). Targets of 95% accuracy and <3% FPR are not met by the URL layer
+alone. The in-distribution-to-external gap is 86.19% -> 68.33% recall and 3.48% ->
+5.17% FPR, but the two evaluations use different sources and class mixes, so it is
+descriptive, not a like-for-like causal estimate. On the 110-row hard-legit set its
+FPR is 6.36% with the whitelist on, 15.56% on the 45 rows the clamp does not touch,
+and 33.64% with the whitelist off (section 14). In a 240-URL live ablation the
+three-layer fused configuration ranked highest (ROC-AUC 0.822 vs 0.776 URL-only), but
+the individual AUC confidence intervals overlap and URL+behavior was no better than
+URL-only, so this is a direction only; the sample is small and not representative.
 
 
 1. SCOPE
@@ -149,14 +156,16 @@ SSRF protection
     image run, so image-level egress isolation remains unverified.
   - S-12 (public URL redirecting to an internal address, blocked by an egress rule):
     VERIFIED on 2026-10-17 with a WSL2 owner-match test
-    (scripts/s12_wsl_owner_match.sh, docs/s12_wsl_owner_match.json). Two restricted
+    (scripts/s12_wsl_owner_match.sh, docs/s12_wsl_owner_match.json;
+    commit f103846). Two restricted
     users (a scanner, uid 1001, and a control, uid 1002); iptables OUTPUT rules drop
     non-resolver traffic owned by the scanner. Phase A (no rules): both users reached
     a private-range canary (HTTP 200). Phase B (rules applied): the control still
     reached it (200) while the scanner got "Connection refused", and the scanner
     could still resolve DNS (the resolver is allowed before the DROPs). Rules were
     removed and the canary stopped after the test; 0 rules remained. This exercises
-    the owner-match design (scripts/apply_egress_rules.sh) on Linux. It is NOT the
+    the iptables owner-match design directly (scripts/s12_wsl_owner_match.sh), not
+    the Docker image or its apply_egress_rules.sh container path. It is NOT the
     Docker image run - no Docker on this host - so image-level egress isolation
     remains unverified.
   - Warning: ALLOW_PRIVATE_TARGETS must never be set in the demo image.
@@ -279,9 +288,10 @@ Reading:
   bank-login is still 2/7.
 - External recall (69.5%) is well below the in-distribution recall (86.19%,
   section 6) - a gap consistent with distribution shift. The gap may also include
-  differences in the phishing mix and freshness. FPR stayed essentially steady
-  (3.48% in-distribution, 3.3% external) while recall fell about 17 points, so the
-  shift mostly shows up in phishing detection. This is an observation, not a proven
+  differences in the phishing mix and freshness. In this development sample FPR
+  stayed essentially steady (3.48% in-distribution, 3.3% external; the final
+  holdout is 5.17%, section 15) while recall fell about 17 points, so the shift
+  mostly shows up in phishing detection. This is an observation, not a proven
   cause.
 - ROC-AUC fell 0.8711 -> 0.8632. The fit-subset model's RAW scores on this sample
   give ROC-AUC 0.8627, essentially equal to the calibrated 0.8632; by elimination
@@ -327,27 +337,50 @@ or a human-review step.
 --------------
   Target                         Status
   Accuracy >= 95%                NOT MET (URL layer alone: final holdout 81.58%,
-                                 development 83.10%, in-distribution 90.89%; fused
-                                 measured only on a small convenience sample,
-                                 Appendix A)
-  False-positive rate < 3%       NOT MET on Tranco (final holdout 5.17%, CI
-                                 3.99-6.67; development 3.30%; in-distribution
-                                 3.48%); NOT MET on this hard set (6.36%, CI
-                                 3.12-12.56, n=110; 15.56% on the 45 non-whitelisted
-                                 rows; 33.64% whitelist-off; section 14)
+                                 development 83.10%, in-distribution 90.89%). The
+                                 fused configuration was measured as ROC-AUC 0.82
+                                 on a 240-row live ablation sample (Appendix A);
+                                 that is a ranking statistic, direction only, and
+                                 not comparable to the 95% accuracy target.
+  False-positive rate < 3%       NOT MET. Pre-registered final holdout: 5.17% on
+                                 Tranco (95% CI 3.99-6.67; n=1,064). Development
+                                 3.30% and same-day replication 3.60% are earlier,
+                                 separate runs; 5.17% is the primary figure and is
+                                 not blended with them. The threshold was selected
+                                 for 3% FPR on validation but gave 5.17% externally:
+                                 a validation-to-external gap, recorded as a finding.
+                                 In-distribution FPR 3.48%. Hard-legit set: 6.36%
+                                 (CI 3.12-12.56, n=110; 15.56% on the 45
+                                 non-whitelisted rows; 33.64% whitelist-off;
+                                 section 14).
   F1 >= 0.94                     NOT MET (final holdout 0.7876; development 0.8044;
                                  in-distribution ~0.912 - all URL layer alone)
   Analysis latency < 5 s (P95)   NOT MET for the full pipeline: P95 13.0 s, p50
-                                 7.3 s (Appendix A, rerun on the fixed tree at
-                                 commit 39d7965; the first run was P95 16.7 s).
-                                 URL layer alone is 0.044 s.
+                                 7.3 s (n=50, 6 partial runs; Appendix A rerun at
+                                 commit 39d7965; first run P95 16.7 s). The two
+                                 runs used different environments (WSL2 VM vs
+                                 Windows host), so the difference is not
+                                 attributable to the driver fix alone. URL layer
+                                 alone: development P95 0.044 s; final holdout
+                                 P95 0.199 s.
   Visual match accuracy >= 90%   UNTESTED
-  Sandboxed browser execution    PARTIAL: container design done; the egress redirect
-                                 block (S-12) VERIFIED via a WSL2 owner-match test,
-                                 but the Docker image run is not performed. S-13
-                                 (download blocking), S-14 (huge page / infinite
-                                 redirect loop) and S-16 (log retention) are
-                                 UNTESTED (not SSRF tests; see sections 3 and 11)
+  Sandboxed browser execution    PARTIAL: container design done. S-12 was verified
+                                 on 2026-10-17 with a committed WSL2 owner-match
+                                 test (scripts/s12_wsl_owner_match.sh,
+                                 docs/s12_wsl_owner_match.json; commit f103846).
+                                 It covered the iptables owner-match rules
+                                 directly, not the Docker image or its
+                                 apply_egress_rules.sh container path; image-level
+                                 egress isolation remains unverified.
+                                 S-13 (download blocking), S-14 (huge page /
+                                 infinite redirect loop) and S-16 (log retention)
+                                 are UNTESTED (not SSRF tests; see sections 3
+                                 and 11).
+
+  URL-layer in-distribution -> final external: recall 86.19% -> 68.33%; FPR
+  3.48% -> 5.17%. The two evaluations use different sources and class mixes, so
+  this is a descriptive gap, not a like-for-like causal estimate. The external FPR
+  misses the 3% target even though the threshold was selected for 3% on validation.
 
 
 10. DECISION LOG (CHOICES MADE AFTER SEEING RESULTS)
@@ -415,6 +448,11 @@ or a human-review step.
       (not frozen), the same wording is also in the provenance email, which is
       the timestamp outside the repo. The download itself is unauthenticated per
       the plan amendment of 2026-10-18 (no PHISHTANK_API_KEY).
+   15. Later-day holdout pulled 2026-10-29, within the pre-registered window that
+      opened 2026-10-24; one pull only and no 3-day extension was used.
+   16. Frontend redesign merged as commit 643e7a8 after eval-draft-3 (de83c09).
+      The merge changes only frontend/; no scoring-path, model, data or report
+      inputs changed.
 
 
 11. LIMITATIONS AND OPEN ITEMS
@@ -430,11 +468,15 @@ or a human-review step.
   - Behavior and visual layers: measured only on a 240-URL convenience sample
     (Appendix A), not at the URL layer's scale; no representative live evaluation.
   - Full-pipeline latency measured on 50 URLs only (Appendix A): P95 13.0 s on the
-    fixed tree (16.7 s in the first run). Name resolution and the browser layers
-    dominate; a single host and VM/host overhead apply.
-  - S-12 (redirect to internal address) VERIFIED via a WSL2 owner-match test, but the
-    Docker image run is not performed, so image-level egress isolation is unverified;
-    DNS rebinding relies on that network layer.
+    fixed tree (16.7 s in the first run), with 6 partial runs in the rerun. Name
+    resolution and the browser layers dominate; the two runs used different
+    environments (WSL2 VM vs Windows host), so the difference is not attributable
+    to the driver fix alone.
+  - S-12 (redirect to internal address) VERIFIED via a WSL2 owner-match test
+    (committed: docs/s12_wsl_owner_match.json). It covered the iptables owner-match
+    rules directly, not the Docker image or its apply_egress_rules.sh path, so
+    image-level egress isolation is unverified; DNS rebinding relies on that
+    network layer.
   - S-13 (download blocking), S-14 (huge page / infinite redirect loop) and S-16
     (log retention) are UNTESTED; they are not SSRF tests (see section 3). Do not
     assume they are covered by the SSRF work.
@@ -466,7 +508,11 @@ or a human-review step.
     10/120 phishing rows (Dropbox, Adobe Express) are clamped to <= 0.05. The
     primary result keeps the whitelist on; the whitelist-off sensitivity is
     reported in section 15: 2 of 2,128 primary rows were clamped, both Tranco and
-    neither flagged, so the primary metrics did not change.
+    neither flagged, so the primary metrics did not change. That is NOT evidence
+    the whitelist is harmless: the holdout excludes domains from the training feed,
+    which is where most platform-abuse phishing on trusted hosts would sit, so it
+    can barely exercise the weakness; the development ablation's 10/120 is the
+    clearer warning.
   - Tranco legit band: the corrected 51,294-domain exclusion list (Amendment 2)
     uses 5,342 of the 99,001 domains in ranks 1000-100000, leaving 93,659 available
     (93,658 after registered-domain dedup); the seed-11 final sample drew from the
@@ -474,9 +520,10 @@ or a human-review step.
     replaced before the pull.
   - Final later-day holdout: one pull on 2026-10-29; 1,064 phishing URLs (835
     registered domains) and 1,064 Tranco homepages. Recall 68.33% (CI 65.47-71.05),
-    Tranco FPR 5.17% (CI 3.99-6.67). The FPR point estimate is above the development
-    3.30% with overlapping CIs; the Tranco side is bare homepages and the sample is
-    one time slice.
+    Tranco FPR 5.17% (CI 3.99-6.67). The FPR is above both earlier runs
+    (development 3.30%, replication 3.60%); against development it is about 2.1
+    standard errors, probably more than noise but not decisive. The Tranco side is
+    bare homepages and the sample is one time slice.
   - Full hermetic suite: 361 passed, 1 skipped (the Docker-based S-12 SSRF test,
     skipped without Docker; the S-12 design is separately verified above), 7 browser
     tests deselected.
@@ -522,8 +569,9 @@ section 15; it uses a feed pulled on 2026-10-29 with the threshold fixed.
         depends on the 104:1000 phishing:legitimate ratio and is easy to misquote.)
 
 Reading: the Tranco side is a genuinely independent replication (new seed 7, with
-39,671 earlier-sample domains excluded) and its FPR (3.6%) matches section 7's 3.3%.
-The phishing side is the weak part: only 104 URLs (CI 60.8-78.1), so its 70.2%
+39,671 earlier-sample domains excluded) and its FPR (3.6%) is close to section 7's
+3.3% development figure; both are earlier than the final 5.17% (section 15). The
+phishing side is the weak part: only 104 URLs (CI 60.8-78.1), so its 70.2%
 recall is consistent with section 7's 69.5% but too small to be a distinct final
 number. The result neither contradicts nor strengthens section 7; the
 submission-grade later-day holdout is section 15.
@@ -606,8 +654,9 @@ touch give 15.56% (CI 7.75-28.78). The whitelist-on interval's lower
 bound (3.12%) is above the 3% PRD target, so on THIS hard set the FPR target is NOT
 met. This is a deliberately adversarial stress set whose sites survived automated
 verification, so it is not a random sample of legitimate sites and its FPR must not be
-read as a population estimate; the Tranco result (3.3%, CI 2.36-4.60, section 7) is
-the closer-to-typical figure.
+read as a population estimate; the pre-registered final Tranco result (5.17%, CI
+3.99-6.67, section 15) is the closer-to-typical figure, with development 3.30%
+(section 7) as an earlier, separate run.
 - Whitelist status (descriptive, post hoc split of the same 110 rows):
                     sites   false positives   FPR       95% CI
     overall           110          7           6.36%   [3.12%, 12.56%]
@@ -633,14 +682,15 @@ eval-draft-2.
 
 15. LATER-DAY HOLDOUT (FINAL, 2026-10-29)
 -----------------------------------------
-Method: one unauthenticated PhishTank online-valid.csv download, 2026-10-29
-04:36:45-04:36:49 UTC (10:06:45-10:06:49 IST). The pre-registered window opened
-2026-10-24; this was the single pull. Feed sha256
+Method: one unauthenticated PhishTank online-valid.csv download. Download started
+2026-10-29T04:36:45.082433+00:00 and ended 2026-10-29T04:36:49.740100+00:00
+(10:06:45-10:06:49 IST). The pre-registered window opened 2026-10-24; this was
+the single pull and the 3-day extension was NOT used. Feed sha256
 04a983545b145c55707ec33b4a9c8acb0e1bb90b6953eb2ff7dc53c68e658f23; 54,099 raw
 rows (recorded before parsing). After --since 2026-10-18 and URL dedup: 1,382
 rows. After the frozen 51,294-domain exclusion list: 1,064 phishing URLs (835
-registered domains), above the 300 minimum, so no extension was triggered. The
-frozen plan (sha256
+registered domains), above the 300 minimum. HEAD at pull/scoring time was
+6e1a603; the report commit de83c09 followed the run. The frozen plan (sha256
 e09f525ba1be2ad00adc8e5fd542692b0915cb68c8c5735ffc5d699285094fe1), whitelist
 (sha256 3c9ac1323ba54f7ac89de1eca55f88e130dd80e0f10170fd9ab9a9a2f09be6d0),
 exclusion list (sha256
@@ -671,8 +721,11 @@ Whitelist-off sensitivity (primary rows, same model/calibration, clamp removed):
 2 of 2,128 rows were whitelisted (both Tranco, neither flagged); parity on 2,126
 non-whitelisted rows, max |on - off| = 0.0. Recall 68.33%, Tranco FPR 5.17%,
 combined accuracy 81.58% and precision 92.97% - unchanged from the primary run.
-The whitelist clamp did not affect any primary metric in this sample. This
-secondary analysis is not merged with the primary result.
+This does NOT show the whitelist is harmless: only 2 of 2,128 rows were clamped,
+and the holdout excludes domains from the training feed, which is where most
+platform-abuse phishing on trusted hosts would sit, so the holdout can barely
+exercise the weakness. In the development ablation, 10 of 120 phishing rows were
+clamped to <= 0.05. This secondary analysis is not merged with the primary result.
 
 Hard-legit row (unchanged section 14, not re-scored): overall 6.36% (7/110, CI
 3.12-12.56); 15.56% (7/45, CI 7.75-28.78) on rows the clamp does not touch; 33.64%
@@ -681,14 +734,19 @@ Hard-legit row (unchanged section 14, not re-scored): overall 6.36% (7/110, CI
 Reading: the final recall point estimate is 68.33%, 1.17 points below the
 development 69.50% (CI 66.58-72.27); the final CI includes 69.50%, so this is not
 a clear recall drop under the pre-registered wording. The Tranco FPR point estimate
-is 5.17%, above the development 3.30% (CI 2.36-4.60); the CIs overlap, so this is
-a higher point estimate rather than an established increase. Combined accuracy,
-precision, F1 and ROC-AUC are all slightly below the development values (83.10%,
-95.47%, 0.8044, 0.8632). Dedupe-domain gives 67.43% recall and 5.27% Tranco FPR;
-its ROC-AUC is 0.8617. The near-identical dedupe result is consistent with
-shared-domain duplication not driving the primary point estimates. At 1% phishing
-prevalence the primary recall/FPR imply PPV 11.8%, versus 17.5% for the development
-estimate (section 8); most alerts remain false alerts.
+is 5.17%, above both earlier runs - development 3.30% (CI 2.36-4.60) and same-day
+replication 3.60%. Against development the difference is 1.87 percentage points;
+a normal approximation for two independent proportions gives
+SE = sqrt(0.0330*0.9670/1000 + 0.0517*0.9483/1064) = 0.0088 (0.88 points), so
+z = 1.87/0.88 = 2.1. This is probably more than noise but not decisive, and the
+samples differ in source and class mix. The three runs are reported separately and
+are not blended. Combined accuracy, precision, F1 and ROC-AUC are all slightly
+below the development values (83.10%, 95.47%, 0.8044, 0.8632). Dedupe-domain gives
+67.43% recall and 5.27% Tranco FPR; its ROC-AUC is 0.8617. The near-identical
+dedupe result is consistent with shared-domain duplication not driving the primary
+point estimates. At 1% phishing prevalence the primary recall/FPR imply PPV 11.8%,
+versus 17.5% for the development estimate (section 8); most alerts remain false
+alerts.
 
 Limitations: one pull, one time slice; the Tranco side is bare homepages and is
 optimistic; the hard-legit set is deliberately adversarial and unchanged; no
