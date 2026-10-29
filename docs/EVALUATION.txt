@@ -4,12 +4,13 @@ PHISHING WEBSITE DETECTOR - EVALUATION REPORT
 STATUS: DRAFT FOR SUBMISSION.
 URL layer: final later-day holdout completed 2026-10-29 (section 15): 68.33% recall
   at 5.17% Tranco FPR. The FPR is above both earlier runs - development 3.30% and
-  same-day replication 3.60% - by about 2.1 standard errors against development, so
-  it is probably more than noise but not decisive. The three runs are reported
-  separately and are not blended. Development and replication remain in sections 7
-  and 13.
-Layers: a 240-URL live ablation (Appendix A) now measures URL-only, URL+behavior and
-  the three-layer fused configuration. It is a convenience sample, not the holdout,
+  same-day replication 3.60%. Against development the unpooled normal-approximation
+  z is 2.1; against replication it is about 1.75, so the evidence is stronger against
+  development than against replication, and neither comparison is decisive. The three
+  runs are reported separately and are not blended. Development and replication remain
+  in sections 7 and 13.
+Layers: a 240-URL capture-then-replay ablation (Appendix A) now measures URL-only,
+  URL+behavior and the three-layer fused configuration. It is a convenience sample, not the holdout,
   and its numbers are indicative only.
 Fusion: tested (F-01..F-09).
 SSRF: submit-time validation tested; the egress redirect block (S-12) was verified
@@ -21,19 +22,26 @@ Behavior, visual and fused system: measured at small scale (Appendix A), not at 
 SUMMARY: On the final later-day holdout (2026-10-29; 1,064 unseen phishing URLs and
 1,064 Tranco homepages) the URL layer alone reaches 68.33% recall (95% CI 65.47-71.05)
 at 5.17% Tranco false positives (95% CI 3.99-6.67); combined accuracy is 81.58% and
-precision 92.97%. The FPR is above both earlier runs (development 3.30%, same-day
-replication 3.60%); against development it is about 2.1 standard errors, so probably
-more than noise but not decisive. The runs are reported separately and are not
-blended. The recall point estimate is 1.17 points below development 69.50% (its CI
-includes that value). Targets of 95% accuracy and <3% FPR are not met by the URL layer
-alone. The in-distribution-to-external gap is 86.19% -> 68.33% recall and 3.48% ->
-5.17% FPR, but the two evaluations use different sources and class mixes, so it is
-descriptive, not a like-for-like causal estimate. On the 110-row hard-legit set its
-FPR is 6.36% with the whitelist on, 15.56% on the 45 rows the clamp does not touch,
-and 33.64% with the whitelist off (section 14). In a 240-URL live ablation the
-three-layer fused configuration ranked highest (ROC-AUC 0.822 vs 0.776 URL-only), but
-the individual AUC confidence intervals overlap and URL+behavior was no better than
-URL-only, so this is a direction only; the sample is small and not representative.
+precision is 92.97% on the balanced sample and about 12% at 1% phishing prevalence.
+The FPR is above both earlier runs (development 3.30%, same-day replication 3.60%).
+Against development the unpooled normal-approximation z is 2.1; against replication
+it is about 1.75, so the evidence is stronger against development than against
+replication, and neither comparison is decisive. The runs are reported separately and
+are not blended. Clamped-row differences cannot account for the gap (at most 0.4
+points vs development). The recall point estimate is 1.17 points below development
+69.50% (its CI includes that value). Targets of 95% accuracy and <3% FPR are not met
+by the URL layer alone. The threshold 0.7143 was selected for 3% FPR on validation
+data from the training source, not this external feed. The threshold-free ROC-AUC is 0.8576
+vs 0.8632 development, so the ranking signal is similar even though the fixed-threshold
+FPR rose; that is an observation, not a causal test. The in-distribution-to-external
+gap is 86.19% -> 68.33% recall and 3.48% -> 5.17% FPR, but the two evaluations use
+different sources and class mixes, so it is descriptive, not a like-for-like causal
+estimate. On the 110-row hard-legit set its FPR is 6.36% with the whitelist on, 15.56%
+on the 45 rows the clamp does not touch, and 33.64% with the whitelist off (section
+14). In a 240-URL capture-then-replay ablation the three-layer fused configuration
+ranked highest (ROC-AUC 0.822 vs 0.776 URL-only), but the individual AUC confidence
+intervals overlap and URL+behavior was no better than URL-only, so this is a direction
+only; the sample is small and not representative.
 
 
 1. SCOPE
@@ -339,7 +347,8 @@ or a human-review step.
   Accuracy >= 95%                NOT MET (URL layer alone: final holdout 81.58%,
                                  development 83.10%, in-distribution 90.89%). The
                                  fused configuration was measured as ROC-AUC 0.82
-                                 on a 240-row live ablation sample (Appendix A);
+                                 on a 240-row capture-then-replay ablation sample
+                                 (Appendix A);
                                  that is a ranking statistic, direction only, and
                                  not comparable to the 95% accuracy target.
   False-positive rate < 3%       NOT MET. Pre-registered final holdout: 5.17% on
@@ -409,8 +418,9 @@ or a human-review step.
      categories, without consulting per-URL model scores. The verified set was frozen
      in commit f681028 BEFORE the confirmatory scoring run, which used the unchanged
      calibrated scorer and threshold 0.7143.
-  11. Development ablation and full-pipeline latency (Appendix A): a live 240-URL
-     convenience sample (seed 5) run on behavior_engine blob a58e6be at commit
+  11. Development ablation and full-pipeline latency (Appendix A): a 240-URL
+     capture-then-replay convenience sample (seed 5) run on behavior_engine blob
+     a58e6be at commit
      150513c; results committed in f1f30b3. Behavior signals were unavailable for 1
      of 240 rows (0.4%) - the same row for the URL+behavior and three-layer
      configurations - so the ablation is not materially affected by missing behavior
@@ -489,9 +499,10 @@ or a human-review step.
     (the whitelist short-circuit already exists in url_engine); 5 pre-analysed
     demo-fallback results not saved; model version / training date not yet logged
     with every prediction.
-  - Ablation: ml/evaluate.py --layers <csv> is the in-distribution hook; the live
-    ablation in Appendix A is the external counterpart. Its sample is a convenience
-    set, so treat the AUC ordering as indicative, not established.
+  - Ablation: ml/evaluate.py --layers <csv> is the in-distribution hook; the
+    capture-then-replay ablation in Appendix A is the external counterpart. Its
+    sample is a convenience set, so treat the AUC ordering as indicative, not
+    established.
   - Manual smoke tests (2026-10-18, docs/manual_smoke_test.md; n small, not an
     accuracy evaluation) recorded findings F1-F4. F1: login.microsoftonline.com
     scores suspicious (url 0.81) because the whitelist lists microsoft.com and not
@@ -514,16 +525,20 @@ or a human-review step.
     can barely exercise the weakness; the development ablation's 10/120 is the
     clearer warning.
   - Tranco legit band: the corrected 51,294-domain exclusion list (Amendment 2)
-    uses 5,342 of the 99,001 domains in ranks 1000-100000, leaving 93,659 available
-    (93,658 after registered-domain dedup); the seed-11 final sample drew from the
-    original band. The earlier 144,952-domain list covered the whole band and was
-    replaced before the pull.
+    is applied by the runner, which removes 5,343 of the 99,001 band entries in
+    ranks 1000-100000, leaving 93,658 available. The amendment's 93,659 is the
+    arithmetic remainder after 5,342 raw matches; the extra removal is the bare
+    entry "bet.br" (rank 24,157), which tldextract maps to ".bet.br", a listed
+    domain. This is a mapping/cleaning difference, not a scoring difference. The
+    seed-11 final sample drew from the original band. The earlier 144,952-domain
+    list covered the whole band and was replaced before the pull.
   - Final later-day holdout: one pull on 2026-10-29; 1,064 phishing URLs (835
     registered domains) and 1,064 Tranco homepages. Recall 68.33% (CI 65.47-71.05),
     Tranco FPR 5.17% (CI 3.99-6.67). The FPR is above both earlier runs
-    (development 3.30%, replication 3.60%); against development it is about 2.1
-    standard errors, probably more than noise but not decisive. The Tranco side is
-    bare homepages and the sample is one time slice.
+    (development 3.30%, replication 3.60%). Against development z = 2.1; against
+    replication z = 1.75 (unpooled normal approximation), so the evidence is stronger
+    against development than against replication and neither is decisive. The Tranco
+    side is bare homepages and the sample is one time slice.
   - Full hermetic suite: 361 passed, 1 skipped (the Docker-based S-12 SSRF test,
     skipped without Docker; the S-12 design is separately verified above), 7 browser
     tests deselected.
@@ -685,7 +700,10 @@ eval-draft-2.
 Method: one unauthenticated PhishTank online-valid.csv download. Download started
 2026-10-29T04:36:45.082433+00:00 and ended 2026-10-29T04:36:49.740100+00:00
 (10:06:45-10:06:49 IST). The pre-registered window opened 2026-10-24; this was
-the single pull and the 3-day extension was NOT used. Feed sha256
+the single pull and the 3-day extension was NOT used. No technical reason for the
+10-29 date is documented; the pre-registered 10-24 task was first executed then.
+No feed data was downloaded, viewed, or scored before 2026-10-29T04:36:45Z, so the
+date cannot have been chosen from feed contents. Feed sha256
 04a983545b145c55707ec33b4a9c8acb0e1bb90b6953eb2ff7dc53c68e658f23; 54,099 raw
 rows (recorded before parsing). After --since 2026-10-18 and URL dedup: 1,382
 rows. After the frozen 51,294-domain exclusion list: 1,064 phishing URLs (835
@@ -698,10 +716,25 @@ exclusion list (sha256
 model/calibration hashes were verified before scoring. Scorer
 ml.calibrated_scorer:score, threshold 0.7143, seed 11, whitelist on; no re-tuning.
 
+Scoring-path freeze check: `git diff --stat 962cbd5 6e1a603` over `ml`,
+`scripts/eval_url_layer.py`, `backend/engines/url_engine.py` and
+`data/eval/final/` produced no output (empty diff). The only change between
+962cbd5 and 6e1a603 was scripts/size_check_holdout.py (+63 lines), a count-only
+pre-scoring helper that does not score URLs.
+
+Provenance deviation: the plan amendment says its hash would be emailed to the
+guide before the pull. The email was not sent before the pull; no send time or
+guide reply is recorded in the repository. The plan hash remains verifiable in
+git, but the promised external timestamp is missing.
+
 Primary sample: all 1,064 phishing URLs plus 1,064 Tranco homepages (ranks
-1000-100000, exclusion list removed; 93,658 available after registered-domain
-dedup). Dedupe-domain sensitivity: 835 phishing URLs (one per registered domain)
-plus 835 Tranco homepages. Scoring errors: 0/2,128 primary and 0/1,670 dedupe.
+1000-100000). The runner's exclusion step removes 5,343 band entries, leaving 93,658
+available. The amendment's 93,659 is the arithmetic remainder after 5,342 raw
+matches; the extra removal is the bare entry "bet.br" (rank 24,157), which
+tldextract maps to ".bet.br", a listed domain. This is a mapping/cleaning
+difference, not a scoring difference. Dedupe-domain sensitivity: 835 phishing
+URLs (one per registered domain) plus 835 Tranco homepages. Scoring errors:
+0/2,128 primary and 0/1,670 dedupe.
 
                               Primary URL-level       Dedupe-domain
   n (phishing / legitimate)   1,064 / 1,064           835 / 835
@@ -726,6 +759,10 @@ and the holdout excludes domains from the training feed, which is where most
 platform-abuse phishing on trusted hosts would sit, so the holdout can barely
 exercise the weakness. In the development ablation, 10 of 120 phishing rows were
 clamped to <= 0.05. This secondary analysis is not merged with the primary result.
+Clamped-row differences cannot account for the FPR gap: development clamped 4/1,000
+Tranco rows (at most 0.4 points) and the final holdout clamped 2/1,064 (0.19
+points, neither flagged), so the maximum clamp-related difference is 0.4 points
+against a 1.87-point gap.
 
 Hard-legit row (unchanged section 14, not re-scored): overall 6.36% (7/110, CI
 3.12-12.56); 15.56% (7/45, CI 7.75-28.78) on rows the clamp does not touch; 33.64%
@@ -735,23 +772,36 @@ Reading: the final recall point estimate is 68.33%, 1.17 points below the
 development 69.50% (CI 66.58-72.27); the final CI includes 69.50%, so this is not
 a clear recall drop under the pre-registered wording. The Tranco FPR point estimate
 is 5.17%, above both earlier runs - development 3.30% (CI 2.36-4.60) and same-day
-replication 3.60%. Against development the difference is 1.87 percentage points;
-a normal approximation for two independent proportions gives
+replication 3.60% (36/1,000). Against development the difference is 1.87 percentage
+points; an unpooled normal approximation for two independent proportions gives
 SE = sqrt(0.0330*0.9670/1000 + 0.0517*0.9483/1064) = 0.0088 (0.88 points), so
-z = 1.87/0.88 = 2.1. This is probably more than noise but not decisive, and the
-samples differ in source and class mix. The three runs are reported separately and
-are not blended. Combined accuracy, precision, F1 and ROC-AUC are all slightly
-below the development values (83.10%, 95.47%, 0.8044, 0.8632). Dedupe-domain gives
-67.43% recall and 5.27% Tranco FPR; its ROC-AUC is 0.8617. The near-identical
-dedupe result is consistent with shared-domain duplication not driving the primary
-point estimates. At 1% phishing prevalence the primary recall/FPR imply PPV 11.8%,
-versus 17.5% for the development estimate (section 8); most alerts remain false
-alerts.
+z = 1.87/0.88 = 2.1. Against replication the difference is 1.57 points;
+SE = sqrt(0.0360*0.9640/1000 + 0.0517*0.9483/1064) = 0.0090 (0.90 points), so
+z = 1.57/0.90 = 1.75. The evidence is stronger against development than against
+replication; neither is decisive, and the samples differ in source and class mix.
+The three runs are reported separately and are not blended. Combined accuracy,
+precision, F1 and ROC-AUC are all slightly below the development values (83.10%,
+95.47%, 0.8044, 0.8632). The threshold-free ROC-AUC is 0.8576, close to development
+0.8632, so the ranking signal is similar even though the fixed-threshold FPR rose;
+this is consistent with an operating-point/calibration shift, but it is an
+observation, not a causal test. Dedupe-domain gives 67.43% recall and 5.27% Tranco
+FPR; its ROC-AUC is 0.8617. The near-identical dedupe result is consistent with
+shared-domain duplication not driving the primary point estimates, but dedupe only
+collapses same-registered-domain URLs; it does not remove kit-level reuse across
+different domains, so it is not a fully independent sample. At 1% phishing
+prevalence the primary recall/FPR imply PPV 11.8% (about 12%), versus 17.5% for the
+development estimate (section 8); most alerts remain false alerts.
 
 Limitations: one pull, one time slice; the Tranco side is bare homepages and is
 optimistic; the hard-legit set is deliberately adversarial and unchanged; no
-threshold or model re-tuning was performed. The feed and per-URL rows remain local
-and untracked; no earlier per-URL rows CSV was committed.
+threshold or model re-tuning was performed. Validation-source limitation: 0.7143
+was selected for 3% FPR on a validation split drawn from the training source, not
+from this later-day external feed, so the validation FPR was optimistic about
+external performance; this is not a reason to re-tune after seeing the holdout.
+The 10-29 date is undocumented; because no feed data was seen before the pull, it
+cannot have been chosen from feed contents. The pre-pull provenance email was not
+sent; this is a protocol deviation. The feed and per-URL rows remain local and untracked;
+no earlier per-URL rows CSV was committed.
 
 Artifacts: data/eval/final/url_eval_summary_20261029_044101.json,
 data/eval/final/whitelist_off_sensitivity_20261029_044101.json,
@@ -766,13 +816,14 @@ Reproduction: python scripts/eval_url_layer.py with the primary arguments above
 whitelist-off script is scripts/whitelist_off_sensitivity.py on the primary rows.
 
 
-APPENDIX A. LAYER ABLATION AND FULL-PIPELINE LATENCY (240-URL LIVE SAMPLE, 2026-10-17)
--------------------------------------------------------------------------------------
+APPENDIX A. LAYER ABLATION AND FULL-PIPELINE LATENCY (CAPTURE-THEN-REPLAY, 2026-10-17)
+------------------------------------------------------------------------------------
 This appendix adds the two measurements section 11 previously listed as missing: a
-URL-only vs URL+behavior vs three-layer ablation on live pages, and the full-pipeline
-latency. It is a development run and is deliberately separate from the frozen holdout
-pre-registered in docs/final_holdout_plan.txt. The ablation plan (docs/ablation_plan.txt)
-was committed before any data was collected (commit 150513c).
+URL-only vs URL+behavior vs three-layer ablation on pages captured once and replayed
+offline, and the full-pipeline latency. It is a development run and is deliberately
+separate from the frozen holdout pre-registered in docs/final_holdout_plan.txt. The
+ablation plan (docs/ablation_plan.txt) was committed before any data was collected
+(commit 150513c).
 
 A.1 METHOD
 - Isolation: a throwaway WSL2 Ubuntu 24.04 distro (Chrome 155.0.8059.84, Python
