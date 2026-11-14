@@ -17,6 +17,7 @@ import {
 import UrlForm from "./components/UrlForm";
 import LoadingStages from "./components/LoadingStages";
 import ResultCard from "./components/ResultCard";
+import ScanReport from "./components/ScanReport";
 import HistoryPanel from "./components/HistoryPanel";
 import { GridBackground } from "./components/ui/grid-background";
 import { Meteors } from "./components/ui/meteors";
@@ -42,6 +43,7 @@ export default function App() {
   const [options, setOptions] = useState(DEFAULT_OPTIONS);
   const [health, setHealth] = useState(null);
   const [history, setHistory] = useState([]);
+  const [showReport, setShowReport] = useState(false);
 
   // ---- backend health, checked once on mount ---------------------------
   useEffect(() => {
@@ -59,6 +61,7 @@ export default function App() {
       setStatus("loading");
       setError("");
       setResult(null);
+      setShowReport(false);
 
       try {
         const data = await analyzeUrl(target, options);
@@ -87,6 +90,7 @@ export default function App() {
     setStatus("idle");
     setResult(null);
     setError("");
+    setShowReport(false);
   };
 
   const modelWarning = useMemo(() => {
@@ -99,6 +103,12 @@ export default function App() {
     }
     return null;
   }, [health]);
+
+  if (status === "result" && result && showReport) {
+    return (
+      <ScanReport result={result} onBack={() => setShowReport(false)} />
+    );
+  }
 
   return (
     <div id="top" className="relative min-h-screen overflow-x-clip">
@@ -149,7 +159,11 @@ export default function App() {
           )}
 
           {status === "result" && result && (
-            <ResultCard result={result} onReset={reset} />
+            <ResultCard
+              result={result}
+              onReset={reset}
+              onViewReport={() => setShowReport(true)}
+            />
           )}
 
           {status === "idle" && history.length > 0 && (

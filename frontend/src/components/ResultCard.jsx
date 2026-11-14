@@ -8,6 +8,7 @@ import {
   ChevronUp,
   Clock3,
   Eye,
+  FileText,
   Globe2,
   Link2,
   RotateCcw,
@@ -22,7 +23,7 @@ import { cn } from "../lib/utils";
 
 const BreakdownPanel = lazy(() => import("./BreakdownPanel"));
 
-export default function ResultCard({ result, onReset }) {
+export default function ResultCard({ result, onReset, onViewReport }) {
   const [showBreakdown, setShowBreakdown] = useState(true);
   const v = verdictStyle(result.verdict);
   const urlOnly = result.layers_used === 1;
@@ -290,7 +291,13 @@ export default function ResultCard({ result, onReset }) {
         )}
       </div>
 
-      <div className="flex justify-center pt-1">
+      <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+        {onViewReport && (
+          <button onClick={onViewReport} className="btn-primary">
+            <FileText className="h-4 w-4" />
+            View report
+          </button>
+        )}
         <button onClick={onReset} className="btn-ghost">
           <RotateCcw className="h-3.5 w-3.5" />
           Analyze another URL

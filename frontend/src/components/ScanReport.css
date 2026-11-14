@@ -1,0 +1,650 @@
+/* Printable per-scan report. Deliberately light and system-font only so it
+   works offline and prints cleanly. The rest of the app keeps its dark theme. */
+
+.report-screen {
+  --report-ink: #0f172a;
+  --report-muted: #475569;
+  --report-soft: #64748b;
+  --report-line: #d8dee9;
+  --report-paper: #ffffff;
+  --report-wash: #f8fafc;
+  --report-warn: #92400e;
+  --report-warn-line: #f59e0b;
+  --report-warn-bg: #fffbeb;
+  --report-trust: #155e75;
+  --report-trust-line: #0e7490;
+  --report-trust-bg: #ecfeff;
+  min-height: 100vh;
+  padding: 24px 16px 56px;
+  background: #eef2f7;
+  color: var(--report-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.report-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 920px;
+  margin: 0 auto 14px;
+}
+
+.report-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--report-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.report-button:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.report-button:focus-visible {
+  outline: 2px solid #0e7490;
+  outline-offset: 2px;
+}
+
+.report-button--primary {
+  border-color: #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.report-button--primary:hover {
+  background: #1e293b;
+}
+
+.report-sheet {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 40px 44px;
+  border: 1px solid var(--report-line);
+  border-radius: 12px;
+  background: var(--report-paper);
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+}
+
+.report-header {
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--report-ink);
+}
+
+.report-kicker {
+  margin: 0;
+  color: #0e7490;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.report-header h1 {
+  margin: 4px 0 0;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.report-generated {
+  margin: 8px 0 0;
+  color: var(--report-muted);
+  font-size: 12px;
+}
+
+.report-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 16px 0 0;
+}
+
+.report-meta div {
+  min-width: 160px;
+}
+
+.report-meta dt,
+.report-fact dt,
+.report-metrics dt {
+  margin: 0;
+  color: var(--report-soft);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.report-meta dd,
+.report-fact dd,
+.report-metrics dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.report-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--report-line);
+}
+
+.report-section h2 {
+  margin: 0 0 10px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.report-section h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.report-subheading {
+  margin: 18px 0 6px;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.report-defanged {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: var(--report-wash);
+  color: var(--report-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.report-hint,
+.report-muted {
+  margin: 6px 0 0;
+  color: var(--report-muted);
+  font-size: 12px;
+}
+
+.report-muted-inline {
+  color: var(--report-soft);
+  font-size: 11px;
+}
+
+.report-verdict {
+  padding-left: 16px;
+  border-left: 4px solid var(--report-ink);
+}
+
+.report-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.report-verdict-label {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.report-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: var(--report-wash);
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.report-badge--warn {
+  border-color: var(--report-warn-line);
+  background: var(--report-warn-bg);
+  color: var(--report-warn);
+}
+
+.report-score-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 8px;
+}
+
+.report-score {
+  font-size: 36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.report-score-label {
+  color: var(--report-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.report-reading {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+
+.report-notice {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--report-warn-line);
+  border-radius: 8px;
+  background: var(--report-warn-bg);
+  color: #78350f;
+  font-size: 12px;
+}
+
+.report-notice strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--report-warn);
+}
+
+.report-notice p {
+  margin: 0;
+}
+
+.report-notice--trust {
+  border-color: var(--report-trust-line);
+  background: var(--report-trust-bg);
+  color: #164e63;
+}
+
+.report-notice--trust strong {
+  color: var(--report-trust);
+}
+
+.report-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.report-fact {
+  padding: 8px 10px;
+  border: 1px solid var(--report-line);
+  border-radius: 8px;
+  background: var(--report-wash);
+}
+
+.report-table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.report-table th,
+.report-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--report-line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.report-table thead th {
+  color: var(--report-soft);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.report-table tbody th {
+  font-weight: 600;
+}
+
+.report-note {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-left: 3px solid #94a3b8;
+  background: var(--report-wash);
+  color: var(--report-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.report-error-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.report-error-list li {
+  margin-top: 4px;
+  color: #991b1b;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.report-layer {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--report-line);
+  border-radius: 8px;
+}
+
+.report-layer:first-of-type {
+  margin-top: 0;
+}
+
+.report-layer-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.report-layer-score {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-layer-status {
+  margin: 2px 0 0;
+  color: var(--report-soft);
+  font-size: 11px;
+}
+
+.report-error {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.report-signal-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.report-signal-list li {
+  margin-top: 4px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.report-signal-detail {
+  margin-top: 2px;
+  color: var(--report-muted);
+  font-size: 11px;
+}
+
+.report-severity {
+  color: var(--report-soft);
+  font-size: 11px;
+}
+
+.report-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.report-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+.report-metrics div {
+  padding: 7px 9px;
+  border: 1px solid var(--report-line);
+  border-radius: 6px;
+}
+
+.report-matches {
+  margin-top: 12px;
+}
+
+.report-matches h4 {
+  margin: 0;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.report-limitations ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.report-limitations li {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.report-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 2px solid var(--report-ink);
+  color: var(--report-muted);
+  font-size: 11px;
+}
+
+.report-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Print -------------------------------------------------------------
+   size: auto respects whichever paper the print dialog selects, so the same
+   rules work for A4 and US Letter. Margins are intentionally generous. */
+
+@media print {
+  @page {
+    size: auto;
+    margin: 15mm 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body {
+    background-image: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .report-screen {
+    min-height: 0;
+    padding: 0;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+
+  .report-toolbar,
+  .no-print,
+  nav,
+  .report-screen button {
+    display: none !important;
+  }
+
+  .report-sheet {
+    max-width: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #ffffff !important;
+  }
+
+  .report-sheet * {
+    color: #000000 !important;
+    background: transparent !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .report-header {
+    border-bottom: 2px solid #000000;
+    padding-bottom: 8pt;
+  }
+
+  .report-header h1 {
+    font-size: 20pt;
+  }
+
+  .report-kicker,
+  .report-generated,
+  .report-hint,
+  .report-muted,
+  .report-muted-inline,
+  .report-score-label,
+  .report-layer-status,
+  .report-severity,
+  .report-signal-detail {
+    color: #000000 !important;
+  }
+
+  .report-section {
+    margin-top: 12pt;
+    padding-top: 10pt;
+    border-top: 1px solid #000000;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-section h2 {
+    margin-bottom: 6pt;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .report-verdict {
+    padding-left: 10pt;
+    border-left: 3px solid #000000;
+  }
+
+  .report-verdict-label {
+    font-size: 16pt;
+  }
+
+  .report-score {
+    font-size: 24pt;
+  }
+
+  .report-defanged {
+    padding: 6pt 8pt;
+    border: 1px solid #000000;
+    font-size: 9.5pt;
+  }
+
+  .report-fact,
+  .report-layer,
+  .report-metrics div,
+  .report-notice,
+  .report-note {
+    border: 1px solid #000000;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-table {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-table th,
+  .report-table td {
+    border-bottom: 1px solid #000000;
+    padding: 3pt 5pt;
+  }
+
+  .report-table thead th {
+    color: #000000 !important;
+  }
+
+  .report-layer {
+    margin-top: 8pt;
+    padding: 7pt 9pt;
+  }
+
+  .report-signal-list li,
+  .report-error-list li,
+  .report-limitations li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-footer {
+    margin-top: 16pt;
+    padding-top: 8pt;
+    border-top: 2px solid #000000;
+    color: #000000 !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
