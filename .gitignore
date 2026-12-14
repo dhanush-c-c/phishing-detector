@@ -41,9 +41,9 @@ docs/EVALUATION.docx
 ml/models_calibrated/*.pkl
 
 # ---- Screenshots / cache ----
-screenshots/reference/*.png
+# The brand reference database is committed so the visual layer works on a
+# fresh clone. Refresh it with scripts/build_reference_db.py.
 screenshots/cache/
-!screenshots/reference/.gitkeep
 
 # ---- Node / React ----
 node_modules/
