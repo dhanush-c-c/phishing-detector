@@ -28,8 +28,8 @@ failing. Scan results are always shown with the caveats that produced them.
 
 ## Quick start
 
-**Prerequisites:** Python 3.10+, Node.js 18+, Google Chrome. `git-lfs` is
-needed to fetch the trained model.
+**Prerequisites:** Python 3.12+, Node.js 18+, Google Chrome, and `git-lfs`
+(the trained model is stored with Git LFS).
 
 ```bash
 git lfs install
@@ -46,18 +46,20 @@ source venv/Scripts/activate        # Windows (Git Bash)
 # source venv/bin/activate          # macOS / Linux
 
 pip install -r requirements.txt
+python scripts/setup.py             # pre-flight: model, LFS, Chrome, references
 python -m uvicorn backend.app:app --port 8000
 ```
 
-`ml/models/rf_model.pkl` ships with the repo through Git LFS, so no training
-step is required. Retrain with `python scripts/fetch_datasets.py`, then
+The trained model and the visual reference database both ship with the repo, so
+a clone runs all three layers with no extra setup. `scripts/setup.py` verifies
+that before you start; it explains exactly what to fix if a check fails.
+Dependencies are pinned to the versions the model was built with, and numpy
+2.5 requires Python 3.12 or newer.
+
+To rebuild the reference database (or extend `BRANDS`), run
+`python scripts/setup.py --build-reference`. To retrain instead of using the
+shipped model, run `python scripts/fetch_datasets.py`, then
 `python -m ml.build_dataset --samples 25000`, then `python -m ml.train`.
-
-The visual layer needs its reference screenshots, which are not committed:
-
-```bash
-python scripts/build_reference_db.py --limit 30
-```
 
 ### Frontend
 
@@ -67,8 +69,10 @@ npm ci
 npm run dev          # http://127.0.0.1:3000, proxies /api to :8000
 ```
 
-For a single-port deployment, run `npm run build`; FastAPI then serves the
-bundle from `frontend/dist` at http://127.0.0.1:8000.
+For a single-port deployment, run `npm run build` and **restart the API** —
+`frontend/dist` is mounted at startup, so a build made while the server is
+running is not picked up. FastAPI then serves the bundle at
+http://127.0.0.1:8000.
 
 ---
 
@@ -131,8 +135,8 @@ concentrated on long, hyphenated hostnames — are in
 backend/      FastAPI app, fusion, engines (URL, behavior, visual)
 ml/           Features, dataset builder, training, shipped model
 frontend/     React + Vite + Tailwind UI, printable report
-tests/        362 hermetic Python tests
-scripts/      Dataset fetch, reference capture, benchmarks, reports
+tests/        379 hermetic Python tests
+scripts/      Setup check, dataset fetch, reference capture, benchmarks, reports
 data/         Allow-list and aggregate evaluation summaries
 docs/         Detailed guide, evaluation, feature docs
 ```
@@ -143,7 +147,7 @@ docs/         Detailed guide, evaluation, feature docs
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest              # 361 passed, 1 skipped, 7 deselected
+python -m pytest              # 378 passed, 1 skipped, 7 deselected
 python -m pytest -m browser   # 7 Chrome-dependent tests
 
 cd frontend && npm test       # 10 Vitest tests

@@ -100,9 +100,10 @@ with the defanged URL, verdict, layer detail, and limitations. See
 
 ### Prerequisites
 
-- **Python 3.10+**
+- **Python 3.12+** (the pinned numpy 2.5 / pandas 3.0 need 3.12 or newer)
 - **Node.js 18+** (for the React frontend)
 - **Google Chrome** (for the Selenium behavioral + visual layers)
+- **git-lfs** (the trained model is stored with Git LFS)
 
 ### 1. Backend
 
@@ -118,17 +119,25 @@ source venv/Scripts/activate      # Windows (Git Bash)
 # Install dependencies
 pip install -r requirements.txt
 
-# Fetch the real training data, build the dataset, train the model
-python scripts/fetch_datasets.py              # Tranco + phishing feeds -> data/raw/
-python -m ml.build_dataset --samples 25000    # -> data/processed/features.csv
-python -m ml.train                            # -> ml/models/rf_model.pkl
-
-# (Optional but recommended) capture the visual reference screenshots
-python scripts/build_reference_db.py --limit 30
+# Verify the checkout: model, LFS, Chrome, reference database, UI bundle
+python scripts/setup.py
 
 # Start the API
 python -m uvicorn backend.app:app --port 8000
 ```
+
+The model is fetched by Git LFS and the visual reference database is committed,
+so a fresh clone needs no training or capture step. Retrain only if you want to
+reproduce the model:
+
+```bash
+python scripts/fetch_datasets.py              # Tranco + phishing feeds -> data/raw/
+python -m ml.build_dataset --samples 25000    # -> data/processed/features.csv
+python -m ml.train                            # -> ml/models/rf_model.pkl
+```
+
+Recapture the reference screenshots (for example after extending `BRANDS`) with
+`python scripts/setup.py --build-reference`.
 
 The API is now at **<http://127.0.0.1:8000>** — interactive docs at `/docs`.
 
@@ -183,8 +192,8 @@ port.
 > `docker-compose.yml` already sets it.
 >
 > The `ml/models/*.pkl` artefacts and `screenshots/reference/*.png` are copied
-> from the host, so train the model and build the reference database **before**
-> building the image.
+> from the host, so run `python scripts/setup.py` **before** building the image:
+> the model arrives via Git LFS and the reference database is committed.
 
 **Status:** the Dockerfile, compose file, and ignore file are written and their
 inputs verified (lockfile in sync, asset paths match the FastAPI mount, Chrome
@@ -226,7 +235,7 @@ phishing-detector/
 │   │   │   └── ScanReport.test.jsx
 │   │   └── test/                 # Vitest setup + fixtures
 │   └── vitest.config.js
-├── tests/                        # 362 hermetic tests (361 pass, 1 skipped; 7 browser tests deselected)
+├── tests/                        # 379 hermetic tests (378 pass, 1 skipped; 7 browser tests deselected)
 │   ├── conftest.py               # Shared fixtures + layer stubs
 │   ├── test_features.py          # The 48 URL features
 │   ├── test_behavior.py          # 12 signals, scoring, host heuristics
@@ -238,8 +247,10 @@ phishing-detector/
 │   ├── test_dataset_shortcuts.py # Training-artifact detectors
 │   ├── test_renderability.py     # Bot-challenge classification
 │   ├── test_browser_evidence.py  # Chrome evidence tests (browser marker)
+│   ├── test_setup_script.py      # Clone pre-flight checks
 │   └── test_ssrf.py              # SSRF / reserved-address policy
 ├── scripts/
+│   ├── setup.py                  # Verify model/LFS/Chrome/references/UI bundle
 │   ├── build_reference_db.py     # Capture brand reference screenshots
 │   ├── fetch_datasets.py         # Tranco + Phishing.Database/URLhaus/OpenPhish
 │   ├── benchmark_latency.py      # Two-session vs one-session latency
@@ -1106,16 +1117,16 @@ without re-browsing.
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest              # 361 passed, 1 skipped, 7 deselected (~12 s)
+python -m pytest              # 378 passed, 1 skipped, 7 deselected (~13 s)
 python -m pytest -v tests/test_fusion.py
 python -m pytest -m browser   # 7 browser tests; needs Chrome
 ```
 
-The Python suite is **hermetic** — no network, no browser, no trained model, no
-reference screenshots checked into the repo. Chrome is replaced by a fake
-WebDriver, the ML model by a stub, and the reference database by synthetic
-images written to a tmp directory. This means `pytest` is safe to run in CI
-and fast enough to run on every save. The browser-marked tests are excluded by
+The Python suite is **hermetic** — no network, no browser, no model file and no
+reference screenshots are read. Chrome is replaced by a fake WebDriver, the ML
+model by a stub, and the reference database by synthetic images written to a tmp
+directory. This means `pytest` is safe to run in CI and fast enough to run on
+every save. The browser-marked tests are excluded by
 default and only run when requested with `-m browser`.
 
 Frontend tests use Vitest + React Testing Library in jsdom and run separately:
@@ -1289,9 +1300,10 @@ URL-only score, so set `PD_CHROMEDRIVER` to a local driver there.
 
 **Visual layer reports `no_reference_db`**
 
-Run `python scripts/build_reference_db.py`. The API reports  
-`"visual_reference_db": false` on `/health` until at least one screenshot  
-exists.
+The reference database is committed, so this usually means the files were
+deleted or the clone skipped them. Run `python scripts/setup.py --build-reference`
+to recapture. The API reports `"visual_reference_db": false` on `/health` until
+at least one screenshot exists.
 
 **Analysis is slow (> 20 s)**
 
