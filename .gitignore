@@ -11,8 +11,11 @@ __pycache__/
 .pytest_out*.txt
 
 # ---- ML artefacts (regenerate with ml/train.py) ----
+# Every .pkl is ignored except the model this project ships, which is
+# versioned with Git LFS (see .gitattributes).
 *.pkl
-ml/models/*.pkl
+!ml/models/rf_model.pkl
+!ml/models/feature_names.pkl
 ml/models/*.png
 
 # ---- Data (download with scripts/fetch_datasets.py) ----
