@@ -53,7 +53,11 @@ plain-language explanation of *why*.
 Unlike blacklist-based tools, it does not rely on the URL being previously  
 reported. It analyses the URL structure, loads the page in a sandboxed headless  
 browser to observe its runtime behaviour, and screenshots it to compare against  
-the login pages of the 30 most-impersonated brands.
+the login pages of up to 30 most-impersonated brands.
+
+Every successful scan can also be exported as a printable, browser-only report
+with the defanged URL, verdict, layer detail, and limitations. See
+[`docs/REPORT_FEATURE.md`](docs/REPORT_FEATURE.md).
 
 | Layer                 | Answers                                     | Weight |
 | --------------------- | ------------------------------------------- | ------ |
@@ -82,7 +86,7 @@ the login pages of the 30 most-impersonated brands.
 │               │      │                  │     │                  │
 │ 48 features   │      │ Headless Chrome  │     │ Screenshot       │
 │ Random Forest │      │ 12 signals       │     │ ORB + SSIM       │
-│ (200 trees)   │      │ weighted score   │     │ vs 30 references │
+│ (200 trees)   │      │ weighted score   │     │ vs brand refs    │
 └───────────────┘      └──────────────────┘     └──────────────────┘
         │                        │                        │
         └────────────────────────┴────────────────────────┘
@@ -140,6 +144,10 @@ Open **<http://localhost:3000>**.
 
 > The Vite dev server proxies `/api` to `http://127.0.0.1:8000`, so no CORS  
 > configuration is needed during development.
+
+After a successful analysis, **View report** opens a printable report generated
+entirely in the browser. Use **Print / Save as PDF**; no scan is stored or sent
+anywhere. See [`docs/REPORT_FEATURE.md`](docs/REPORT_FEATURE.md).
 
 ### 3. Verify everything works
 
@@ -207,12 +215,18 @@ phishing-detector/
 │   ├── train.py                  # Train + evaluate + export the model
 │   └── models/                   # rf_model.pkl, metadata, importance chart
 ├── frontend/                     # React + Vite + Tailwind UI
-│   └── src/
-│       ├── App.jsx
-│       ├── api.js
-│       ├── theme.js
-│       └── components/
-├── tests/                        # 319 hermetic tests (no browser, no network)
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.test.jsx          # Report gating + integration tests
+│   │   ├── api.js
+│   │   ├── theme.js
+│   │   ├── lib/report.js         # Defang, formatting, JSON download
+│   │   ├── components/
+│   │   │   ├── ScanReport.jsx    # Printable per-scan report
+│   │   │   └── ScanReport.test.jsx
+│   │   └── test/                 # Vitest setup + fixtures
+│   └── vitest.config.js
+├── tests/                        # 362 hermetic tests (361 pass, 1 skipped; 7 browser tests deselected)
 │   ├── conftest.py               # Shared fixtures + layer stubs
 │   ├── test_features.py          # The 48 URL features
 │   ├── test_behavior.py          # 12 signals, scoring, host heuristics
@@ -222,7 +236,9 @@ phishing-detector/
 │   ├── test_api.py               # REST contract + PRD error codes
 │   ├── test_e2e_validation.py    # Held-out sampling + confidence bound
 │   ├── test_dataset_shortcuts.py # Training-artifact detectors
-│   └── test_renderability.py     # Bot-challenge classification
+│   ├── test_renderability.py     # Bot-challenge classification
+│   ├── test_browser_evidence.py  # Chrome evidence tests (browser marker)
+│   └── test_ssrf.py              # SSRF / reserved-address policy
 ├── scripts/
 │   ├── build_reference_db.py     # Capture brand reference screenshots
 │   ├── fetch_datasets.py         # Tranco + Phishing.Database/URLhaus/OpenPhish
@@ -237,6 +253,8 @@ phishing-detector/
 │   ├── processed/                # features.csv + dataset_provenance.json
 │   └── whitelist.txt             # 176 trusted domains
 ├── screenshots/reference/        # Brand reference screenshots
+├── docs/                         # Reports + feature documentation
+│   └── REPORT_FEATURE.md         # Printable report usage + print checklist
 ├── Dockerfile                    # Chrome + ChromeDriver + built UI
 ├── docker-compose.yml
 ├── .dockerignore
@@ -299,8 +317,8 @@ Form actions are held to a stricter standard.
 
 ### Layer 3 — Visual Fingerprinting (OpenCV)
 
-The page is screenshotted and compared against reference screenshots of 30  
-brands. Three refinements over a naive implementation:
+The page is screenshotted and compared against reference screenshots of up to
+30 brands. Three refinements over a naive implementation:
 
 1. **Strong-keypoint filtering.** A near-blank page still yields hundreds of  
    ORB keypoints, but they are weak detector noise. Only keypoints above 50%  
@@ -1088,15 +1106,26 @@ without re-browsing.
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest              # 319 tests, ~29 s
+python -m pytest              # 361 passed, 1 skipped, 7 deselected (~12 s)
 python -m pytest -v tests/test_fusion.py
+python -m pytest -m browser   # 7 browser tests; needs Chrome
 ```
 
-Every test is **hermetic** — no network, no browser, no trained model, no
+The Python suite is **hermetic** — no network, no browser, no trained model, no
 reference screenshots checked into the repo. Chrome is replaced by a fake
 WebDriver, the ML model by a stub, and the reference database by synthetic
 images written to a tmp directory. This means `pytest` is safe to run in CI
-and fast enough to run on every save.
+and fast enough to run on every save. The browser-marked tests are excluded by
+default and only run when requested with `-m browser`.
+
+Frontend tests use Vitest + React Testing Library in jsdom and run separately:
+
+```bash
+cd frontend
+npm ci
+npm test                      # 10 tests
+npm run build                 # production bundle
+```
 
 | File                        | Covers                                                  |
 | --------------------------- | ------------------------------------------------------- |
@@ -1109,6 +1138,8 @@ and fast enough to run on every save.
 | `test_e2e_validation.py`    | Held-out sampling guarantee, exact binomial confidence bound |
 | `test_dataset_shortcuts.py` | Artifact detection, coverage gaps, path-synthesis round-trip |
 | `test_renderability.py`     | Bot-challenge vs empty-body vs rendered classification |
+| `test_browser_evidence.py`  | Chrome evidence extraction (E-01–E-07; `browser` marker) |
+| `test_ssrf.py`              | SSRF / reserved-address policy (S-01–S-12) |
 
 ### Bugs the suite caught
 
@@ -1322,8 +1353,10 @@ running: `python -m uvicorn backend.app:app --port 8000`.
   with real paths.
 - **WHOIS is disabled by default.** Domain-age is a strong phishing signal but
   each lookup takes 1–2 s. Enable with `PD_WHOIS=1` or the UI toggle.
-- **Visual matching is limited to the 30 reference brands.** Extend `BRANDS` in  
-  `backend/engines/visual_engine.py` (the PRD targets the top 200).
+- **Visual matching is limited to the 30 brands defined in `BRANDS`.** The
+  current database has 27 usable screenshots; blank or error captures are
+  skipped. Extend `BRANDS` in `backend/engines/visual_engine.py` (the PRD
+  targets the top 200).
 - **The visual layer is unreliable on very dynamic pages** (video, canvas  
   animations). It reports `low_visual_content` and returns a zero score rather  
   than guessing.
@@ -1357,6 +1390,7 @@ running: `python -m uvicorn backend.app:app --port 8000`.
 | Computer vision    | OpenCV (ORB), scikit-image (SSIM)                   |
 | URL parsing        | urllib, tldextract, dnspython                       |
 | Frontend           | React 18, Vite, Tailwind CSS, Recharts, axios       |
+| Frontend tests     | Vitest, React Testing Library, jsdom                 |
 
 ---
 

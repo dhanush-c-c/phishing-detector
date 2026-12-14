@@ -6,6 +6,9 @@
 pytest>=8.0
 pytest-timeout>=2.3
 
+# ---- Docs generation ----
+python-docx>=1.0      # scripts/make_report_docx.py
+
 # Starlette's TestClient needs httpx. This environment ships the httpx2
 # distribution, which provides the same import surface.
 httpx2>=2.0 ; platform_system == "Windows"
